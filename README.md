@@ -1,2 +1,2 @@
-# AllSummons
-AllSummons for Warcraft Forever
+# WildSummons
+WildSummons for Warcraft Forever
