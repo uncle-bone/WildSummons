@@ -1,2 +1,85 @@
 # WildSummons
-WildSummons for Warcraft Forever
+
+> **"They are the app. We are the phone."** *(One universal addon that connects to multiple summon networks at once.)*
+
+A lean, clean-room, MIT-licensed universal summoning addon for *World of Warcraft: Forever* (`1.60.1`, `Interface: 16001`). WildSummons is a renamed copy of [OpenSummons](https://github.com/JustBenji/OpenSummons) (MIT License).
+
+WildSummons lets riders and warlock drivers see, compare, and coordinate summons across multiple independent addon networks and public chat in one fair, transparent window — with **zero VIP overrides, zero hardcoded players, and zero hidden routing**.
+
+## Download & Install (Build v0.4.5)
+
+- **GitHub download:** [WildSummons-0.4.5.zip](https://github.com/uncle-bone/WildSummons/releases/download/v0.4.5/WildSummons-0.4.5.zip)
+- **Latest release:** https://github.com/uncle-bone/WildSummons/releases/latest
+- **Local folder (install):** `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\WildSummons` (default WoW path; use `<WoW>\_forever_\Interface\AddOns\WildSummons` for a custom install)
+- **Local folder (this repo):** `WildSummons/`
+
+Extract the ZIP so the folder is `Interface\AddOns\WildSummons\WildSummons.toc`, then run `/reload` in game.
+
+- **Repository:** https://github.com/uncle-bone/WildSummons
+- **Upstream:** https://github.com/JustBenji/OpenSummons
+- **Specs:** [FAIRNESS.md](FAIRNESS.md) · [docs/PROTOCOL.md](docs/PROTOCOL.md) · [docs/ADAPTERS.md](docs/ADAPTERS.md)
+
+## What Changed From OpenSummons
+
+- Addon folder and TOC: `WildSummons/` and `WildSummons.toc` (was `OpenSummon/` and `OpenSummon.toc`).
+- Saved variables: `WildSummonsDB` (was `OpenSummonDB`).
+- Global table, frame names, and keybinds use the `WildSummons` prefix (for example `WildSummonsCastButton` and `WILDSUMMONS_TOGGLE`).
+- Slash commands: `/ws`, `/wildsummon`, `/wildsummons` (was `/os`, `/opensummon`, `/opensummons`).
+- UI text, packaging metadata, docs, and tests use the WildSummons name.
+- Releases: the `Release` workflow builds `WildSummons-<version>.zip` from `v*` tags and publishes it on GitHub Releases.
+- The `OPENSUM` v1 wire protocol is unchanged (prefix `OPENSUM`, channels `OpenSummonA` / `OpenSummonH`), so WildSummons shares the native network with OpenSummons users. Do not run OpenSummons and WildSummons at the same time: both listen on the same addon prefix and channels.
+
+## Why WildSummons Exists
+
+1. **Universal ("Phone + Pluggable Apps"):** Runs its own open `OPENSUM` protocol and loads pluggable network adapters — including clean-room read/write bridges to `WUBER` (with dynamic overflow channel discovery), **Wyft** (`WYFT`, supporting `0c` Free rides and `WyftRide*`/`WyftNet` channels), and **The Summoners Union** (`SUMUNION`, MIT License, Copyright (c) 2026 OrganicCarrots), public chat parsing, plus stubs for future adapters.
+2. **Provably Fair (Zero-VIP):** Every player's sort position comes strictly from transparent, client-side rules in [FAIRNESS.md](FAIRNESS.md), enforced by automated tests.
+3. **Lean & ToS-Safe:** Native Classic WoW UI with only the WildSummons emblem and World Map teardrop pin (`2` TGA textures, `logo64.tga` + `pin_drop.tga`, `29,038 B`). Protected actions — casting *Ritual of Summoning*, opening Trade, kicking, and posting `/Services` ads — always require a real player click. Default-ON convenience helpers (`autoInvite`, `autoAcceptInvite`, `autoKickAfterThanks` after clicking `Thank & Finish`) plus opt-in `autoLeaveOnCancel` (default OFF), automated Wuber whisper discovery (`<= 12/min`), whisper `Q` replies, bounty whispers, and opt-in `Whisper-Back /Services` are documented openly below.
+
+## Features
+
+- **Ride tab:** Three-mode chooser (`List` | `Map` | `Quick Ride`), `Where to?` search + `X` clear, `Refresh` button, scrollable deduplicated driver list (mouse wheel + scrollbar), cropped Azeroth hub map, `Quick Ride` (5 tries, 6s failover; Free `0c` Choice 1 or dynamic `10s..2g` curve) vs normal `QuickBook` (3 tries), `Request a Ride` bounty card, World Map Pins with solid popover, active ride banner (`Cancel` + 5-step `StepBar`), bottom `WildSummonsRideActionBtn`, and detached `WildSummonsRiderHud`.
+- **Drive tab:** Shift Setup (`Destination`, `Current Location`, `Price`, `Note`, `Quick Rides` opt-in, `Whisper back` opt-in), 3-slot Clicker Crew with Friends/Guild pre-invite status + `Invite Crew`, and `Start Summon Service` / `Return to Mini HUD`.
+- **Driver Mini HUD & Queue Drawer:** Shift controls (`Pause`/`Resume`, `Stop Service`, `Post Ad` with `Wait MM:SS` cooldown, `Whisper: ON/OFF`, `QR: ON/OFF`, `Reachability` badge), 5-step `StepBar`, and 3-row scrollable `WildSummonsQueueDrawer` (`Accept`/`Decline`/`Block`, `Invite`/`Whisper`/`Decline`, `Paid`/`Trade`/`Kick`, `Done`/`Whisper`/`Kick`).
+- **Combat-safe Summon Button & Keybinds (`Bindings.xml`):** `WildSummonsCastButton` (`UIParent` `SecureActionButtonTemplate`) stays shown while driving or paused (deferred to `PLAYER_REGEN_ENABLED` if toggled in combat), handling `invite` (including 5s Quick Ride accept), `summon` (with `/p` or `/ra` callout trimmed to `<= 255` bytes), `thanks` (`/w` + `/uninvite` when `autoKickAfterThanks` is ON), `wait`, and `idle`. Bindable under *ESC -> Key Bindings -> AddOns -> WildSummons*.
+- **Networks tab:** 8 adapter rows (`OPENSUM` native `[OS]`, `WUBER` bridge `[W]` with live channel status, `Wyft Bridge (WYFT)` `[Y]` with live channel status, `Summoners Union` clean-room `SUMUNION` bridge `[U]` with `SummonersUnion` channel status, `PublicChat` with `Ads` / `/Services` counts, plus disabled-by-default stubs for Demon Dash, Odd Jobs, and MUBER Forever) and per-row one-click `Fix` buttons. Header status button opens `WildSummonsReachModal` diagnostics. Use `/ws fairness` for ignored-VIP counts.
+- **Blocklist & Settings tabs:** 5 top-level tabs (`Ride`, `Drive`, `Networks`, `Blocklist (N)`, `Settings`). Blocklist manages local silent-drop rider/driver blocks and `Clear Let-Downs`. Settings includes `Auto-Invite Riders`, `Whisper-Back /Services`, `Auto-Thank Driver (Rider)`, `Alert Sounds & Flash`, `Auto-Pause Driver Shift`, `Auto-Leave Party on Cancel`, `Party Callout in Macro`, `Show Minimap Button`, `Show World Map Pins`, `Realm Ruleset` (`Auto` / `EU-PvE..US-HC`), `Seats Mode` (`Auto`/`Raid`/`Manual` + count), `Min Shards`, `CD(s)` (`300..1800s`), `Whisper word`, ad/party templates, local ride/summon history (saved in `WildSummonsDB`), `Save Settings`, and `Test Mode (UI Sandbox)`.
+- **Minimap Button & Slash Commands:** Live numeric badge (queue count when driving, else open drivers), border pulse on driver queue or rider `pendingInviteFrom`/`pendingSummon`, right-click for `Settings`, and `/ws` / `/wildsummon` / `/wildsummons`: `show`, `toggle`, `ride`, `qb`, `locations`, `map`, `drive`, `mini`, `reach`, `resize`, `testmode`, `mappins`, `networks`, `blocklist`, `block`, `settings`, `config`, `minimap`, `fairness`, `open`, `available`, `pause`, `resume`, `close`, `unavailable`, `status`.
+
+## Safety Note on Other Addons
+
+Before installing other third-party summoning addons (such as community-linked forks or *Summoners Union* packs), always inspect `.toc` and `.lua` files for unexpected external scripts, unverified trade hooks, or auto-whisper spam. In accordance with Blizzard's Terms of Service (ToS) and UI Add-On Development Policy, WildSummons never automates trades or protected actions and never calls `AcceptTrade`, `SetTradeMoney`, `PickupTradeMoney`, `AddTradeMoney`, or `RunMacroText`. WildSummons' built-in clean-room `SUMUNION` adapter connects over `SUMUNION` without requiring the Summoners Union addon, ignores `F/R/X/Y/B/Q` flag packets (no auto-blocklist), never sends `1~Q~`, never reads `_G.SummonersUnionDB`, and disables Quick Ride on `SUMUNION`.
+
+## Install / Deploy
+
+- **Players:** Download [WildSummons-0.4.5.zip](https://github.com/uncle-bone/WildSummons/releases/download/v0.4.5/WildSummons-0.4.5.zip) (or the latest [GitHub Release](https://github.com/uncle-bone/WildSummons/releases/latest)) and extract it into `<WoW>\_forever_\Interface\AddOns\` so the local folder is `Interface\AddOns\WildSummons\` (default `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\WildSummons`). Run `/reload` (or restart WoW). No CurseForge project ID is set; the upstream ID belongs to OpenSummons.
+- **Developers (`deploy.ps1`):** Note that `scripts\deploy.ps1` **deletes all existing files** in the target `WildSummons` folder before copying, and `-TargetDir` must end with `\WildSummons`:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\deploy.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -TargetDir "<WoW>\_forever_\Interface\AddOns\WildSummons"
+```
+
+Run `/reload` in-game after deploying.
+
+## Verify Locally
+
+Requires **Python 3** and **Node.js**:
+
+```powershell
+cd tests
+npm install                      # Installs fengari for the Lua test runner
+cd ..
+python tests\fairness_audit.py   # Static zero-VIP, ToS-API, TOC, and byte-budget checks
+node tests\run_lua_tests.mjs     # Fengari Lua 5.1 unit & multi-client integration tests
+```
+
+## Release Checklist (Every Build)
+
+1. Bump the version in `WildSummons/WildSummons.toc` and `OS.VERSION` in `WildSummons/Core/Init.lua`; they must match.
+2. Update the **Build** version, **GitHub download** link, and **local folder** lines in this README (top Download & Install section and Install / Deploy section).
+3. Update the GitHub repository description (About) with the new build version, download link, and local folder.
+4. Commit, tag `v<version>` on `main`, and push the tag. The `Release` workflow checks the tag against the TOC version, builds `WildSummons-<version>.zip`, and attaches it to the GitHub release.
+
+## License
+
+MIT — see [LICENSE](LICENSE). WildSummons is a renamed copy of [OpenSummons](https://github.com/JustBenji/OpenSummons) (MIT License, Copyright (c) 2026 OpenSummon Contributors); the original copyright notice is kept in [LICENSE](LICENSE). Upstream built OpenSummons from scratch as a clean-room implementation. No source code, media, or localization tables are copied from Wuber, The Summoners Union (MIT License, Copyright (c) 2026 OrganicCarrots), or any GPL-3.0 addon.
