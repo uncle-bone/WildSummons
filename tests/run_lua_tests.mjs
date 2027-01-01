@@ -3920,7 +3920,7 @@ const suites = [
         OS.MainWindow.Create()
 
         -- 1. Version bump & default ruleset == ""
-        assert(OS.VERSION == "0.4.6", "v0.4.6 OS.VERSION must be 0.4.6, got " .. tostring(OS.VERSION))
+        assert(OS.VERSION == "0.4.7", "v0.4.7 OS.VERSION must be 0.4.7, got " .. tostring(OS.VERSION))
         assert(OS.DEFAULTS.driver.ruleset == "", "OS.DEFAULTS.driver.ruleset must default to empty string, got " .. tostring(OS.DEFAULTS.driver.ruleset))
 
         -- 2. ERR_DECLINE_GROUP_S sends N~declined and removes queue entry
@@ -8246,7 +8246,7 @@ const suites = [
           OS.MainWindow.Create()
           OS.MainWindow.frame:Hide()
 
-          -- B:Ping() sends f[7]="2.6.5" + 4-char f[8]; D f[11] & R f[6] stay OS.VERSION ("0.4.6")
+          -- B:Ping() sends f[7]="2.6.5" + 4-char f[8]; D f[11] & R f[6] stay OS.VERSION ("0.4.7")
           OS.ChannelOutbox.Reset(); MockState.sentAddon = {}
           wb:Ping()
           local qn, qm = CntSent("WUBER", "CHANNEL", "WuberRideH", "Q~1~")
@@ -8258,15 +8258,15 @@ const suites = [
           MockState.sentAddon = {}
           OS.Driver.Open("Orgrimmar", 25000, 3, "VerCheck")
           local dn, dm = CntSent("WUBER", "CHANNEL", "WuberRideH", "D~1~")
-          assert(dn >= 1 and OS.Split(dm.msg, "~")[13] == "0.4.6" and OS.Split(dm.msg, "~")[13] == OS.VERSION,
-            "Outbound D f[11] must stay OS.VERSION ('0.4.6'), got " .. tostring(dm and OS.Split(dm.msg, "~")[13]))
+          assert(dn >= 1 and OS.Split(dm.msg, "~")[13] == "0.4.7" and OS.Split(dm.msg, "~")[13] == OS.VERSION,
+            "Outbound D f[11] must stay OS.VERSION ('0.4.7'), got " .. tostring(dm and OS.Split(dm.msg, "~")[13]))
           OS.Driver.Close()
 
           MockState.sentAddon = {}
           wb:SendRequest("SomeReqDrv", { id = "AbCdEf", dest = "Orgrimmar", price = 25000 })
           local rn, rm = CntSent("WUBER", "WHISPER", "SomeReqDrv", "R~1~")
-          assert(rn == 1 and OS.Split(rm.msg, "~")[8] == "0.4.6" and OS.Split(rm.msg, "~")[8] == OS.VERSION,
-            "Outbound R f[6] must stay OS.VERSION ('0.4.6')")
+          assert(rn == 1 and OS.Split(rm.msg, "~")[8] == "0.4.7" and OS.Split(rm.msg, "~")[8] == OS.VERSION,
+            "Outbound R f[6] must stay OS.VERSION ('0.4.7')")
 
           MockState.sentAddon = {}
           OS.FireWowEvent("CHAT_MSG_ADDON", "WUBER", "K~1~PlainWhisTarget", "WHISPER", "KPeer")
@@ -10964,18 +10964,18 @@ const suites = [
           MockState.prints = {}
           OS.Block.Add("BlkVerDrv", "driver")
           OS.Block.Add("BlkVerRdr", "rider")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.7"), "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.7", "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~SlfReq~Orgrimmar~25000~~0.4.7", "WHISPER", "Test Warlock")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.7"), "CHANNEL", "BlkVerDrv", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.7", "CHANNEL", "BlkVerRdr", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~BlkReq~Orgrimmar~25000~~0.4.7", "WHISPER", "BlkVerRdr")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.8"), "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.8", "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~SlfReq~Orgrimmar~25000~~0.4.8", "WHISPER", "Test Warlock")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.8"), "CHANNEL", "BlkVerDrv", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.8", "CHANNEL", "BlkVerRdr", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~BlkReq~Orgrimmar~25000~~0.4.8", "WHISPER", "BlkVerRdr")
           local secV, secK = "SEC_VER_099", "SEC_KEY_099"
           MockState.secretSet[secV] = true; MockState.secretSet[secK] = true
           local err0 = #__OS_TEST_ERRORS
-          assert(OS.NotePeerVersion(secV, "secpeer1") == false and OS.NotePeerVersion(secV, "secpeer2") == false and OS.NotePeerVersion("0.4.7", secK) == false)
+          assert(OS.NotePeerVersion(secV, "secpeer1") == false and OS.NotePeerVersion(secV, "secpeer2") == false and OS.NotePeerVersion("0.4.8", secK) == false)
           assert(#__OS_TEST_ERRORS == err0, "17u-19 secret NotePeerVersion args must not error")
-          for _, badV in ipairs({ "9.9.9|H", "999.0.0", "100.0.0", "0.100.0", "0.4.1000", "0.4.5", "0.4.4", "0.4.3", "v0.4.7", "" }) do
+          for _, badV in ipairs({ "9.9.9|H", "999.0.0", "100.0.0", "0.100.0", "0.4.1000", "0.4.5", "0.4.4", "0.4.3", "v0.4.8", "" }) do
             OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD(badV), "CHANNEL", "BadPeerA", "", "", 7, "7. OpenSummonH")
             OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~" .. badV, "CHANNEL", "BadPeerB", "", "", 7, "7. OpenSummonH")
           end
@@ -10985,23 +10985,23 @@ const suites = [
           OS.FireWowEvent("CHAT_MSG_ADDON", "WUBER", "Q~1~1~~~~~~2.9.31", "CHANNEL", "WubVer3", "", "", 8, "8. WuberRideH")
           assert(CntVerPrints() == 0, "17u-19(d) self/blocked/secret/malformed/WUBER 2.9.31 must print 0 notices, got " .. CntVerPrints())
 
-          -- (a) 1 non-self peer sending 0.4.7 across D, Q, and R still prints 0 notices
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.7"), "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.7", "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~OneReq~Orgrimmar~25000~~0.4.7", "WHISPER", "VerPeerOne")
-          assert(CntVerPrints() == 0, "17u-19(a) 1 peer on 0.4.7 across D/Q/R must print 0 notices, got " .. CntVerPrints())
+          -- (a) 1 non-self peer sending 0.4.8 across D, Q, and R still prints 0 notices
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.8"), "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.8", "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~OneReq~Orgrimmar~25000~~0.4.8", "WHISPER", "VerPeerOne")
+          assert(CntVerPrints() == 0, "17u-19(a) 1 peer on 0.4.8 across D/Q/R must print 0 notices, got " .. CntVerPrints())
 
-          -- (b) 2nd distinct peer on 0.4.7 (via Q) prints CurseForge update notice exactly once
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.7", "CHANNEL", "VerPeerTwo", "", "", 7, "7. OpenSummonH")
+          -- (b) 2nd distinct peer on 0.4.8 (via Q) prints CurseForge update notice exactly once
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.8", "CHANNEL", "VerPeerTwo", "", "", 7, "7. OpenSummonH")
           local n1, msg1 = CntVerPrints()
-          assert(n1 == 1 and msg1:find("v0.4.7", 1, true) and msg1:find("v" .. OS.VERSION, 1, true),
-            "17u-19(b) 2nd distinct peer on 0.4.7 must print CurseForge notice once, got n=" .. n1 .. " msg=" .. tostring(msg1))
+          assert(n1 == 1 and msg1:find("v0.4.8", 1, true) and msg1:find("v" .. OS.VERSION, 1, true),
+            "17u-19(b) 2nd distinct peer on 0.4.8 must print CurseForge notice once, got n=" .. n1 .. " msg=" .. tostring(msg1))
 
-          -- (c) 3rd peer on 0.4.7 AND 2 distinct peers on 0.4.8 in the same session print 0 extra notices
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.7"), "CHANNEL", "VerPeerThree", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.8"), "CHANNEL", "VerPeer47A", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~Req47B~Orgrimmar~25000~~0.4.8", "WHISPER", "VerPeer47B")
-          assert(CntVerPrints() == 1, "17u-19(c) 3rd peer on 0.4.7 & 2 peers on 0.4.8 must print 0 extra notices, got " .. CntVerPrints())
+          -- (c) 3rd peer on 0.4.8 AND 2 distinct peers on 0.4.9 in the same session print 0 extra notices
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.8"), "CHANNEL", "VerPeerThree", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.9"), "CHANNEL", "VerPeer47A", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~Req47B~Orgrimmar~25000~~0.4.9", "WHISPER", "VerPeer47B")
+          assert(CntVerPrints() == 1, "17u-19(c) 3rd peer on 0.4.8 & 2 peers on 0.4.9 must print 0 extra notices, got " .. CntVerPrints())
           OS.Driver.Close()
         `, "17u-19 #1363 peer version 2-peer quorum, one-shot CurseForge notice & spoof/WUBER rejection");
 
@@ -11014,11 +11014,11 @@ const suites = [
           OS.db.driver.autoInvite = false
           OS.Driver.Open("Orgrimmar", 25000, 3, "VerNoticeR")
           MockState.prints = {}
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "D~1~Orgrimmar~1454~452~638~20000~open~3~0~H~0.4.7~~~EU-PvE~~WL:60~A6939~1", "CHANNEL", "PeerD1", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~VerReq~Orgrimmar~25000~~0.4.7", "WHISPER", "PeerR2")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "D~1~Orgrimmar~1454~452~638~20000~open~3~0~H~0.4.8~~~EU-PvE~~WL:60~A6939~1", "CHANNEL", "PeerD1", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~VerReq~Orgrimmar~25000~~0.4.8", "WHISPER", "PeerR2")
           local n = 0
           for i = 1, #MockState.prints do if MockState.prints[i]:find("CurseForge", 1, true) then n = n + 1 end end
-          assert(n == 1, "OPENSUM R as 2nd distinct peer on 0.4.7 must trigger CurseForge notice once, got " .. n)
+          assert(n == 1, "OPENSUM R as 2nd distinct peer on 0.4.8 must trigger CurseForge notice once, got " .. n)
           OS.Driver.Close()
         `, "OPENSUM R 2nd-peer quorum check");
       });
@@ -12063,6 +12063,87 @@ const suites = [
       if (subErrs.length > 0) {
         throw new Error(`Suite 17 failed (${subErrs.length} sub-block(s)):\n  - ` + subErrs.join("\n  - "));
       }
+    },
+  },
+  {
+    name: "18. v0.4.7 Channel Cap Semantics, Pending Reservations & Summon Button Hover/Press",
+    run() {
+      const L1 = createLuaState(`
+        function GetBuildInfo() return "1.60.1", "16001", "Dec 2026", 16001 end
+      `);
+      runLua(L1, `
+        local OS = WildSummons
+        OS.FireWowEvent("ADDON_LOADED", "WildSummons")
+        assert(OS.channelCap == 10, "1.x GetBuildInfo must default OS.channelCap to 10, got " .. tostring(OS.channelCap))
+        local st0 = OS.GetChannelSlotStats()
+        assert(st0.cap == 10, "1.x GetChannelSlotStats().cap must be 10, got " .. tostring(st0.cap))
+        OS.FireWowEvent("PLAYER_LOGIN")
+
+        local base = OS.GetChannelSlotStats().count
+        OS.channelCap = base + 1
+        local origJoin = JoinTemporaryChannel
+        local attempted = {}
+        function JoinTemporaryChannel(name) attempted[#attempted + 1] = name end
+        function JoinChannelByName(name) JoinTemporaryChannel(name) end
+        local id1 = OS.JoinChan("PendTestA")
+        assert(id1 == 0 and attempted[1] == "PendTestA", "first pending join must attempt PendTestA")
+        local st1 = OS.GetChannelSlotStats()
+        assert(st1.count == base and st1.pending == 1 and st1.full == true and st1.free == 0,
+          "pending join must reserve the last slot (count=" .. tostring(st1.count) .. " pending=" .. tostring(st1.pending) .. ")")
+        local id2, err2 = OS.JoinChan("PendTestB")
+        assert(id2 == 0 and err2 == "channel_pending", "second join while pending fills cap must return 0,channel_pending; got " .. tostring(err2))
+        assert(OS.channelCap == base + 1, "channel_pending must not shrink OS.channelCap, got " .. tostring(OS.channelCap))
+        MockState.time = MockState.time + 5
+        local st2 = OS.GetChannelSlotStats()
+        assert(st2.pending == 0 and st2.full == false, "pending reservation must expire after 4s")
+
+        OS.channelCap = base
+        local id3, err3 = OS.JoinChan("PendTestC")
+        assert(id3 == 0 and err3 == "channel_cap", "join at real cap must still return 0,channel_cap; got " .. tostring(err3))
+
+        OS.channelCap = base + 2
+        function JoinTemporaryChannel(name) end
+        OS.JoinChan("PendTestE")
+        JoinTemporaryChannel = origJoin
+        JoinChannelByName = origJoin
+        origJoin("PendTestE")
+        local st3 = OS.GetChannelSlotStats()
+        assert(st3.pending == 0 and st3.count == base + 1, "joined channel must clear pending reservation immediately")
+
+        assert(OS.IsChannelCapMessage("You can only be in 10 channels at a time.") == true, "cap message 'can only be in' must match")
+        assert(OS.IsChannelCapMessage("You have joined too many channels.") == true, "cap message 'too many channels' must match")
+        assert(OS.IsChannelCapMessage("Hello there") == false, "normal chat must not match cap message")
+      `, "18-1 channel cap semantics");
+
+      const L2 = createLuaState();
+      runLua(L2, `
+        local OS = WildSummons
+        local UI = OS.MainWindow
+        OS.FireWowEvent("ADDON_LOADED", "WildSummons")
+        OS.FireWowEvent("PLAYER_LOGIN")
+        UI.ShowTab("ride")
+        local btn = UI.panels.ride.rideActionBtn
+        assert(btn and btn.text, "rideActionBtn with text must exist")
+        local p, _, _, x0, y0 = btn.text:GetPoint(1)
+        assert(p == "CENTER" and x0 == 0 and y0 == 6, "summon button text must start at CENTER 0,6, got " .. tostring(x0) .. "," .. tostring(y0))
+        if btn._scripts["OnEnter"] then btn._scripts["OnEnter"](btn) end
+        if btn._scripts["OnMouseDown"] then btn._scripts["OnMouseDown"](btn, "LeftButton") end
+        local p2, _, _, x2, y2 = btn.text:GetPoint(1)
+        assert(p2 == "CENTER" and x2 == 0 and y2 == 6,
+          "hover/press must not re-anchor summon button label (got " .. tostring(p2) .. " " .. tostring(x2) .. "," .. tostring(y2) .. ")")
+        if btn._scripts["OnMouseUp"] then btn._scripts["OnMouseUp"](btn, "LeftButton") end
+        if btn._scripts["OnLeave"] then btn._scripts["OnLeave"](btn) end
+        local p3, _, _, x3, y3 = btn.text:GetPoint(1)
+        assert(p3 == "CENTER" and x3 == 0 and y3 == 6, "mouse-up/leave must keep summon button label anchored")
+      `, "18-2 summon button text anchor");
+
+      const L3 = createLuaState();
+      runLua(L3, `
+        local OS = WildSummons
+        OS.FireWowEvent("ADDON_LOADED", "WildSummons")
+        assert(OS.channelCap == 20, "clients without 1.x GetBuildInfo must keep cap 20, got " .. tostring(OS.channelCap))
+        OS.FireWowEvent("PLAYER_LOGIN")
+      `, "18-3 default modern cap");
     },
   },
 ];

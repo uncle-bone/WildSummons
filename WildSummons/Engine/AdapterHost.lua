@@ -527,7 +527,7 @@ OS.After(0.6,function()if not OS.InCombat()and not OS.IsRestricted()then OS.Join
 OS.After(2.1,p);OS.Emit("NETWORKS_CHANGED");return false,"manual_join"
 end
 local v=OS.GetChannelSlotStats()or nil
-if not s and v and v.full then
+if not s and v and v.count>=v.cap then
 OS.Print("Chat channel slots are full. Leave an unused channel (/leave <name>) first.");OS.Emit("NETWORKS_CHANGED");return false,"channel_cap"
 end
 q()

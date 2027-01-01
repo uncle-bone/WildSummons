@@ -21,7 +21,6 @@ ring=X.."ring.tga",divider=X.."divider.tga",accentBar=X.."accent_bar.tga",scroll
 }
 U.FONTS,U.MEDIA_TEX=FONTS,TEX
 U.ASSETS={logo64=V.."logo64.tga",pin_drop=V.."pin_drop.tga"}
-local functions_of=type
 local function TB(v)return fn(v)=="table" end
 local function FS(v)return fn(v)=="string" end
 local W={
@@ -53,16 +52,10 @@ gold={0.961,0.784,0.42,1},goldDark={0.043,0.059,0.086,1},green={0.4,0.87,0.62,1}
 }
 U.PALETTE=P
 
-local function CT(t,path,color,alpha)
- if not t then return end
- if t.SetTexture and path then t:SetTexture(path) end
- if color and t.SetVertexColor then t:SetVertexColor(color[1],color[2],color[3],alpha or color[4] or 1) end
-end
 local function SF(fs,path,size,flags)
  if not fs then return end
  if fs.SetShadowOffset then fs:SetShadowOffset(0,0) end
  if fs.SetFont then
-  local ok,res=pc(pcall,false)
   ok,res=pc(fs.SetFont,fs,path,size or 13,flags or "")
   if not ok or res==false then pc(fs.SetFont,fs,"Fonts\\FRIZQT__.TTF",size or 13,flags or "") end
  end
@@ -269,7 +262,7 @@ subtle={TEX.btnSubtle,TEX.btnSubtleHover,P.dim},
 local BCOL={primary=P.accent,cta=P.accent,purple=P.accent,blue=P.accent,tabActive=P.accent,violet=P.accent2,danger=P.red,red=P.red,gold=P.gold,warn=P.gold,success=P.green,green=P.green,subtle=P.panelSoft,default=P.panelSoft}
 local function BtnPaint(a,variant,hovered)
  if not a then return end
- v=a._osDimmed and true or false
+ local v=a._osDimmed and true or false
  local d=BV[variant]or BV.default
  local en=(not a.IsEnabled or a:IsEnabled()~=false)
  local sl=SliceTex(a)
@@ -318,13 +311,6 @@ function U.AttachButtonPress(a)
  local function set(hover,pressed)
   a._osPressed=pressed and true or false
   BtnPaint(a,a._osVariant or"default",hover and not a._osDimmed)
-  if a.text then
-   local p=a.text.SetPoint
-   if p then
-    a.text:ClearAllPoints()
-    a.text:SetPoint("CENTER",a,"CENTER",pressed and 1 or 0,pressed and -1 or 0)
-   end
-  end
  end
  a:HookScript("OnEnter",function()if not a._osDimmed then set(true,false) end end)
  a:HookScript("OnLeave",function()set(false,false) end)
@@ -367,8 +353,6 @@ function U.SetButtonAttention(b,on)
    b._osPulseOn=false
    if not b._osHover then glow:Hide() end
   end
- elseif b._osSetAttention then
-  b._osSetAttention(v)
  end
 end
 function U.AttachGlowHover(a)
@@ -391,8 +375,8 @@ function U.AttachGlowHover(a)
  if fn(a.HookScript)=="function" then
   a:HookScript("OnEnter",function()if not a._osDimmed then a._osHover=true;CardHover(a,true);if a._osVariant and not a._osIsTab then BtnPaint(a,a._osVariant,true) end end end)
   a:HookScript("OnLeave",function()a._osHover=false;CardHover(a,false);if a._osGlowTex and not a._osAttention then a._osGlowTex:Hide() end;if a._osVariant and not a._osIsTab then BtnPaint(a,a._osVariant,false) end end)
-  a:HookScript("OnMouseDown",function()a._osPressed=true;if a._osVariant and not a._osIsTab then BtnPaint(a,a._osVariant,true) end;if a.text then a.text:ClearAllPoints();a.text:SetPoint("CENTER",a,"CENTER",1,-1) end end)
-  a:HookScript("OnMouseUp",function()a._osPressed=false;if a._osVariant and not a._osIsTab then BtnPaint(a,a._osVariant,true) end;if a.text then a.text:ClearAllPoints();a.text:SetPoint("CENTER",a,"CENTER",0,0) end end)
+  a:HookScript("OnMouseDown",function()a._osPressed=true;if a._osVariant and not a._osIsTab then BtnPaint(a,a._osVariant,true) end end)
+  a:HookScript("OnMouseUp",function()a._osPressed=false;if a._osVariant and not a._osIsTab then BtnPaint(a,a._osVariant,true) end end)
   a:HookScript("OnShow",function()if a._osAttention and a._osGlowTex then a._osGlowTex:Show() end end)
   a:HookScript("OnHide",function()a._osHover=false;a._osPressed=false;if a._osAnimDriver then a._osAnimDriver:SetScript("OnUpdate",nil) end;a._osPulseOn=false;if a._osGlowTex then a._osGlowTex:Hide() end end)
  end
