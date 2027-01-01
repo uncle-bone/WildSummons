@@ -1,23 +1,58 @@
-name: Release to CurseForge
+name: Release
 
 on:
   push:
     tags:
       - 'v*'
 
+permissions:
+  contents: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Package and Upload Addon
-        uses: BigWigsMods/packager@v2
+      - name: Build addon zip
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION=$(sed -n 's/^## Version:[[:space:]]*//p' WildSummons/WildSummons.toc | head -n1 | tr -d '\r')
+          TAG="${GITHUB_REF_NAME}"
+          ZIP="WildSummons-${VERSION}.zip"
+          if [ "v${VERSION}" != "${TAG}" ]; then
+            echo "Tag ${TAG} does not match TOC version v${VERSION}" >&2
+            exit 1
+          fi
+          mkdir -p dist
+          zip -r "dist/${ZIP}" WildSummons -x '*.DS_Store' '*.log' '*.bak' '*.swp'
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+          echo "TAG=${TAG}" >> "$GITHUB_ENV"
+          echo "ZIP=${ZIP}" >> "$GITHUB_ENV"
+          unzip -l "dist/${ZIP}"
+
+      - name: Publish GitHub release
         env:
-          CF_API_TOKEN: ${{ secrets.CF_API_KEY || secrets.CF_API_TOKEN }}
-          GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          NOTES_FILE=$(mktemp)
+          {
+            echo "WildSummons ${TAG} (addon version ${VERSION})."
+            echo
+            echo "- **GitHub download:** https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${ZIP}"
+            echo '- **Local folder (install):** `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\WildSummons` (default WoW path; use `<WoW>\_forever_\Interface\AddOns\WildSummons` for a custom install)'
+            echo '- **Local folder (repo):** `WildSummons/`'
+            echo
+            echo 'Extract the zip so the folder is `Interface\AddOns\WildSummons\WildSummons.toc`, then run `/reload` in game. Use `/ws` (or `/wildsummon` / `/wildsummons`) for commands.'
+            echo
+            echo "See [README.md](https://github.com/${GITHUB_REPOSITORY}#readme) for features, setup, and the fairness guarantees."
+          } > "${NOTES_FILE}"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "dist/${ZIP}" --clobber
+          else
+            gh release create "${TAG}" "dist/${ZIP}" --title "WildSummons ${TAG}" --notes-file "${NOTES_FILE}"
+          fi

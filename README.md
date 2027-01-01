@@ -6,6 +6,15 @@ A lean, clean-room, MIT-licensed universal summoning addon for *World of Warcraf
 
 WildSummons lets riders and warlock drivers see, compare, and coordinate summons across multiple independent addon networks and public chat in one fair, transparent window — with **zero VIP overrides, zero hardcoded players, and zero hidden routing**.
 
+## Download & Install (Build v0.4.5)
+
+- **GitHub download:** [WildSummons-0.4.5.zip](https://github.com/uncle-bone/WildSummons/releases/download/v0.4.5/WildSummons-0.4.5.zip)
+- **Latest release:** https://github.com/uncle-bone/WildSummons/releases/latest
+- **Local folder (install):** `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\WildSummons` (default WoW path; use `<WoW>\_forever_\Interface\AddOns\WildSummons` for a custom install)
+- **Local folder (this repo):** `WildSummons/`
+
+Extract the ZIP so the folder is `Interface\AddOns\WildSummons\WildSummons.toc`, then run `/reload` in game.
+
 - **Repository:** https://github.com/uncle-bone/WildSummons
 - **Upstream:** https://github.com/JustBenji/OpenSummons
 - **Specs:** [FAIRNESS.md](FAIRNESS.md) · [docs/PROTOCOL.md](docs/PROTOCOL.md) · [docs/ADAPTERS.md](docs/ADAPTERS.md)
@@ -17,6 +26,7 @@ WildSummons lets riders and warlock drivers see, compare, and coordinate summons
 - Global table, frame names, and keybinds use the `WildSummons` prefix (for example `WildSummonsCastButton` and `WILDSUMMONS_TOGGLE`).
 - Slash commands: `/ws`, `/wildsummon`, `/wildsummons` (was `/os`, `/opensummon`, `/opensummons`).
 - UI text, packaging metadata, docs, and tests use the WildSummons name.
+- Releases: the `Release` workflow builds `WildSummons-<version>.zip` from `v*` tags and publishes it on GitHub Releases.
 - The `OPENSUM` v1 wire protocol is unchanged (prefix `OPENSUM`, channels `OpenSummonA` / `OpenSummonH`), so WildSummons shares the native network with OpenSummons users. Do not run OpenSummons and WildSummons at the same time: both listen on the same addon prefix and channels.
 
 ## Why WildSummons Exists
@@ -41,7 +51,7 @@ Before installing other third-party summoning addons (such as community-linked f
 
 ## Install / Deploy
 
-- **Players:** Copy the `WildSummons` folder into `<WoW>\_forever_\Interface\AddOns\WildSummons` and run `/reload` (or restart WoW). Release ZIP files from [GitHub Releases](https://github.com/uncle-bone/WildSummons/releases) must be extracted so that the folder is named `WildSummons`. No CurseForge project ID is set yet; the upstream ID belongs to OpenSummons, so add your own `## X-Curse-Project-ID` before publishing there.
+- **Players:** Download [WildSummons-0.4.5.zip](https://github.com/uncle-bone/WildSummons/releases/download/v0.4.5/WildSummons-0.4.5.zip) (or the latest [GitHub Release](https://github.com/uncle-bone/WildSummons/releases/latest)) and extract it into `<WoW>\_forever_\Interface\AddOns\` so the local folder is `Interface\AddOns\WildSummons\` (default `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\WildSummons`). Run `/reload` (or restart WoW). No CurseForge project ID is set; the upstream ID belongs to OpenSummons.
 - **Developers (`deploy.ps1`):** Note that `scripts\deploy.ps1` **deletes all existing files** in the target `WildSummons` folder before copying, and `-TargetDir` must end with `\WildSummons`:
 
 ```powershell
@@ -62,6 +72,13 @@ cd ..
 python tests\fairness_audit.py   # Static zero-VIP, ToS-API, TOC, and byte-budget checks
 node tests\run_lua_tests.mjs     # Fengari Lua 5.1 unit & multi-client integration tests
 ```
+
+## Release Checklist (Every Build)
+
+1. Bump the version in `WildSummons/WildSummons.toc` and `OS.VERSION` in `WildSummons/Core/Init.lua`; they must match.
+2. Update the **Build** version, **GitHub download** link, and **local folder** lines in this README (top Download & Install section and Install / Deploy section).
+3. Update the GitHub repository description (About) with the new build version, download link, and local folder.
+4. Commit, tag `v<version>` on `main`, and push the tag. The `Release` workflow checks the tag against the TOC version, builds `WildSummons-<version>.zip`, and attaches it to the GitHub release.
 
 ## License
 
