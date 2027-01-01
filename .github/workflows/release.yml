@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to build and publish (for example v0.4.5)'
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -13,14 +19,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+
+      - name: Run checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tests/fairness_audit.py
+          cd tests
+          npm install --no-audit --no-fund --loglevel=error
+          node run_lua_tests.mjs
 
       - name: Build addon zip
         shell: bash
         run: |
           set -euo pipefail
           VERSION=$(sed -n 's/^## Version:[[:space:]]*//p' WildSummons/WildSummons.toc | head -n1 | tr -d '\r')
-          TAG="${GITHUB_REF_NAME}"
+          TAG="${{ inputs.tag || github.ref_name }}"
           ZIP="WildSummons-${VERSION}.zip"
           if [ "v${VERSION}" != "${TAG}" ]; then
             echo "Tag ${TAG} does not match TOC version v${VERSION}" >&2
@@ -55,4 +70,17 @@ jobs:
             gh release upload "${TAG}" "dist/${ZIP}" --clobber
           else
             gh release create "${TAG}" "dist/${ZIP}" --title "WildSummons ${TAG}" --notes-file "${NOTES_FILE}"
+          fi
+
+      - name: Update GitHub repository description
+        env:
+          GH_TOKEN: ${{ secrets.REPO_ADMIN_TOKEN || secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          DESC="WildSummons v${VERSION} - zero-VIP universal summoning addon for WoW: Forever (OPENSUM, Wuber, Wyft, Summoners Union, Public Chat). Download: https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${ZIP} | Local folder: WildSummons/ (install to _forever_/Interface/AddOns/WildSummons). MIT, renamed from OpenSummons."
+          if gh repo edit "${GITHUB_REPOSITORY}" --description "${DESC}" --homepage "https://github.com/${GITHUB_REPOSITORY}/releases/latest"; then
+            echo "Updated GitHub repository description."
+          else
+            echo "::notice title=GitHub description not updated::Add a REPO_ADMIN_TOKEN secret (personal access token with Administration write access) to let the Release workflow update the repository description automatically, or update the GitHub description manually per the README release checklist."
           fi
