@@ -6,8 +6,9 @@ A lean, clean-room, MIT-licensed universal summoning addon for *World of Warcraf
 
 WildSummons lets riders and warlock drivers see, compare, and coordinate summons across multiple independent addon networks and public chat in one fair, transparent window — with **zero VIP overrides, zero hardcoded players, and zero hidden routing**.
 
-## Download & Install (Build v0.4.5)
+## Download & Install
 
+- **Build:** v0.4.5
 - **GitHub download:** [WildSummons-0.4.5.zip](https://github.com/uncle-bone/WildSummons/releases/download/v0.4.5/WildSummons-0.4.5.zip)
 - **Latest release:** https://github.com/uncle-bone/WildSummons/releases/latest
 - **Local folder (install):** `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\WildSummons` (default WoW path; use `<WoW>\_forever_\Interface\AddOns\WildSummons` for a custom install)
@@ -51,7 +52,7 @@ Before installing other third-party summoning addons (such as community-linked f
 
 ## Install / Deploy
 
-- **Players:** Download [WildSummons-0.4.5.zip](https://github.com/uncle-bone/WildSummons/releases/download/v0.4.5/WildSummons-0.4.5.zip) (or the latest [GitHub Release](https://github.com/uncle-bone/WildSummons/releases/latest)) and extract it into `<WoW>\_forever_\Interface\AddOns\` so the local folder is `Interface\AddOns\WildSummons\` (default `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\WildSummons`). Run `/reload` (or restart WoW). No CurseForge project ID is set; the upstream ID belongs to OpenSummons.
+- **Players:** Download the ZIP and install path from [Download & Install](#download--install) above, extract it into `<WoW>\_forever_\Interface\AddOns\` so the local folder is `Interface\AddOns\WildSummons\`, then run `/reload` (or restart WoW). No CurseForge project ID is set; the upstream ID belongs to OpenSummons.
 - **Developers (`deploy.ps1`):** Note that `scripts\deploy.ps1` **deletes all existing files** in the target `WildSummons` folder before copying, and `-TargetDir` must end with `\WildSummons`:
 
 ```powershell
@@ -76,9 +77,9 @@ node tests\run_lua_tests.mjs     # Fengari Lua 5.1 unit & multi-client integrati
 ## Release Checklist (Every Build)
 
 1. Bump the version in `WildSummons/WildSummons.toc` and `OS.VERSION` in `WildSummons/Core/Init.lua`; they must match.
-2. Update the **Build** version, **GitHub download** link, and **local folder** lines in this README (top Download & Install section and Install / Deploy section).
-3. Update the GitHub repository description (About) with the new build version, download link, and local folder.
-4. Commit, tag `v<version>` on `main`, and push the tag. The `Release` workflow checks the tag against the TOC version, builds `WildSummons-<version>.zip`, and attaches it to the GitHub release.
+2. Update the **Build** version, **GitHub download** link, and **local folder** lines in the top [Download & Install](#download--install) section of this README.
+3. Commit, tag `v<version>` on `main`, and push the tag. The `Release` workflow runs the checks, verifies the tag against the TOC version, builds `WildSummons-<version>.zip`, and publishes the GitHub release with the download link and local folder in its notes.
+4. The `Release` workflow updates the GitHub repository description (About) with the new build version, download link, and local folder when the `REPO_ADMIN_TOKEN` secret is set. That secret must be a personal access token with Administration write access. Without the secret, update the GitHub description manually.
 
 ## License
 
