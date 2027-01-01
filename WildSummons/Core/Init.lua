@@ -10,7 +10,7 @@ local function H(v)return T(v)=="string"end
 local function I(v)return T(v)=="number"end
 local function G(s)return s:match("^%s*(.-)%s*$")or""end
 OS.NAME,OS.DISPLAY_NAME,OS.PROTO,OS.SOUL_SHARD_ID=Bh or"WildSummons","WildSummons",1,6265
-OS.VERSION="0.4.5"
+OS.VERSION="0.4.6"
 local function M(v)
 if v==nil then return false end
 local a=issecretvalue
@@ -545,7 +545,31 @@ local a=OS.Now()
 if a<As or(a-As)>=2 then A6,As={},a;local l,c=Ah();AS(l,c,A6)end
 return A6[b]==true
 end
-OS.channelCap=20
+local function GA()
+if B(GetBuildInfo)then
+local o,v=D(GetBuildInfo)
+if o and H(v)then
+local n=An(v:match("^(%d+)"))
+if n and n<2 then return 10 end
+end
+end
+return 20
+end
+OS.channelCap=GA()
+local gq={}
+local function gP()
+local w=OS.Now()
+for k,t in O(gq)do if (w-t)>=4 then gq[k]=nil end end
+end
+local function gS(l,f,nm)
+if not l then return false end
+local t=nm:lower()
+for i=1,#l,f do
+local v=l[i+1]
+if H(v)and v:lower()==t then return true end
+end
+return false
+end
 function OS.GetChannelSlotStats()
 local b,f=Ah()
 local a,d=0,0
@@ -558,11 +582,21 @@ if f==3 and E(b[i+2])and b[i+2]==true then d=d+1 end
 end
 end
 end
+local pd=0
+gP()
+for k in O(gq)do
+if b and gS(b,f,k)then gq[k]=nil else pd=pd+1 end
+end
 local c=L(1,K(N(OS.channelCap,20)))
 if a>c then c=a;OS.channelCap=a end
-return{count=a,disabled=d,cap=c,free=L(0,c-a),full=a>=c}
+local u=a+pd
+return{count=a,disabled=d,cap=c,free=L(0,c-u),full=u>=c,pending=pd}
 end
-function OS.NoteChannelCapHit()OS.channelCap=L(1,OS.GetChannelSlotStats().count);return OS.channelCap end
+function OS.NoteChannelCapHit()
+for k in O(gq)do gq[k]=nil end
+OS.channelCap=L(1,OS.GetChannelSlotStats().count)
+return OS.channelCap
+end
 local function Ad(a)return G(C(a,""):gsub("^%d+%.%s*","")):lower()end
 local function At(d)
 local e=Ad(d);if e==""then return 0,nil,false end
@@ -671,7 +705,7 @@ if b>0 and not f then return b end
 if b==0 and OS.GetChannelSlotStats().full then return 0,"channel_cap"end
 if not A9()then return 0,"restricted"end
 local d=(B(JoinTemporaryChannel)and JoinTemporaryChannel)or(B(JoinChannelByName)and JoinChannelByName)
-if d then Ai();D(d,e or a)end
+if d then Ai();gq[a:lower()]=OS.Now();D(d,e or a)end
 return OS.GetChannelIdByName(a)
 end
 function OS.LeaveChan(c)
@@ -680,7 +714,7 @@ if OS.IsTestMode()then return true end
 local l,_,d=a:lower(),At(a)
 local b=d or a
 if not A9()then Q[l]=b;return false end
-Q[l]=nil
+Q[l],gq[l]=nil,nil
 if not B(LeaveChannelByName)then return false end
 Au[l]=OS.Now();Ai();return D(LeaveChannelByName,b)and true or false
 end
@@ -793,9 +827,10 @@ end
 function OS.IsChannelCapMessage(c)
 local s=C(c,"");if s==""then return false end
 local b=s:lower()
-if b:find("maximum number of channels",1,true)or b:find("too many chat channels",1,true)then return true end
+if b:find("maximum number of channels",1,true)or b:find("too many chat channels",1,true)or b:find("too many channels",1,true)or b:find("can only be in",1,true)or b:find("channels at a time",1,true)or b:find("channel limit",1,true)then return true end
 local a;a,AX,AY=Bc(s,OS.Plain(_G.ERR_TOO_MANY_CHAT_CHANNELS),AX,AY);if a then return true end
-a,AZ,Ba=Bc(s,OS.Plain(_G.ERR_CHAT_CHANNEL_LIMIT_EXCEEDED),AZ,Ba);return a
+a,AZ,Ba=Bc(s,OS.Plain(_G.ERR_CHAT_CHANNEL_LIMIT_EXCEEDED),AZ,Ba);if a then return true end
+a,AZ,Ba=Bc(s,OS.Plain(_G.ERR_TOO_MANY_CHANNELS),AZ,Ba);return a
 end
 local Bq={
 NOT_ALLOWED_IN_CHANNEL="Blocked by server (busy/full)",
@@ -1017,7 +1052,7 @@ t[k]=true
 local n=0;for _ in O(t)do n=n+1 end
 if n>=2 then
 pVW,pV,pVN=true,{},0
-OS.Print("|cffffd100A newer version (v"..vs..") is available on CurseForge (you have v"..OS.VERSION..").|r")
+OS.Print("|cfff5c86bA newer version (v"..vs..") is available on CurseForge (you have v"..OS.VERSION..").|r")
 return true
 end
 return false

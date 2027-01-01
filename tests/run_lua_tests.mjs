@@ -3920,7 +3920,7 @@ const suites = [
         OS.MainWindow.Create()
 
         -- 1. Version bump & default ruleset == ""
-        assert(OS.VERSION == "0.4.5", "v0.4.5 OS.VERSION must be 0.4.5, got " .. tostring(OS.VERSION))
+        assert(OS.VERSION == "0.4.6", "v0.4.6 OS.VERSION must be 0.4.6, got " .. tostring(OS.VERSION))
         assert(OS.DEFAULTS.driver.ruleset == "", "OS.DEFAULTS.driver.ruleset must default to empty string, got " .. tostring(OS.DEFAULTS.driver.ruleset))
 
         -- 2. ERR_DECLINE_GROUP_S sends N~declined and removes queue entry
@@ -8246,7 +8246,7 @@ const suites = [
           OS.MainWindow.Create()
           OS.MainWindow.frame:Hide()
 
-          -- B:Ping() sends f[7]="2.6.5" + 4-char f[8]; D f[11] & R f[6] stay OS.VERSION ("0.4.5")
+          -- B:Ping() sends f[7]="2.6.5" + 4-char f[8]; D f[11] & R f[6] stay OS.VERSION ("0.4.6")
           OS.ChannelOutbox.Reset(); MockState.sentAddon = {}
           wb:Ping()
           local qn, qm = CntSent("WUBER", "CHANNEL", "WuberRideH", "Q~1~")
@@ -8258,15 +8258,15 @@ const suites = [
           MockState.sentAddon = {}
           OS.Driver.Open("Orgrimmar", 25000, 3, "VerCheck")
           local dn, dm = CntSent("WUBER", "CHANNEL", "WuberRideH", "D~1~")
-          assert(dn >= 1 and OS.Split(dm.msg, "~")[13] == "0.4.5" and OS.Split(dm.msg, "~")[13] == OS.VERSION,
-            "Outbound D f[11] must stay OS.VERSION ('0.4.5'), got " .. tostring(dm and OS.Split(dm.msg, "~")[13]))
+          assert(dn >= 1 and OS.Split(dm.msg, "~")[13] == "0.4.6" and OS.Split(dm.msg, "~")[13] == OS.VERSION,
+            "Outbound D f[11] must stay OS.VERSION ('0.4.6'), got " .. tostring(dm and OS.Split(dm.msg, "~")[13]))
           OS.Driver.Close()
 
           MockState.sentAddon = {}
           wb:SendRequest("SomeReqDrv", { id = "AbCdEf", dest = "Orgrimmar", price = 25000 })
           local rn, rm = CntSent("WUBER", "WHISPER", "SomeReqDrv", "R~1~")
-          assert(rn == 1 and OS.Split(rm.msg, "~")[8] == "0.4.5" and OS.Split(rm.msg, "~")[8] == OS.VERSION,
-            "Outbound R f[6] must stay OS.VERSION ('0.4.5')")
+          assert(rn == 1 and OS.Split(rm.msg, "~")[8] == "0.4.6" and OS.Split(rm.msg, "~")[8] == OS.VERSION,
+            "Outbound R f[6] must stay OS.VERSION ('0.4.6')")
 
           MockState.sentAddon = {}
           OS.FireWowEvent("CHAT_MSG_ADDON", "WUBER", "K~1~PlainWhisTarget", "WHISPER", "KPeer")
@@ -10964,18 +10964,18 @@ const suites = [
           MockState.prints = {}
           OS.Block.Add("BlkVerDrv", "driver")
           OS.Block.Add("BlkVerRdr", "rider")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.6"), "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.6", "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~SlfReq~Orgrimmar~25000~~0.4.6", "WHISPER", "Test Warlock")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.6"), "CHANNEL", "BlkVerDrv", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.6", "CHANNEL", "BlkVerRdr", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~BlkReq~Orgrimmar~25000~~0.4.6", "WHISPER", "BlkVerRdr")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.7"), "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.7", "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~SlfReq~Orgrimmar~25000~~0.4.7", "WHISPER", "Test Warlock")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.7"), "CHANNEL", "BlkVerDrv", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.7", "CHANNEL", "BlkVerRdr", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~BlkReq~Orgrimmar~25000~~0.4.7", "WHISPER", "BlkVerRdr")
           local secV, secK = "SEC_VER_099", "SEC_KEY_099"
           MockState.secretSet[secV] = true; MockState.secretSet[secK] = true
           local err0 = #__OS_TEST_ERRORS
-          assert(OS.NotePeerVersion(secV, "secpeer1") == false and OS.NotePeerVersion(secV, "secpeer2") == false and OS.NotePeerVersion("0.4.6", secK) == false)
+          assert(OS.NotePeerVersion(secV, "secpeer1") == false and OS.NotePeerVersion(secV, "secpeer2") == false and OS.NotePeerVersion("0.4.7", secK) == false)
           assert(#__OS_TEST_ERRORS == err0, "17u-19 secret NotePeerVersion args must not error")
-          for _, badV in ipairs({ "9.9.9|H", "999.0.0", "100.0.0", "0.100.0", "0.4.1000", "0.4.5", "0.4.4", "0.4.3", "v0.4.6", "" }) do
+          for _, badV in ipairs({ "9.9.9|H", "999.0.0", "100.0.0", "0.100.0", "0.4.1000", "0.4.5", "0.4.4", "0.4.3", "v0.4.7", "" }) do
             OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD(badV), "CHANNEL", "BadPeerA", "", "", 7, "7. OpenSummonH")
             OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~" .. badV, "CHANNEL", "BadPeerB", "", "", 7, "7. OpenSummonH")
           end
@@ -10985,23 +10985,23 @@ const suites = [
           OS.FireWowEvent("CHAT_MSG_ADDON", "WUBER", "Q~1~1~~~~~~2.9.31", "CHANNEL", "WubVer3", "", "", 8, "8. WuberRideH")
           assert(CntVerPrints() == 0, "17u-19(d) self/blocked/secret/malformed/WUBER 2.9.31 must print 0 notices, got " .. CntVerPrints())
 
-          -- (a) 1 non-self peer sending 0.4.6 across D, Q, and R still prints 0 notices
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.6"), "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.6", "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~OneReq~Orgrimmar~25000~~0.4.6", "WHISPER", "VerPeerOne")
-          assert(CntVerPrints() == 0, "17u-19(a) 1 peer on 0.4.6 across D/Q/R must print 0 notices, got " .. CntVerPrints())
+          -- (a) 1 non-self peer sending 0.4.7 across D, Q, and R still prints 0 notices
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.7"), "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.7", "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~OneReq~Orgrimmar~25000~~0.4.7", "WHISPER", "VerPeerOne")
+          assert(CntVerPrints() == 0, "17u-19(a) 1 peer on 0.4.7 across D/Q/R must print 0 notices, got " .. CntVerPrints())
 
-          -- (b) 2nd distinct peer on 0.4.6 (via Q) prints CurseForge update notice exactly once
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.6", "CHANNEL", "VerPeerTwo", "", "", 7, "7. OpenSummonH")
+          -- (b) 2nd distinct peer on 0.4.7 (via Q) prints CurseForge update notice exactly once
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.7", "CHANNEL", "VerPeerTwo", "", "", 7, "7. OpenSummonH")
           local n1, msg1 = CntVerPrints()
-          assert(n1 == 1 and msg1:find("v0.4.6", 1, true) and msg1:find("v" .. OS.VERSION, 1, true),
-            "17u-19(b) 2nd distinct peer on 0.4.6 must print CurseForge notice once, got n=" .. n1 .. " msg=" .. tostring(msg1))
+          assert(n1 == 1 and msg1:find("v0.4.7", 1, true) and msg1:find("v" .. OS.VERSION, 1, true),
+            "17u-19(b) 2nd distinct peer on 0.4.7 must print CurseForge notice once, got n=" .. n1 .. " msg=" .. tostring(msg1))
 
-          -- (c) 3rd peer on 0.4.6 AND 2 distinct peers on 0.4.7 in the same session print 0 extra notices
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.6"), "CHANNEL", "VerPeerThree", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.7"), "CHANNEL", "VerPeer47A", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~Req47B~Orgrimmar~25000~~0.4.7", "WHISPER", "VerPeer47B")
-          assert(CntVerPrints() == 1, "17u-19(c) 3rd peer on 0.4.6 & 2 peers on 0.4.7 must print 0 extra notices, got " .. CntVerPrints())
+          -- (c) 3rd peer on 0.4.7 AND 2 distinct peers on 0.4.8 in the same session print 0 extra notices
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.7"), "CHANNEL", "VerPeerThree", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.8"), "CHANNEL", "VerPeer47A", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~Req47B~Orgrimmar~25000~~0.4.8", "WHISPER", "VerPeer47B")
+          assert(CntVerPrints() == 1, "17u-19(c) 3rd peer on 0.4.7 & 2 peers on 0.4.8 must print 0 extra notices, got " .. CntVerPrints())
           OS.Driver.Close()
         `, "17u-19 #1363 peer version 2-peer quorum, one-shot CurseForge notice & spoof/WUBER rejection");
 
@@ -11014,11 +11014,11 @@ const suites = [
           OS.db.driver.autoInvite = false
           OS.Driver.Open("Orgrimmar", 25000, 3, "VerNoticeR")
           MockState.prints = {}
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "D~1~Orgrimmar~1454~452~638~20000~open~3~0~H~0.4.6~~~EU-PvE~~WL:60~A6939~1", "CHANNEL", "PeerD1", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~VerReq~Orgrimmar~25000~~0.4.6", "WHISPER", "PeerR2")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "D~1~Orgrimmar~1454~452~638~20000~open~3~0~H~0.4.7~~~EU-PvE~~WL:60~A6939~1", "CHANNEL", "PeerD1", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~VerReq~Orgrimmar~25000~~0.4.7", "WHISPER", "PeerR2")
           local n = 0
           for i = 1, #MockState.prints do if MockState.prints[i]:find("CurseForge", 1, true) then n = n + 1 end end
-          assert(n == 1, "OPENSUM R as 2nd distinct peer on 0.4.6 must trigger CurseForge notice once, got " .. n)
+          assert(n == 1, "OPENSUM R as 2nd distinct peer on 0.4.7 must trigger CurseForge notice once, got " .. n)
           OS.Driver.Close()
         `, "OPENSUM R 2nd-peer quorum check");
       });

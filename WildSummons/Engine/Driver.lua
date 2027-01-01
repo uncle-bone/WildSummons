@@ -22,7 +22,7 @@ local function u(a,b)return F(0,T(z(a,b or 0)))end
 local function aV(a)return a and a~="whisper"end
 local function ac(a)return aV(a)and a~="sumunion"end
 local function ak(a)return(a.isQuickRide or a.adapterId=="sumunion"or a.adapterId=="wyft")and"Free"or nil end
-local aW={native="[|cff38bdf8OS|r]",wuber="[|cffa855f7W|r]",wyft="[|cff2dd4bfWY|r]",sumunion="[|cff34d399U|r]",whisper="[|cff94a3b8Whisp|r]"}local function D(a,c)if not a or not c or a==""or c==""then return false end
+local aW={native="[|cff38bdf8OS|r]",wuber="[|cffa855f7W|r]",wyft="[|cff5fd4c8WY|r]",sumunion="[|cff34d399U|r]",whisper="[|cff8294a9Whisp|r]"}local function D(a,c)if not a or not c or a==""or c==""then return false end
 if a==c then return true end
 local d=b.AltRealmlessKey(a)if d and d==c then return true end
 local b=b.AltRealmlessKey(c)return b~=nil and b==a end
@@ -461,7 +461,7 @@ if#a.queue>0 or H()or n()or b.PlayerIsAFK()or b.PlayerIsDead()or b.PlayerInInsta
 local g={id=f.id,rider=C(q),rawRider=q,key=m,adapterId=f.adapterId,dest=(r~=""and r or A),price=v,isQuickRide=t,qrExpiresAt=t and(z+aT)or nil,status="pending",stage="queued",}a.queue[#a.queue+1]=g
 a.lastRiderAskAt=z
 if t then if a.IsBroadcasting()then E()end
-c()b.PlayAlert("request")j("New |cfffbbf24[QUICK]|r"..(aW[g.adapterId]or"").." from "..g.rider.." ("..x(g.price,"Free")..") — click Accept within 5s!")local o=g.id
+c()b.PlayAlert("request")j("New |cfff5c86b[QUICK]|r"..(aW[g.adapterId]or"").." from "..g.rider.." ("..x(g.price,"Free")..") — click Accept within 5s!")local o=g.id
 b.After(aT,function()local b,d=s(o)if not b or b.stage~="queued"then return end
 b.qrExpiresAt=nil
 L(a.queue,d)ag(b.adapterId,b.rawRider or b.rider,b.id,"timeout",false)if not b._qrRestricted and not H()and not n()then p()e().acceptQuickRides=false

@@ -1800,7 +1800,7 @@ OS.RegisterPrefix("WUBER");WS.a,WS.p,WS.x,WS.l,WS.s,WS.b,WS.t,WS.f,WS.r,WS.c=tru
 local js=0;for i=1,12 do
 local nm="Wuber"..CW[i]..f;local lw,e=nm:lower(),{n=nm,md={},mn=0,od={},on=0,pr={},pn=0,sm={}};WS.s[i],WS.b[lw]=e,e
 if Ci(nm)>0 then WS.p[lw],e.p,e.j=true,true,true elseif OS.IsChannelDisabled(nm)then WS.p[lw],e.p,e.d=true,true,true
-else js=js+1;local function DJ()if IsCB()then return end;if OS.GetChannelSlotStats().full then e.c=true;return end;WS.x[lw]=nm;local c,je=OS.JoinChan(nm);if je=="channel_cap"then e.c,WS.x[lw]=true,nil elseif je=="restricted"then WS.x[lw]=nil elseif c and c>0 then e.j=true;HC(nm)end end;if js==1 then DJ()else AT((js-1)*0.25,DJ)end end
+else js=js+1;local function DJ()if IsCB()then return end;if OS.GetChannelSlotStats().full then e.c=true;return end;WS.x[lw]=nm;local c,je=OS.JoinChan(nm);if je=="channel_cap"then e.c,WS.x[lw]=true,nil;OS.StopWuberScan("channel cap reached")elseif je=="restricted"then WS.x[lw]=nil elseif c and c>0 then e.j=true;HC(nm)end end;if js==1 then DJ()else AT((js-1)*0.25,DJ)end end
 AT(3.5+(i-1)*0.25,function()local c=Ci(nm);if c>0 then e.j=true;OS.SendAddonMsg("WUBER","Q~1~1~~~~~~"..OS.VERSION.."~"..OS.NewId():sub(1,4),"CHANNEL",c)end end)
 end
 AT(60,function()OS.StopWuberScan("complete (60s)")end);PR("Scanning 12 Wuber slots (60s)...");return true

@@ -3,7 +3,7 @@ local WMP={pins={}}
 OS.WorldMapPins=WMP
 local floor,min,max,log,pcall,type=math.floor,math.min,math.max,math.log,pcall,type
 local Num,_f,Str,_b,_e=OS.Num,OS.OptNum,OS.Str,OS.IsSecret,OS.FormatMoney
-local _D,_u="Interface\\Cooldown\\star4",{0.984,0.749,0.141,0.30}
+local _D,_u="Interface\\AddOns\\WildSummons\\Media\\theme\\glow.tga",{0.961,0.784,0.42,0.30}
 local _m,_E,_v=0.025,0.2,64
 local CT,TP,BT,TL,TR,BG,AW,OV="CENTER","TOP","BOTTOM","TOPLEFT","TOPRIGHT","BACKGROUND","ARTWORK","OVERLAY"
 local _S={large={40,54,54,26,44,18,15},small={30,40,40,20,32,13,14},logo={30,30,0,24,40,0,14}}
@@ -296,14 +296,14 @@ if canvas.GetFrameLevel and pin.SetFrameLevel then pin:SetFrameLevel(max(2600,_n
 pin:RegisterForClicks("LeftButtonUp")
 local glow=_tx(pin,BG,-1,_D,44,TP,-18)
 if glow.SetBlendMode then glow:SetBlendMode("ADD")end
-if glow.SetVertexColor then glow:SetVertexColor(0.680,0.360,1.000,0.14)end
+if glow.SetVertexColor then glow:SetVertexColor(0.486,0.420,1.000,0.16)end
 local drop,icon,ring=_tx(pin,AW,0,T.ASSETS.pin_drop,54),_tx(pin,AW,2,T.ASSETS.logo64,26,TP,-18),_tx(pin,AW,3,T.WOW.goldRing,30)
 ring:Hide()
 local pShadow=pin:CreateTexture(nil,BG,nil,-2)
 T.SetSolid(pShadow,{0.02,0.02,0.05,0.80})
 local priceBg=CreateFrame("Frame",nil,pin,"BackdropTemplate")
 priceBg:SetSize(46,15);priceBg:SetPoint(BT,pin,TP,0,1)
-T.PaintBackdrop(priceBg,{0.067,0.078,0.125,0.96},{0.95,0.78,0.25,0.95},"pill")
+T.PaintBackdrop(priceBg,{0.055,0.086,0.125,0.96},{0.961,0.784,0.42,0.95},"pill")
 pShadow:SetPoint(TL,priceBg,TL,1,-1);pShadow:SetPoint("BOTTOMRIGHT",priceBg,"BOTTOMRIGHT",1,-2)
 local pText=priceBg:CreateFontString(nil,OV,"GameFontHighlightSmall");pText:SetPoint(CT,0,0)
 pin.glow,pin.drop,pin.icon,pin.ring,pin.priceBg,pin.priceText,pin.priceShadow=glow,drop,icon,ring,priceBg,pText,pShadow
@@ -462,13 +462,13 @@ pop.offer,WMP._activePin=o,pin
 WMP._popMeta={mapID=mapID or WMP._lastMapID,x=pin.cluster and pin.cluster.x or nil,y=pin.cluster and pin.cluster.y or nil,isQr=o.isQuick and true or false,dKey=(o.driver and o.driver.key)or""}
 local pStr,acc=_e(o.price,o.isQuick and"Free"or nil),o.isQuick and"gold"or"purple"
 T.SetWindowChromeAccent(pop,acc);T.SetSummonButtonAccent(pop.reqBtn,acc)
-if pop.divider then T.SetSolid(pop.divider,o.isQuick and _u or{0.62,0.52,0.30,0.90})end
-pop.titleTxt:SetText("|cfff8fafc"..OS.TruncUtf8(o.dest,20).."|r")
-pop.priceTxt:SetText((o.isQuick and"|cfffbbf24"or"|cfff8fafc")..pStr.."|r")
-if o.isQuick then pop.badgeTxt:SetText("|cfffbbf24QUICK RIDE · "..tostring(o.qrCount).." open|r")
+if pop.divider then local qc=o.isQuick and T.PALETTE.gold or T.PALETTE.divider;T.SetSolid(pop.divider,qc)end
+pop.titleTxt:SetText("|cffe8eef7"..OS.TruncUtf8(o.dest,20).."|r")
+pop.priceTxt:SetText((o.isQuick and"|cfff5c86b"or"|cffe8eef7")..pStr.."|r")
+if o.isQuick then pop.badgeTxt:SetText("|cfff5c86bQUICK RIDE · "..tostring(o.qrCount).." open|r")
 elseif o.driver then
 local st=(o.driver.seats~=nil and not _b(o.driver.seats))and(" · "..tostring(o.driver.seats).." seats")or""
-pop.badgeTxt:SetText("|cff94a3b8"..OS.TruncUtf8(Str(o.driver.name,"Driver"),18)..st.."|r")
+pop.badgeTxt:SetText("|cff8294a9"..OS.TruncUtf8(Str(o.driver.name,"Driver"),18)..st.."|r")
 end
 pop.reqBtn.text:SetText("Request Summon")
 if pop.reqBtn.sub then
@@ -652,7 +652,7 @@ _pp(pin,canvas,c,w,h,pinScale,level,md,st)
 local isQr=offer.isQuick
 local pFmt=_e(offer.price,isQr and"Free"or nil)
 local pLbl=(not isQr and c.count>1)and("~"..pFmt)or pFmt
-local pTxt=(isQr and"|cfffbbf24"or(c.hasOpen and"|cfffef08a"or"|cff94a3b8"))..pLbl.."|r"
+local pTxt=(isQr and"|cfff5c86b"or(c.hasOpen and"|cfff5c86b"or"|cff8294a9"))..pLbl.."|r"
 if pin._lastPriceTxt~=pTxt then pin._lastPriceTxt=pTxt;pin.priceText:SetText(pTxt)end
 pin._ll=#pLbl;_pw(pin,md,#pLbl)
 local ht=pin._hoverT or 0
@@ -723,4 +723,4 @@ OS.RegisterEvent("PLAYER_LOGIN",_hm)
 OS.RegisterEvent("PLAYER_REGEN_ENABLED",function()
 if WMP._pendCombat then WMP._pendCombat,WMP._lastDataSig,WMP._lastViewSig,WMP._lastCanvas=nil;WMP.SyncToggleBtn();if _im()then WMP.Refresh()end end
 end)
-OS.Every(0.5,function()if _im()then WMP.Refresh()end end)
+OS.Every(1,function()if _im()then WMP.Refresh()end end)
