@@ -3,7 +3,7 @@ local WMP={pins={}}
 OS.WorldMapPins=WMP
 local floor,min,max,log,pcall,type=math.floor,math.min,math.max,math.log,pcall,type
 local Num,_f,Str,_b,_e=OS.Num,OS.OptNum,OS.Str,OS.IsSecret,OS.FormatMoney
-local _D,_u="Interface\\AddOns\\WildSummons\\Media\\theme\\glow.tga",{0.961,0.784,0.42,0.30}
+local _D="Interface\\AddOns\\WildSummons\\Media\\theme\\glow.tga"
 local _m,_E,_v=0.025,0.2,64
 local CT,TP,BT,TL,TR,BG,AW,OV="CENTER","TOP","BOTTOM","TOPLEFT","TOPRIGHT","BACKGROUND","ARTWORK","OVERLAY"
 local _S={large={40,54,54,26,44,18,15},small={30,40,40,20,32,13,14},logo={30,30,0,24,40,0,14}}
@@ -209,8 +209,8 @@ else dr,dg,db=0.46+t*0.22,0.46+t*0.22,0.54+t*0.24 end
 if pin.drop and pin.drop.SetVertexColor then pin.drop:SetVertexColor(dr,dg,db,1)end
 if pin.ring and pin.ring.SetVertexColor then pin.ring:SetVertexColor(dr,dg,db,1)end
 if pin.glow and pin.glow.SetVertexColor then
-if qr then pin.glow:SetVertexColor(0.984,0.749,0.141,0.22+t*0.56)
-elseif c and c.hasOpen then pin.glow:SetVertexColor(0.76,0.44,1.0,0.14+t*0.56)
+if qr then pin.glow:SetVertexColor(0.961,0.784,0.42,0.22+t*0.56)
+elseif c and c.hasOpen then pin.glow:SetVertexColor(0.62,0.55,1.0,0.14+t*0.56)
 else pin.glow:SetVertexColor(0.58,0.56,0.72,0.08+t*0.36)end
 end
 if pin.icon and pin.icon.SetVertexColor then

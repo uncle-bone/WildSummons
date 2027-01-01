@@ -10,7 +10,7 @@ local function H(v)return T(v)=="string"end
 local function I(v)return T(v)=="number"end
 local function G(s)return s:match("^%s*(.-)%s*$")or""end
 OS.NAME,OS.DISPLAY_NAME,OS.PROTO,OS.SOUL_SHARD_ID=Bh or"WildSummons","WildSummons",1,6265
-OS.VERSION="0.4.6"
+OS.VERSION="0.4.7"
 local function M(v)
 if v==nil then return false end
 local a=issecretvalue
@@ -702,7 +702,11 @@ Q[a:lower()]=nil
 if OS.IsTestMode()then return 99 end
 local b,e,f=At(a)
 if b>0 and not f then return b end
-if b==0 and OS.GetChannelSlotStats().full then return 0,"channel_cap"end
+if b==0 then
+local st=OS.GetChannelSlotStats()
+if st.count>=st.cap then return 0,"channel_cap"end
+if st.full then return 0,"channel_pending"end
+end
 if not A9()then return 0,"restricted"end
 local d=(B(JoinTemporaryChannel)and JoinTemporaryChannel)or(B(JoinChannelByName)and JoinChannelByName)
 if d then Ai();gq[a:lower()]=OS.Now();D(d,e or a)end

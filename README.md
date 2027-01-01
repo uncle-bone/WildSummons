@@ -8,8 +8,8 @@ WildSummons lets riders and warlock drivers see, compare, and coordinate summons
 
 ## Download & Install
 
-- **Build:** v0.4.6
-- **GitHub download:** [WildSummons-0.4.6.zip](https://github.com/uncle-bone/WildSummons/releases/download/v0.4.6/WildSummons-0.4.6.zip)
+- **Build:** v0.4.7
+- **GitHub download:** [WildSummons-0.4.7.zip](https://github.com/uncle-bone/WildSummons/releases/download/v0.4.7/WildSummons-0.4.7.zip)
 - **Latest release:** https://github.com/uncle-bone/WildSummons/releases/latest
 - **Local folder (install):** `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\WildSummons` (default WoW path; use `<WoW>\_forever_\Interface\AddOns\WildSummons` for a custom install)
 - **Local folder (this repo):** `WildSummons/`
@@ -30,6 +30,8 @@ Extract the ZIP so the folder is `Interface\AddOns\WildSummons\WildSummons.toc`,
 - Releases: the `Release` workflow builds `WildSummons-<version>.zip` from `v*` tags and publishes it on GitHub Releases.
 - UI reskin (v0.4.6): WildAuras-style theme — deep navy panels, cyan/violet/gold accents, Barlow + Rajdhani fonts, 9-slice buttons/cards, and fresh `logo64.tga` / `pin_drop.tga` artwork; falls back to solid backdrops when slice margins are unavailable.
 - Channel safety (v0.4.6): 1.x clients default to the 10-channel limit (modern clients 20), pending join requests count against the cap for 4s, channel-limit message detection is wider, and Wuber scans stop when the cap is reached.
+- Channel cap fix (v0.4.7): a pending join reservation no longer reports a real cap hit, so adapters cannot shrink `OS.channelCap` below the client's real channel limit; `JoinChan` now returns `channel_pending` while reservations fill the cap, and tests cover 1.x 10-channel detection, reservation expiry, and cap messages.
+- Button polish (v0.4.7): Summon/CTA buttons keep their two-line label positions on hover and press; dead theme code was removed.
 - Performance (v0.4.6): World Map Pins refresh every 1s (was 0.5s) and connection diagnostics refresh every 10s (was 5s); timers, caches, and tickers were audited.
 - Upstream sync (v0.4.6): includes all upstream OpenSummons v0.4.5 changes (latest upstream release).
 - The `OPENSUM` v1 wire protocol is unchanged (prefix `OPENSUM`, channels `OpenSummonA` / `OpenSummonH`), so WildSummons shares the native network with OpenSummons users. Do not run OpenSummons and WildSummons at the same time: both listen on the same addon prefix and channels.
@@ -38,7 +40,7 @@ Extract the ZIP so the folder is `Interface\AddOns\WildSummons\WildSummons.toc`,
 
 1. **Universal ("Phone + Pluggable Apps"):** Runs its own open `OPENSUM` protocol and loads pluggable network adapters — including clean-room read/write bridges to `WUBER` (with dynamic overflow channel discovery), **Wyft** (`WYFT`, supporting `0c` Free rides and `WyftRide*`/`WyftNet` channels), and **The Summoners Union** (`SUMUNION`, MIT License, Copyright (c) 2026 OrganicCarrots), public chat parsing, plus stubs for future adapters.
 2. **Provably Fair (Zero-VIP):** Every player's sort position comes strictly from transparent, client-side rules in [FAIRNESS.md](FAIRNESS.md), enforced by automated tests.
-3. **Lean & ToS-Safe:** WildAuras-style UI with original emblem/pin art and bundled theme media (`logo64.tga`, `pin_drop.tga`, 26 9-slice theme TGAs, 4 OFL fonts — Barlow/Rajdhani; ~1.6 MiB total, no external libraries). Protected actions — casting *Ritual of Summoning*, opening Trade, kicking, and posting `/Services` ads — always require a real player click. Default-ON convenience helpers (`autoInvite`, `autoAcceptInvite`, `autoKickAfterThanks` after clicking `Thank & Finish`) plus opt-in `autoLeaveOnCancel` (default OFF), automated Wuber whisper discovery (`<= 12/min`), whisper `Q` replies, bounty whispers, and opt-in `Whisper-Back /Services` are documented openly below.
+3. **Lean & ToS-Safe:** WildAuras-style UI with original emblem/pin art and bundled theme media (`logo64.tga`, `pin_drop.tga`, 26 theme TGAs (9-slice panels/buttons, rings, glows), 4 OFL fonts — Barlow/Rajdhani; ~1.6 MiB total, no external libraries). Protected actions — casting *Ritual of Summoning*, opening Trade, kicking, and posting `/Services` ads — always require a real player click. Default-ON convenience helpers (`autoInvite`, `autoAcceptInvite`, `autoKickAfterThanks` after clicking `Thank & Finish`) plus opt-in `autoLeaveOnCancel` (default OFF), automated Wuber whisper discovery (`<= 12/min`), whisper `Q` replies, bounty whispers, and opt-in `Whisper-Back /Services` are documented openly below.
 
 ## Features
 
