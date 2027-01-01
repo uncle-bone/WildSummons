@@ -10,7 +10,7 @@ local function H(v)return T(v)=="string"end
 local function I(v)return T(v)=="number"end
 local function G(s)return s:match("^%s*(.-)%s*$")or""end
 OS.NAME,OS.DISPLAY_NAME,OS.PROTO,OS.SOUL_SHARD_ID=Bh or"WildSummons","WildSummons",1,6265
-OS.VERSION="0.4.7"
+OS.VERSION="0.4.8"
 local function M(v)
 if v==nil then return false end
 local a=issecretvalue
@@ -556,10 +556,16 @@ end
 return 20
 end
 OS.channelCap=GA()
-local gq={}
+OS.joinLoginDelay=30
+OS.highSlotJoin=true
+local loginAt,gq=nil,{}
 local function gP()
 local w=OS.Now()
-for k,t in O(gq)do if (w-t)>=4 then gq[k]=nil end end
+for k,v in O(gq)do local t=A(v)and v.t or v;if (w-t)>=4 then gq[k]=nil end end
+end
+function OS.IsLoginGraceActive()
+local d=N(OS.joinLoginDelay,0)
+return loginAt~=nil and d>0 and(OS.Now()-loginAt)<d
 end
 local function gS(l,f,nm)
 if not l then return false end
@@ -674,8 +680,103 @@ end
 end
 return 0,nil
 end
-local function Aj(a)local l=Ad(a);return l:sub(1,10)=="opensummon"or l:sub(1,5)=="wuber"or l:sub(1,4)=="wyft"or l=="summonersunion"end
+local function Aj(a)local l=Ad(a);return l:sub(1,10)=="opensummon"or l:sub(1,5)=="wuber"or l:sub(1,4)=="wyft"or l=="summonersunion"or l:sub(1,15)=="wildsummonshold"end
 local function A9()if OS.IsRestricted()then return false end;local a,t=OS.PlayerInInstance();return not(a and(t=="pvp"or t=="arena"))end
+local hSq,hSk,hSb,hSh,hSn,hSPoll,hSNext={},{},nil,false,0,nil,nil
+local function hSList()
+local l,f=Ah();if not l then return nil end
+local u={}
+for i=1,#l,f do local e=l[i];if I(e)and e>0 then u[e]=true end end
+return u
+end
+local function hSLo(u,cap)
+for i=1,cap do if not u[i]then return i end end
+return nil
+end
+local function hSJoinD()
+return(B(JoinTemporaryChannel)and JoinTemporaryChannel)or(B(JoinChannelByName)and JoinChannelByName)
+end
+local function hSClean()
+local j=hSb
+if not j then return end
+if j.p then j.holds[#j.holds+1]=j.p;j.p=nil end
+for i=1,#j.holds do pcall(D,LeaveChannelByName,j.holds[i]) end
+j.holds={}
+end
+local function hSDone()
+local j=hSb
+if not j then return end
+hSClean();gq[j.lk]=nil;hSk[j.lk]=nil;hSb=nil;OS.Emit("NETWORKS_CHANGED")
+if#hSq>0 then OS.After(0.25,hSNext)else hSh=false end
+end
+local function hSStart(j,mode,wait)
+j.mode,j.t=mode,OS.Now()+wait
+if mode=="real"then local d=hSJoinD();if d then D(d,j.a)end end
+end
+hSNext=function()
+if hSb then return end
+if OS.IsTestMode()or not A9()or OS.IsLoginGraceActive()then
+for i=1,#hSq do gq[hSq[i].lk]=nil;hSk[hSq[i].lk]=nil end
+hSq,hSh={},false;return
+end
+local e=table.remove(hSq,1)
+if not e then hSh=false;return end
+hSh=true
+local a=e.a
+if OS.GetChannelIdByName(a)>0 then gq[e.lk]=nil;hSk[e.lk]=nil;OS.After(0.2,hSNext);return end
+local u,cap=hSList(),L(1,K(N(OS.channelCap,20)))
+local hi=0
+if u then for i=1,cap do if u[i]and i>hi then hi=i end end end
+local d,j=hSJoinD(),{a=a,lk=e.lk,holds={}}
+gq[e.lk]={t=OS.Now(),s=0}
+local lo=u and hSLo(u,cap)
+if not d or not u or hi<=0 or hi>=cap or not lo or lo>hi then
+hSb=j;hSStart(j,"real",3);OS.After(0.2,hSPoll);return
+end
+hSn=hSn+1
+j.hi,j.p=hi,"WildSummonsHold"..hSn
+hSb=j;hSStart(j,"hold",4)
+D(d,j.p)
+OS.After(0.2,hSPoll)
+end
+hSPoll=function()
+local j=hSb
+if not j then hSh=false;return end
+local now=OS.Now()
+gq[j.lk]={t=now,s=0}
+if OS.IsTestMode()or not A9()or OS.IsLoginGraceActive()then hSDone();return end
+if j.mode=="real"then
+if OS.GetChannelIdByName(j.a)>0 or now>=j.t then hSDone();return end
+OS.After(0.2,hSPoll);return
+end
+if j.mode=="open"then
+if now>=j.t then hSStart(j,"real",3)end
+OS.After(0.2,hSPoll);return
+end
+local id=OS.GetChannelIdByName(j.p)or 0
+if id>0 then
+if id>j.hi then
+pcall(D,LeaveChannelByName,j.p);j.p=nil
+hSStart(j,"open",0.2)
+OS.After(0.2,hSPoll);return
+end
+j.holds[#j.holds+1]=j.p;j.p=nil
+local u,cap=hSList(),L(1,K(N(OS.channelCap,20)))
+local lo,d=u and hSLo(u,cap),hSJoinD()
+if not d then hSDone();return end
+if u and lo and lo<=j.hi then
+hSn=hSn+1;j.p="WildSummonsHold"..hSn;j.t=now+4
+D(d,j.p)
+else
+hSStart(j,"real",3)
+end
+OS.After(0.2,hSPoll);return
+end
+if now>=j.t then
+hSStart(j,"real",3);OS.After(0.2,hSPoll);return
+end
+OS.After(0.2,hSPoll)
+end
 local Q,Au={},{}
 function OS.CancelPendingLeave(b)
 local s,a=Ad(b),false;if s==""then return false end
@@ -702,14 +803,33 @@ Q[a:lower()]=nil
 if OS.IsTestMode()then return 99 end
 local b,e,f=At(a)
 if b>0 and not f then return b end
+if OS.IsLoginGraceActive()then return 0,"login_deferred"end
 if b==0 then
 local st=OS.GetChannelSlotStats()
 if st.count>=st.cap then return 0,"channel_cap"end
 if st.full then return 0,"channel_pending"end
 end
 if not A9()then return 0,"restricted"end
+local lk=a:lower()
 local d=(B(JoinTemporaryChannel)and JoinTemporaryChannel)or(B(JoinChannelByName)and JoinChannelByName)
-if d then Ai();gq[a:lower()]=OS.Now();D(d,e or a)end
+if not d then return OS.GetChannelIdByName(a)end
+Ai()
+local u,cap=hSList(),L(1,K(N(OS.channelCap,20)))
+if OS.highSlotJoin~=false and u and B(LeaveChannelByName)and lk:sub(1,15)~="wildsummonshold" then
+local hi=0
+for i=1,cap do if u[i]and i>hi then hi=i end end
+local lo=hSLo(u,cap)
+if hi>0 and hi<cap and lo and lo<=hi then
+if hSk[lk]then return 0,"channel_pending"end
+hSk[lk]=true
+gq[lk]={t=OS.Now(),s=0}
+hSq[#hSq+1]={a=a,lk=lk}
+if not hSh then hSh=true;OS.After(0.05,hSNext)end
+return 0,"channel_pending"
+end
+end
+gq[lk]={t=OS.Now(),s=0}
+D(d,e or a)
 return OS.GetChannelIdByName(a)
 end
 function OS.LeaveChan(c)
@@ -1243,4 +1363,4 @@ if not A(_G.WildSummonsDB)then _G.WildSummonsDB={}end
 Be(_G.WildSummonsDB);OS.EnsureDB();OS.Emit("DB_READY",OS.db)
 end
 end)
-OS.RegisterEvent("PLAYER_LOGIN",function()OS.EnsureDB();AA()end)
+OS.RegisterEvent("PLAYER_LOGIN",function()loginAt=OS.Now();OS.EnsureDB();AA()end)

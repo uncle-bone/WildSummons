@@ -653,8 +653,7 @@ local conf=en and(S.wC or WL())and true or false
 local rf={
 enabled=en,channel=ch,nextChannel=(en and S.nx)or"",nextVoice=(en and S.nx~=nil and S.nV)and true or false,joined=jnd,
 locked=en and S.lock and true or false,needsManualJoin=en and S.mn and not jnd and not conf and true or false,
-addonConflict=conf,channelCapHit=en and S.cap and true or false,loginDeferred=en and S.lD and true or false,
-loginSettled=S.lO and true or false,lastOwnEchoAt=S.oE,lastOtherHeardAt=S.oA,
+addonConflict=conf,channelCapHit=en and S.cap and true or false,loginDeferred=(en and S.lD and true or false)or(OS.IsLoginGraceActive and OS.IsLoginGraceActive()),loginSettled=(S.lO and true or false)and not(OS.IsLoginGraceActive and OS.IsLoginGraceActive()),lastOwnEchoAt=S.oE,lastOtherHeardAt=S.oA,
 }
 if B.id=="wuber"then rf.wuberConflict=conf elseif B.id=="wyft"then rf.wyftConflict=conf end
 return rf

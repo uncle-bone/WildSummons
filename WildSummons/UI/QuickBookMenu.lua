@@ -351,7 +351,10 @@ local a,b=Z()if not a or not b then return end
 q={x=a,y=b,lastX=a,lastY=b,panX=QBM.panX or 0,panY=QBM.panY or 0}d:SetScript("OnUpdate",aa)end)d:SetScript("OnMouseUp",M)d:SetScript("OnHide",M)QBM._stopMapDrag=M
 local D=s("Frame",nil,d)D:SetSize(g,j);D:SetPoint(b,d,b,0,0)if D.SetClipsChildren then D:SetClipsChildren(true)end
 QBM.tileHost=D
-local R=D:CreateTexture(nil,"BACKGROUND",nil,-1)m.SetSolid(R,{0.031,0.039,0.055,1});ap(R,D)QBM.fallbackMapTex=R
+local Rf=D:CreateTexture(nil,"BACKGROUND",nil,-1)
+Rf:SetTexture("Interface\\AddOns\\WildSummons\\Media\\mini_azeroth.tga")
+if Rf.SetTexCoord then Rf:SetTexCoord(0.06,0.94,0.10,0.88)end
+ap(Rf,D)QBM.fallbackMapTex=Rf
 QBM.fallbackLabels={a.MakeLabel(d,"|cff5c6b80Kalimdor|r",u,8,-6),a.MakeLabel(d,"|cff5c6b80Eastern Kingdoms|r",u,362,-6),}local _={0.02,0.02,0.05,0.78}QBM.pins={}for l=1,N do
 local a=s("Button",nil,d)a:SetSize(24,24);a:RegisterForClicks("LeftButtonUp","RightButtonUp")local e=s("Frame",nil,a,F)ap(e,a);m.PaintBackdrop(e,ag,p.slateBorder,"pill")local c=e:CreateTexture(nil,"BACKGROUND",nil,-1)c:SetTexture("Interface\\Cooldown\\star4")if c.SetBlendMode then c:SetBlendMode("ADD")end
 if c.SetVertexColor then c:SetVertexColor(0.486,0.42,1.0,0.16)end
