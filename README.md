@@ -8,8 +8,8 @@ WildSummons lets riders and warlock drivers see, compare, and coordinate summons
 
 ## Download & Install
 
-- **Build:** v0.4.8
-- **GitHub download:** [WildSummons-0.4.8.zip](https://github.com/uncle-bone/WildSummons/releases/download/v0.4.8/WildSummons-0.4.8.zip)
+- **Build:** v0.4.9
+- **GitHub download:** [WildSummons-0.4.9.zip](https://github.com/uncle-bone/WildSummons/releases/download/v0.4.9/WildSummons-0.4.9.zip)
 - **Latest release:** https://github.com/uncle-bone/WildSummons/releases/latest
 - **Local folder (install):** `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\WildSummons` (default WoW path; use `<WoW>\_forever_\Interface\AddOns\WildSummons` for a custom install)
 - **Local folder (this repo):** `WildSummons/`
@@ -35,6 +35,7 @@ Extract the ZIP so the folder is `Interface\AddOns\WildSummons\WildSummons.toc`,
 - Login and channel safety (v0.4.8): network joins to global channels wait 30 seconds after `PLAYER_LOGIN`. Joins never replace an in-use channel such as `/1` General; WildSummons uses placeholders to skip open gaps and adds the new channel above the highest in-use channel (for example `/9` after `/1`-`/8`). Network adapters and the `Fix` button wait while the login delay is active.
 - UI and map fix (v0.4.8): 9-slice textures now fill their buttons and cards, so panels are no longer transparent or offset, with a corrected backdrop tint. The Ride tab `Map` view uses the bundled `Media/mini_azeroth.tga` map when the client map API is missing.
 - Auto-install (v0.4.8): every build is copied into the local WoW folder `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\WildSummons`. Run `/reload` in game after a new build is installed.
+- Channel cap fix (v0.4.9): WoW Forever 1.60.1 allows 20 chat channels. WildSummons now reads the client limit (`Constants.ChatFrameConstants.MaxChatChannels`, 20 on 1.60.1) instead of assuming the old 1.x limit of 10, so it no longer reports full channel slots at 10/10 while the client still has free slots. Old 1.12 clients keep the 10-channel limit.
 - Performance (v0.4.6): World Map Pins refresh every 1s (was 0.5s) and connection diagnostics refresh every 10s (was 5s); timers, caches, and tickers were audited.
 - Upstream sync (v0.4.6): includes all upstream OpenSummons v0.4.5 changes (latest upstream release).
 - The `OPENSUM` v1 wire protocol is unchanged (prefix `OPENSUM`, channels `OpenSummonA` / `OpenSummonH`), so WildSummons shares the native network with OpenSummons users. Do not run OpenSummons and WildSummons at the same time: both listen on the same addon prefix and channels.
