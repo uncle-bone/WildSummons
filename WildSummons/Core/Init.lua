@@ -10,7 +10,7 @@ local function H(v)return T(v)=="string"end
 local function I(v)return T(v)=="number"end
 local function G(s)return s:match("^%s*(.-)%s*$")or""end
 OS.NAME,OS.DISPLAY_NAME,OS.PROTO,OS.SOUL_SHARD_ID=Bh or"WildSummons","WildSummons",1,6265
-OS.VERSION="0.4.8"
+OS.VERSION="0.4.9"
 local function M(v)
 if v==nil then return false end
 local a=issecretvalue
@@ -546,11 +546,15 @@ if a<As or(a-As)>=2 then A6,As={},a;local l,c=Ah();AS(l,c,A6)end
 return A6[b]==true
 end
 local function GA()
+local cc=A(Constants)and A(Constants.ChatFrameConstants)and Constants.ChatFrameConstants.MaxChatChannels
+if I(cc)and cc>0 then return Af(100,K(cc)) end
 if B(GetBuildInfo)then
-local o,v=D(GetBuildInfo)
-if o and H(v)then
-local n=An(v:match("^(%d+)"))
-if n and n<2 then return 10 end
+local ok,t=D(Bs,4,GetBuildInfo())
+if ok and I(t)and t>0 then return t<16000 and 10 or 20 end
+local ok2,v=D(GetBuildInfo)
+if H(v)then
+local n,mi=v:match("^(%d+)%.(%d+)")
+if An(n)==1 and(not mi or An(mi)<60)then return 10 end
 end
 end
 return 20

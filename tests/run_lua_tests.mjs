@@ -3930,7 +3930,7 @@ const suites = [
         OS.MainWindow.Create()
 
         -- 1. Version bump & default ruleset == ""
-        assert(OS.VERSION == "0.4.8", "v0.4.8 OS.VERSION must be 0.4.8, got " .. tostring(OS.VERSION))
+        assert(OS.VERSION == "0.4.9", "v0.4.9 OS.VERSION must be 0.4.9, got " .. tostring(OS.VERSION))
         assert(OS.DEFAULTS.driver.ruleset == "", "OS.DEFAULTS.driver.ruleset must default to empty string, got " .. tostring(OS.DEFAULTS.driver.ruleset))
 
         -- 2. ERR_DECLINE_GROUP_S sends N~declined and removes queue entry
@@ -8256,7 +8256,7 @@ const suites = [
           OS.MainWindow.Create()
           OS.MainWindow.frame:Hide()
 
-          -- B:Ping() sends f[7]="2.6.5" + 4-char f[8]; D f[11] & R f[6] stay OS.VERSION ("0.4.8")
+          -- B:Ping() sends f[7]="2.6.5" + 4-char f[8]; D f[11] & R f[6] stay OS.VERSION ("0.4.9")
           OS.ChannelOutbox.Reset(); MockState.sentAddon = {}
           wb:Ping()
           local qn, qm = CntSent("WUBER", "CHANNEL", "WuberRideH", "Q~1~")
@@ -8268,15 +8268,15 @@ const suites = [
           MockState.sentAddon = {}
           OS.Driver.Open("Orgrimmar", 25000, 3, "VerCheck")
           local dn, dm = CntSent("WUBER", "CHANNEL", "WuberRideH", "D~1~")
-          assert(dn >= 1 and OS.Split(dm.msg, "~")[13] == "0.4.8" and OS.Split(dm.msg, "~")[13] == OS.VERSION,
-            "Outbound D f[11] must stay OS.VERSION ('0.4.8'), got " .. tostring(dm and OS.Split(dm.msg, "~")[13]))
+          assert(dn >= 1 and OS.Split(dm.msg, "~")[13] == "0.4.9" and OS.Split(dm.msg, "~")[13] == OS.VERSION,
+            "Outbound D f[11] must stay OS.VERSION ('0.4.9'), got " .. tostring(dm and OS.Split(dm.msg, "~")[13]))
           OS.Driver.Close()
 
           MockState.sentAddon = {}
           wb:SendRequest("SomeReqDrv", { id = "AbCdEf", dest = "Orgrimmar", price = 25000 })
           local rn, rm = CntSent("WUBER", "WHISPER", "SomeReqDrv", "R~1~")
-          assert(rn == 1 and OS.Split(rm.msg, "~")[8] == "0.4.8" and OS.Split(rm.msg, "~")[8] == OS.VERSION,
-            "Outbound R f[6] must stay OS.VERSION ('0.4.8')")
+          assert(rn == 1 and OS.Split(rm.msg, "~")[8] == "0.4.9" and OS.Split(rm.msg, "~")[8] == OS.VERSION,
+            "Outbound R f[6] must stay OS.VERSION ('0.4.9')")
 
           MockState.sentAddon = {}
           OS.FireWowEvent("CHAT_MSG_ADDON", "WUBER", "K~1~PlainWhisTarget", "WHISPER", "KPeer")
@@ -10977,13 +10977,13 @@ const suites = [
           OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.9"), "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
           OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.9", "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
           OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~SlfReq~Orgrimmar~25000~~0.4.9", "WHISPER", "Test Warlock")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.9"), "CHANNEL", "BlkVerDrv", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.9", "CHANNEL", "BlkVerRdr", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~BlkReq~Orgrimmar~25000~~0.4.9", "WHISPER", "BlkVerRdr")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.10"), "CHANNEL", "BlkVerDrv", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.10", "CHANNEL", "BlkVerRdr", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~BlkReq~Orgrimmar~25000~~0.4.10", "WHISPER", "BlkVerRdr")
           local secV, secK = "SEC_VER_099", "SEC_KEY_099"
           MockState.secretSet[secV] = true; MockState.secretSet[secK] = true
           local err0 = #__OS_TEST_ERRORS
-          assert(OS.NotePeerVersion(secV, "secpeer1") == false and OS.NotePeerVersion(secV, "secpeer2") == false and OS.NotePeerVersion("0.4.9", secK) == false)
+          assert(OS.NotePeerVersion(secV, "secpeer1") == false and OS.NotePeerVersion(secV, "secpeer2") == false and OS.NotePeerVersion("0.4.10", secK) == false)
           assert(#__OS_TEST_ERRORS == err0, "17u-19 secret NotePeerVersion args must not error")
           for _, badV in ipairs({ "9.9.9|H", "999.0.0", "100.0.0", "0.100.0", "0.4.1000", "0.4.5", "0.4.4", "0.4.3", "v0.4.9", "" }) do
             OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD(badV), "CHANNEL", "BadPeerA", "", "", 7, "7. OpenSummonH")
@@ -10995,23 +10995,23 @@ const suites = [
           OS.FireWowEvent("CHAT_MSG_ADDON", "WUBER", "Q~1~1~~~~~~2.9.31", "CHANNEL", "WubVer3", "", "", 8, "8. WuberRideH")
           assert(CntVerPrints() == 0, "17u-19(d) self/blocked/secret/malformed/WUBER 2.9.31 must print 0 notices, got " .. CntVerPrints())
 
-          -- (a) 1 non-self peer sending 0.4.9 across D, Q, and R still prints 0 notices
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.9"), "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.9", "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~OneReq~Orgrimmar~25000~~0.4.9", "WHISPER", "VerPeerOne")
-          assert(CntVerPrints() == 0, "17u-19(a) 1 peer on 0.4.9 across D/Q/R must print 0 notices, got " .. CntVerPrints())
+          -- (a) 1 non-self peer sending 0.4.10 across D, Q, and R still prints 0 notices
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.10"), "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.10", "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~OneReq~Orgrimmar~25000~~0.4.10", "WHISPER", "VerPeerOne")
+          assert(CntVerPrints() == 0, "17u-19(a) 1 peer on 0.4.10 across D/Q/R must print 0 notices, got " .. CntVerPrints())
 
-          -- (b) 2nd distinct peer on 0.4.9 (via Q) prints CurseForge update notice exactly once
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.9", "CHANNEL", "VerPeerTwo", "", "", 7, "7. OpenSummonH")
+          -- (b) 2nd distinct peer on 0.4.10 (via Q) prints CurseForge update notice exactly once
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.10", "CHANNEL", "VerPeerTwo", "", "", 7, "7. OpenSummonH")
           local n1, msg1 = CntVerPrints()
-          assert(n1 == 1 and msg1:find("v0.4.9", 1, true) and msg1:find("v" .. OS.VERSION, 1, true),
-            "17u-19(b) 2nd distinct peer on 0.4.9 must print CurseForge notice once, got n=" .. n1 .. " msg=" .. tostring(msg1))
+          assert(n1 == 1 and msg1:find("v0.4.10", 1, true) and msg1:find("v" .. OS.VERSION, 1, true),
+            "17u-19(b) 2nd distinct peer on 0.4.10 must print CurseForge notice once, got n=" .. n1 .. " msg=" .. tostring(msg1))
 
-          -- (c) 3rd peer on 0.4.10 AND 2 distinct peers on 0.4.10 in the same session print 0 extra notices
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.9"), "CHANNEL", "VerPeerThree", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.10"), "CHANNEL", "VerPeer47A", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~Req47B~Orgrimmar~25000~~0.4.10", "WHISPER", "VerPeer47B")
-          assert(CntVerPrints() == 1, "17u-19(c) 3rd peer on 0.4.10 & 2 peers on 0.4.10 must print 0 extra notices, got " .. CntVerPrints())
+          -- (c) 3rd peer on 0.4.11 AND 2 distinct peers on 0.4.11 in the same session print 0 extra notices
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.10"), "CHANNEL", "VerPeerThree", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.11"), "CHANNEL", "VerPeer47A", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~Req47B~Orgrimmar~25000~~0.4.11", "WHISPER", "VerPeer47B")
+          assert(CntVerPrints() == 1, "17u-19(c) 3rd peer on 0.4.11 & 2 peers on 0.4.11 must print 0 extra notices, got " .. CntVerPrints())
           OS.Driver.Close()
         `, "17u-19 #1363 peer version 2-peer quorum, one-shot CurseForge notice & spoof/WUBER rejection");
 
@@ -11024,11 +11024,11 @@ const suites = [
           OS.db.driver.autoInvite = false
           OS.Driver.Open("Orgrimmar", 25000, 3, "VerNoticeR")
           MockState.prints = {}
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "D~1~Orgrimmar~1454~452~638~20000~open~3~0~H~0.4.9~~~EU-PvE~~WL:60~A6939~1", "CHANNEL", "PeerD1", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~VerReq~Orgrimmar~25000~~0.4.9", "WHISPER", "PeerR2")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "D~1~Orgrimmar~1454~452~638~20000~open~3~0~H~0.4.10~~~EU-PvE~~WL:60~A6939~1", "CHANNEL", "PeerD1", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~VerReq~Orgrimmar~25000~~0.4.10", "WHISPER", "PeerR2")
           local n = 0
           for i = 1, #MockState.prints do if MockState.prints[i]:find("CurseForge", 1, true) then n = n + 1 end end
-          assert(n == 1, "OPENSUM R as 2nd distinct peer on 0.4.9 must trigger CurseForge notice once, got " .. n)
+          assert(n == 1, "OPENSUM R as 2nd distinct peer on 0.4.10 must trigger CurseForge notice once, got " .. n)
           OS.Driver.Close()
         `, "OPENSUM R 2nd-peer quorum check");
       });
@@ -12079,14 +12079,14 @@ const suites = [
     name: "18. v0.4.7 Channel Cap Semantics, Pending Reservations & Summon Button Hover/Press",
     run() {
       const L1 = createLuaState(`
-        function GetBuildInfo() return "1.60.1", "16001", "Dec 2026", 16001 end
+        function GetBuildInfo() return "1.12.1", "5875", "Sep 2006", 11200 end
       `);
       runLua(L1, `
         local OS = WildSummons
         OS.FireWowEvent("ADDON_LOADED", "WildSummons")
-        assert(OS.channelCap == 10, "1.x GetBuildInfo must default OS.channelCap to 10, got " .. tostring(OS.channelCap))
+        assert(OS.channelCap == 10, "old 1.12 GetBuildInfo must default OS.channelCap to 10, got " .. tostring(OS.channelCap))
         local st0 = OS.GetChannelSlotStats()
-        assert(st0.cap == 10, "1.x GetChannelSlotStats().cap must be 10, got " .. tostring(st0.cap))
+        assert(st0.cap == 10, "old 1.12 GetChannelSlotStats().cap must be 10, got " .. tostring(st0.cap))
         OS.FireWowEvent("PLAYER_LOGIN")
 
         local base = OS.GetChannelSlotStats().count
@@ -12193,7 +12193,7 @@ const suites = [
         OS.joinLoginDelay = 0
         OS.highSlotJoin = true
         OS.FireWowEvent("ADDON_LOADED", "WildSummons")
-        assert(OS.GetChannelSlotStats().cap == 10, "cap must be 10")
+        assert(OS.GetChannelSlotStats().cap == 20, "Forever 1.60.1 cap must be 20")
         local log = {}
         function JoinTemporaryChannel(name)
           log[#log + 1] = "J:" .. name
@@ -12298,6 +12298,54 @@ const suites = [
           "fallback map must crop with M,aq,R,ar = 0.06,0.94,0.10,0.88")
         assert(#mapTex._points >= 2, "fallback map must be anchored to its frame")
       `, "19-3 slice UI and map");
+    },
+  },
+
+  {
+    name: "20. v0.4.9 WoW Forever 20-Channel Cap Detection",
+    run() {
+      const L1 = createLuaState(`
+        Constants = { ChatFrameConstants = { MaxChatChannels = 20 } }
+        function GetBuildInfo() return "1.60.1", "70532", "Dec 2026", 16001 end
+      `);
+      runLua(L1, `
+        local OS = WildSummons
+        OS.FireWowEvent("ADDON_LOADED", "WildSummons")
+        assert(OS.channelCap == 20, "Forever MaxChatChannels=20 must set cap 20, got " .. tostring(OS.channelCap))
+        OS.joinLoginDelay = 0
+        OS.highSlotJoin = false
+        OS.FireWowEvent("PLAYER_LOGIN")
+        MockState.channels["Fill3"] = 3; MockState.channelById[3] = "Fill3"
+        MockState.channels["Fill5"] = 5; MockState.channelById[5] = "Fill5"
+        MockState.channels["Fill9"] = 9; MockState.channelById[9] = "Fill9"
+        MockState.channels["Fill10"] = 10; MockState.channelById[10] = "Fill10"
+        local st = OS.GetChannelSlotStats()
+        assert(st.count == 10 and st.cap == 20 and st.full == false,
+          "10 channels of 20 must not be full; count=" .. tostring(st.count) .. " cap=" .. tostring(st.cap) .. " full=" .. tostring(st.full))
+        local id, err = OS.JoinChan("NewNet")
+        assert(id == 11,
+          "JoinChan at 10/20 must join at /11, got " .. tostring(id) .. "," .. tostring(err))
+        assert(MockState.channelById[1] == "General" and MockState.channelById[2] == "Trade" and MockState.channelById[11] == "NewNet",
+          "default channels must stay in place and NewNet must be at /11")
+      `, "20-1 Forever 20-channel cap allows join above 10");
+
+      const L2 = createLuaState(`
+        function GetBuildInfo() return "1.60.1", "70532", "Dec 2026", 16001 end
+      `);
+      runLua(L2, `
+        local OS = WildSummons
+        OS.FireWowEvent("ADDON_LOADED", "WildSummons")
+        assert(OS.channelCap == 20, "Forever 1.60.1 without Constants must keep cap 20, got " .. tostring(OS.channelCap))
+      `, "20-2 Forever without Constants keeps 20");
+
+      const L3 = createLuaState(`
+        function GetBuildInfo() return "1.12.1", "5875", "Sep 2006", 11200 end
+      `);
+      runLua(L3, `
+        local OS = WildSummons
+        OS.FireWowEvent("ADDON_LOADED", "WildSummons")
+        assert(OS.channelCap == 10, "old 1.12 client must keep cap 10, got " .. tostring(OS.channelCap))
+      `, "20-3 old 1.12 client cap");
     },
   },
 
