@@ -1,0 +1,8 @@
+<Bindings>
+  <Binding name="WILDSUMMONS_TOGGLE" header="WILDSUMMONS" category="ADDONS">
+    if WildSummons and WildSummons.MainWindow and WildSummons.MainWindow.Toggle then
+      WildSummons.MainWindow.Toggle()
+    end
+  </Binding>
+  <Binding name="CLICK WildSummonsCastButton:LeftButton" category="ADDONS"/>
+</Bindings>

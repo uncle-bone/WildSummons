@@ -1,0 +1,11 @@
+{
+  "name": "wildsummons-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node run_lua_tests.mjs"
+  },
+  "dependencies": {
+    "fengari": "^0.1.5"
+  }
+}

@@ -1,0 +1,12 @@
+package-as: WildSummons
+
+enable-nolib-creation: no
+
+ignore:
+  - .github
+  - .gitignore
+  - docs
+  - scripts
+  - tests
+  - FAIRNESS.md
+  - README.md
