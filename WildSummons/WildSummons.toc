@@ -2,7 +2,7 @@
 ## Title: WildSummons
 ## Notes: Zero-VIP universal summoning addon (OPENSUM, Wuber, Wyft, Summoners Union, Public Chat).
 ## Author: WildSummons Contributors
-## Version: 0.4.5
+## Version: 0.4.6
 ## IconTexture: Interface\AddOns\WildSummons\Media\logo64
 ## X-License: MIT
 ## X-Website: https://github.com/uncle-bone/WildSummons

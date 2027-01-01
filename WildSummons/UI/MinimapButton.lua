@@ -23,12 +23,12 @@ end
 local function d(a,e,c)if not a then return end
 if not e then
 if a._osLogoTex and a._osLogoTex.SetVertexColor then a._osLogoTex:SetVertexColor(1,1,1,1)end
-g(a.badge,0.95,0.78,0.22)return
+g(a.badge,0.31,0.706,1)return
 end
 local b=c and(0.5+0.5*m(c*4))or 1
 local d=0.85+0.15*b
 if a._osLogoTex and a._osLogoTex.SetVertexColor then a._osLogoTex:SetVertexColor(d,d*0.96,1,1)end
-if c==nil or a._badgeShown then g(a.badge,0.95+0.05*b,0.78+0.17*b,0.22+0.33*b)end
+if c==nil or a._badgeShown then g(a.badge,0.31+0.14*b,0.706+0.08*b,1)end
 end
 local function e(a,c)local b,e=c and true or false,MM.alertActive
 MM.alertActive=b
@@ -70,7 +70,8 @@ local d=c>99 and"99+"or tostring(c)if a._lastBadgeText~=d then a.badgeText:SetTe
 local b=(f and g>0)and true or false
 if a._lastBadgeDriveQ~=b and a.badge.SetBackdropColor then
 a._lastBadgeDriveQ=b
-a.badge:SetBackdropColor(b and 0.45 or 0.08,b and 0.10 or 0.07,b and 0.08 or 0.05,1)end
+a.badge:SetBackdropColor(b and 0.12 or 0.055,b and 0.32 or 0.086,b and 0.5 or 0.125,1)
+if a.badge.SetBackdropBorderColor then a.badge:SetBackdropBorderColor(b and 0.961 or 0.31,b and 0.784 or 0.706,b and 0.42 or 1,1)end end
 if not a._badgeShown then a.badge:Show();a._badgeShown=true end
 else
 if a._lastBadgeText~=""then a.badgeText:SetText("");a._lastBadgeText=""end
@@ -84,8 +85,8 @@ local q=Minimap or UIParent
 if not q then return nil end
 local a=CreateFrame("Button","WildSummonsMinimapButton",q)local u,o=OS.UITheme,OS.UITheme.WOW
 a:SetSize(32,32);a:SetFrameStrata("FULLSCREEN");a:SetMovable(true)if a.SetClampedToScreen then a:SetClampedToScreen(true)end
-a:RegisterForClicks("LeftButtonUp","RightButtonUp");a:RegisterForDrag("LeftButton")a._osMmBg=l(a,"BACKGROUND",-1,o.mmBg,22,22,"CENTER")a._osMmRing=l(a,"OVERLAY",1,o.mmRing,53,53,"TOPLEFT")local g=l(a,"OVERLAY",2,o.mmHl,32,32,"CENTER");if g.SetBlendMode then g:SetBlendMode("ADD")end;g:Hide();a._osMmHl=g
-local c=CreateFrame("Frame",nil,a,"BackdropTemplate")c:SetSize(18,14);c:SetPoint("BOTTOMRIGHT",a,"BOTTOMRIGHT",3,-2)u.PaintBackdrop(c,{0.08,0.07,0.05,1},{0.95,0.78,0.22,1},"pill")local m=c:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")m:SetPoint("CENTER",0,0);m:SetText("");c:Hide()a.badge,a.badgeText,a.pulseDriver=c,m,CreateFrame("Frame",nil,a)u.ApplyMinimapLogo(a)a:SetScript("OnClick",function(_,b)local a=OS.MainWindow
+a:RegisterForClicks("LeftButtonUp","RightButtonUp");a:RegisterForDrag("LeftButton")a._osMmBg=l(a,"BACKGROUND",-1,o.mmButton,32,32,"CENTER")local g=l(a,"OVERLAY",1,o.mmRing,44,44,"CENTER");if g.SetBlendMode then g:SetBlendMode("ADD")end;if g.SetVertexColor then g:SetVertexColor(.31,.706,1,.85)end;g:Hide();a._osMmHl=g
+local c=CreateFrame("Frame",nil,a,"BackdropTemplate")c:SetSize(20,15);c:SetPoint("BOTTOMRIGHT",a,"BOTTOMRIGHT",2,-1)u.PaintBackdrop(c,{0.055,0.086,0.125,1},{0.31,0.706,1,1},"pill")local m=c:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")m:SetPoint("CENTER",0,0);if u.StyleText then u.StyleText(m,"displaySemi",10)end m:SetText("");c:Hide()a.badge,a.badgeText,a.pulseDriver=c,m,CreateFrame("Frame",nil,a)u.ApplyMinimapLogo(a)a:SetScript("OnClick",function(_,b)local a=OS.MainWindow
 if not a then return end
 if b=="RightButton"then if a.ShowTab then a.ShowTab("settings")end
 elseif a.Toggle then a.Toggle()end
@@ -112,8 +113,8 @@ if a.pulseDriver then a.pulseDriver:SetScript("OnUpdate",nil)end
 d(a,false,nil)end
 end)a:SetScript("OnShow",function(a)if MM.alertActive then e(a,true)end end)a:SetScript("OnEnter",function(a)if a._osMmHl then a._osMmHl:Show()end
 if not GameTooltip then return end
-local _,b,d,c=k(true)GameTooltip:SetOwner(a,"ANCHOR_LEFT")GameTooltip:AddLine("WildSummons v"..OS.VERSION,1,0.82,0)if c then GameTooltip:AddLine("Driving: "..z(OS.Driver.state,"open").." (Queue: "..d..")",0.96,0.90,0.78)end
-GameTooltip:AddLine("Open drivers: "..b,1,1,1)GameTooltip:AddLine("Left-click: Toggle window",0.85,0.80,0.70)GameTooltip:AddLine("Right-click: Settings",0.85,0.80,0.70)GameTooltip:AddLine("Drag: Move icon",0.85,0.80,0.70)GameTooltip:Show()end)a:SetScript("OnLeave",function(a)if a._osMmHl then a._osMmHl:Hide()end if GameTooltip then GameTooltip:Hide()end end)t(a)MM.button=a
+local _,b,d,c=k(true)GameTooltip:SetOwner(a,"ANCHOR_LEFT")GameTooltip:AddLine("WildSummons v"..OS.VERSION,0.31,0.706,1)if c then GameTooltip:AddLine("Driving: "..z(OS.Driver.state,"open").." (Queue: "..d..")",0.91,0.933,0.969)end
+GameTooltip:AddLine("Open drivers: "..b,1,1,1)GameTooltip:AddLine("Left-click: Toggle window",0.51,0.58,0.663)GameTooltip:AddLine("Right-click: Settings",0.51,0.58,0.663)GameTooltip:AddLine("Drag: Move icon",0.51,0.58,0.663)GameTooltip:Show()end)a:SetScript("OnLeave",function(a)if a._osMmHl then a._osMmHl:Hide()end if GameTooltip then GameTooltip:Hide()end end)t(a)MM.button=a
 MM.ApplyVisibility()return a
 end
 local function n()a=false;MM.Refresh()end

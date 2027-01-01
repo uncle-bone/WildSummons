@@ -1,6 +1,6 @@
 local _,a=...local b={}a.StepBar=b
 local c,d,e=math.floor,math.max,math.sin
-b.RIDER_LABELS={"Requested","Join","Accept","Pay","Done"}b.DRIVER_LABELS={"Request","Join","Summon","Pay","Finish"}local f={edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",edgeSize=8,insets={left=2,right=2,top=2,bottom=2}}local g={purple={tint={.26,.58,.94,1},glow={.26,.58,.94,.45},caption={1,.86,.35,1},act={.18,.44,.84,1}},green={tint={.2,.85,.32,1},glow={.2,.85,.32,.45},caption={.65,.95,.7,1},act={.16,.68,.28,1}}}local h={w={1,1,1,1},dl={.25,.88,.35,1},al={1,.82,0,1},mn={.76,.72,.62,1},ml={.62,.58,.5,.9},da={.16,.58,.24,1},dr={.75,.65,.38,1},ar={1,.86,.35,1},ma={.18,.16,.14,1},mr={.48,.44,.38,.9}}local function i(s)return s~=nil and s~=false and s~=""end
+b.RIDER_LABELS={"Requested","Join","Accept","Pay","Done"}b.DRIVER_LABELS={"Request","Join","Summon","Pay","Finish"}local f={bgFile="Interface\\Buttons\\WHITE8X8"}local g={purple={tint={.31,.706,1,1},glow={.31,.706,1,.45},caption={.961,.784,.42,1},act={.22,.52,.84,1}},green={tint={.4,.87,.62,1},glow={.4,.87,.62,.45},caption={.8,.97,.86,1},act={.28,.68,.48,1}}}local h={w={.97,.985,1,1},dl={.4,.87,.62,1},al={.31,.706,1,1},mn={.51,.58,.663,1},ml={.41,.49,.585,.95},da={.18,.5,.36,1},dr={.4,.87,.62,1},ar={.72,.85,1,1},ma={.1,.15,.22,1},mr={.25,.33,.45,.95}}local function i(s)return s~=nil and s~=false and s~=""end
 local function j(s)return type(s)=="string"and s:lower()or""end
 local function k(s)if type(s)=="string"then local t=s:lower()if g[t]then return t,g[t]end end
 return"purple",g.purple end
@@ -42,17 +42,17 @@ local z,A,B=y and 34 or 58,y and 22 or 28,a.UITheme.WOW
 local C=CreateFrame("Frame",nil,s or UIParent)C._width,C._height,C._stepCount,C._compact,C._pillSize=w,z,x,y,A
 C._pulseT,C._pulseRunning,C.currentStep,C.progress,C.accent,C.captionText,C.nodes=0,false,0,0,"purple","",{}C:EnableMouse(false)local D=CreateFrame("Frame",nil,C,"BackdropTemplate")if D.EnableMouse then D:EnableMouse(false)end
 if D.SetFrameLevel and C.GetFrameLevel then D:SetFrameLevel((C:GetFrameLevel()or 1)+1)end
-if D.SetBackdrop then D:SetBackdrop(f)D:SetBackdropBorderColor(.65,.56,.38,.95)end
+if D.SetBackdrop then D:SetBackdrop(f)if D.SetBackdropColor then D:SetBackdropColor(.031,.039,.055,.55)end if D.SetBackdropBorderColor then D:SetBackdropBorderColor(.31,.706,1,.35)end end
 C.classicTrackBg=D
-local E=C:CreateTexture(nil,"BACKGROUND",nil,1)E:SetTexture(B.statusBar)m(E,{.16,.13,.09,1})C.trackMid=E
+local E=C:CreateTexture(nil,"BACKGROUND",nil,1)E:SetTexture(B.statusBar)m(E,{.055,.086,.125,1})C.trackMid=E
 local F=C:CreateTexture(nil,"ARTWORK",nil,0)F:SetTexture(B.statusBar)C.trackFill=F
-local G=C:CreateTexture(nil,"ARTWORK",nil,2)G:SetTexture("Interface\\Cooldown\\star4")G:SetBlendMode("ADD")G:SetSize(y and 16 or 22,y and 16 or 22)G:SetPoint("CENTER",F,"RIGHT",0,0)C.trackTip=G
-local H=C:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")H:SetPoint("BOTTOMLEFT",C,"TOPLEFT",0,2)H:SetPoint("BOTTOMRIGHT",C,"TOPRIGHT",0,2)H:SetJustifyH("LEFT")H:SetWordWrap(false)C.caption=H
-local I,J=C:GetFrameLevel()or 1,y and"GameFontNormalSmall"or"GameFontNormal"for K=1,x do local L=CreateFrame("Frame",nil,C)L:EnableMouse(false)L:SetFrameLevel(I+2)local M=L:CreateTexture(nil,"BACKGROUND",nil,-1)M:SetPoint("CENTER",L,"CENTER",0,0)M:SetSize(A+16,A+16)M:SetTexture("Interface\\Cooldown\\star4")M:SetBlendMode("ADD")L.glow=M
+local G=C:CreateTexture(nil,"ARTWORK",nil,2)G:SetTexture(a.UITheme.MEDIA_TEX.ring)G:SetBlendMode("ADD")G:SetSize(y and 16 or 22,y and 16 or 22)G:SetPoint("CENTER",F,"RIGHT",0,0)C.trackTip=G
+local H=C:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")H:SetPoint("BOTTOMLEFT",C,"TOPLEFT",0,2)H:SetPoint("BOTTOMRIGHT",C,"TOPRIGHT",0,2)H:SetJustifyH("LEFT")H:SetWordWrap(false)if a.UITheme.StyleText then a.UITheme.StyleText(H,"bodySemi",y and 10 or 11)end C.caption=H
+local I,J=C:GetFrameLevel()or 1,y and"GameFontNormalSmall"or"GameFontNormal"for K=1,x do local L=CreateFrame("Frame",nil,C)L:EnableMouse(false)L:SetFrameLevel(I+2)local M=L:CreateTexture(nil,"BACKGROUND",nil,-1)M:SetPoint("CENTER",L,"CENTER",0,0)M:SetSize(A+16,A+16)M:SetTexture(a.UITheme.MEDIA_TEX.glow)M:SetBlendMode("ADD")L.glow=M
 local N=L:CreateTexture(nil,"ARTWORK",nil,0)N:SetTexture(B.mmBg)N:SetPoint("TOPLEFT",L,"TOPLEFT",0,0)N:SetPoint("BOTTOMRIGHT",L,"BOTTOMRIGHT",0,0)L.art=N
 local O=L:CreateTexture(nil,"ARTWORK",nil,2)O:SetTexture(B.goldRing)O:SetPoint("TOPLEFT",L,"TOPLEFT",-2,2)O:SetPoint("BOTTOMRIGHT",L,"BOTTOMRIGHT",2,-2)L.ring=O
-local P=L:CreateFontString(nil,"OVERLAY",J)P:SetPoint("CENTER",L,"CENTER",0,0)P:SetText(tostring(K))L.num=P
-if not y then local Q=L:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")Q:SetPoint("TOP",L,"BOTTOM",0,-4)Q:SetJustifyH("CENTER")Q:SetWordWrap(false)Q:SetText("")L.label=Q end
+local P=L:CreateFontString(nil,"OVERLAY",J)P:SetPoint("CENTER",L,"CENTER",0,0)P:SetText(tostring(K))if a.UITheme.StyleText then a.UITheme.StyleText(P,"displaySemi",y and 11 or 13)end L.num=P
+if not y then local Q=L:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")Q:SetPoint("TOP",L,"BOTTOM",0,-4)Q:SetJustifyH("CENTER")Q:SetWordWrap(false)Q:SetText("")if a.UITheme.StyleText then a.UITheme.StyleText(Q,"bodySemi",y and 9 or 10)end L.label=Q end
 C.nodes[K]=L end
 local K=0
 local function L()if C._pulseRunning then C._pulseRunning,K=false,0

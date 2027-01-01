@@ -31,10 +31,10 @@ if a and type(a.IsOwned)=="function"then
 local d,b=pcall(a.IsOwned,a,c)if d and not l(b)and b then a:Hide()end
 end
 end
-local function Y(a)if a and a.qrAvailable then return au,"|cfffbbf24"end
+local function Y(a)if a and a.qrAvailable then return au,"|cfff5c86b"end
 if a and a.canBookNormal then return av,"|cff38bdf8"end
-if a and a.normalWinTier==3 then return aw,"|cfff59e0b"end
-return ax,"|cff94a3b8"end
+if a and a.normalWinTier==3 then return aw,"|cfff5c86b"end
+return ax,"|cff8294a9"end
 local function w(a)return(a.qrAvailable or a.qrIsFree)and"Free"or nil end
 local function aD(f,d)local a=p(e(f,0))if a<=0 then return d or"Ask"end
 local b,c=p(a/10000),p((a%10000)/100)if b>0 and c>0 then return b.."g"..c.."s"end
@@ -226,11 +226,11 @@ return"Paused","subtle",false
 end
 local function aj(b,a,c,g)local d,e,f=aJ(a)b.loc=a
 ab(b,d,(c and(a.qrAvailable or a.canBookNormal))and"subtle"or e,f,g)end
-local function aK(a)if a.qrAvailable then return"|cfffbbf24QR x"..a.qrCount.."|r"end
+local function aK(a)if a.qrAvailable then return"|cfff5c86bQR x"..a.qrCount.."|r"end
 if a.canBookNormal then return"|cff38bdf8"..(a.freeCount>0 and(a.freeCount.." open")or(a.queuedCount.." q'd")).."|r"end
-if a.normalWinTier==3 then return"|cfff59e0b"..a.busyCount.." busy|r"end
-if a.normalWinTier==4 then return"|cff94a3b8"..a.chatCount.." chat|r"end
-return"|cff94a3b8"..a.pausedCount.." paused|r"end
+if a.normalWinTier==3 then return"|cfff5c86b"..a.busyCount.." busy|r"end
+if a.normalWinTier==4 then return"|cff8294a9"..a.chatCount.." chat|r"end
+return"|cff8294a9"..a.pausedCount.." paused|r"end
 local function G(a)if type(a)~="table"then return""end
 local b=a.minsLeft
 if type(b)~="number"or l(b)then
@@ -250,7 +250,7 @@ b:AddLine("Click to select · Right-click for drivers",0.659,0.333,0.969)end
 b:Show()end
 local function ak(i)local b,e,g=QBM.reqCard,QBM.reqDestBox,QBM.reqPriceBox
 if not b then return end
-local a=OS.Sanitize(i,40)d(b.title,a~=""and("|cfff8fafcNo drivers for \""..H(a,22).."\"|r")or"|cfff8fafcNo active summon locations yet|r")if not Q(e)then
+local a=OS.Sanitize(i,40)d(b.title,a~=""and("|cffe8eef7No drivers for \""..H(a,22).."\"|r")or"|cffe8eef7No active summon locations yet|r")if not Q(e)then
 if a~=""and a~=QBM.lastPrefillFilter then e:SetText(a);QBM.lastPrefillFilter=a
 elseif(e:GetText()or"")==""then e:SetText(a~=""and a or"Orgrimmar");QBM.lastPrefillFilter=a
 elseif a==""and QBM.lastPrefillFilter~=""then
@@ -259,7 +259,7 @@ QBM.lastPrefillFilter=""end
 end
 if not Q(g)and(g:GetText()or"")==""then g:SetText("1g")end
 local f=V()local h=f and 152 or 112
-if f then d(b.bountyTxt,"|cffc084fc"..G(f).."|r");c(b.bountyBar,true)else c(b.bountyBar,false)end
+if f then d(b.bountyTxt,"|cff7c6bff"..G(f).."|r");c(b.bountyBar,true)else c(b.bountyBar,false)end
 if b._lastH~=h then b._lastH=h;b:SetHeight(h)end
 c(b,true)end
 local function al(a,c)local b,e=OS.UITheme,a._baseSz or 22
@@ -323,7 +323,7 @@ if not a or not m then return end
 local p=m.PALETTE
 c,Q,QBM.built=a.SetShown,a.HasFocusSafe,true
 local i=s("Frame",nil,C)i:SetSize(464,262);i:SetPoint(b,C,b,8,-72);i:EnableMouse(true)if i.EnableMouseWheel then i:EnableMouseWheel(true)end
-i:SetScript("OnEnter",W)i:SetScript("OnLeave",P)i:SetScript("OnHide",function()QBM.hovering,QBM.dirty=false,false end)i:SetScript("OnMouseWheel",function(_,a)OS.MainWindow.qbScrollOffset=k(0,(OS.MainWindow.qbScrollOffset or 0)-(a or 0));t(true)end)QBM.colHdrs={a.MakeLabel(i,"|cff94a3b8Destination|r",u,24,-1),a.MakeLabel(i,"|cff94a3b8Availability|r",u,184,-1),a.MakeLabel(i,"|cff94a3b8Fair Price|r",u,296,-1),a.MakeLabel(i,"|cff94a3b8Action|r",u,392,-1),}QBM.rows={}for e=1,J do
+i:SetScript("OnEnter",W)i:SetScript("OnLeave",P)i:SetScript("OnHide",function()QBM.hovering,QBM.dirty=false,false end)i:SetScript("OnMouseWheel",function(_,a)OS.MainWindow.qbScrollOffset=k(0,(OS.MainWindow.qbScrollOffset or 0)-(a or 0));t(true)end)QBM.colHdrs={a.MakeLabel(i,"|cff8294a9Destination|r",u,24,-1),a.MakeLabel(i,"|cff8294a9Availability|r",u,184,-1),a.MakeLabel(i,"|cff8294a9Fair Price|r",u,296,-1),a.MakeLabel(i,"|cff8294a9Action|r",u,392,-1),}QBM.rows={}for e=1,J do
 local c=s("Button",nil,i,F)c:SetSize(464,30);c:SetPoint(b,i,b,0,-16-(e-1)*33)c:RegisterForClicks("LeftButtonUp","RightButtonUp");m.ApplyCard(c,false)local d=c:CreateTexture(nil,"OVERLAY");d:SetSize(8,8);d:SetPoint("LEFT",c,"LEFT",9,0);c.dot=d
 c.actBtn=a.MakeBtn(c,"Book",80,22,an,"default","Book","Quick Ride or normal booking.")c.actBtn:SetPoint(n,c,n,-5,0)if c.actBtn.HookScript then c.actBtn:HookScript("OnEnter",W);c.actBtn:HookScript("OnLeave",P)end
 c.priceTxt=c:CreateFontString(nil,"OVERLAY","GameFontNormalSmall")c.priceTxt:SetPoint(n,c.actBtn,"LEFT",-10,0)c.availTxt=a.MakeClip(c,"",v,184,nil,nil,nil,-162)c.nameTxt=a.MakeClip(c,"","GameFontHighlight",24,nil,nil,nil,-284)c:SetScript("OnClick",aT);c:SetScript("OnEnter",aU)c:SetScript("OnLeave",aV);c:SetScript("OnHide",X)c:Hide();QBM.rows[e]=c
@@ -351,10 +351,10 @@ local a,b=Z()if not a or not b then return end
 q={x=a,y=b,lastX=a,lastY=b,panX=QBM.panX or 0,panY=QBM.panY or 0}d:SetScript("OnUpdate",aa)end)d:SetScript("OnMouseUp",M)d:SetScript("OnHide",M)QBM._stopMapDrag=M
 local D=s("Frame",nil,d)D:SetSize(g,j);D:SetPoint(b,d,b,0,0)if D.SetClipsChildren then D:SetClipsChildren(true)end
 QBM.tileHost=D
-local R=D:CreateTexture(nil,"BACKGROUND",nil,-1)R:SetTexture(m.WOW.rockBg);ap(R,D)QBM.fallbackMapTex=R
-QBM.fallbackLabels={a.MakeLabel(d,"|cff64748bKalimdor|r",u,8,-6),a.MakeLabel(d,"|cff64748bEastern Kingdoms|r",u,362,-6),}local _={0.02,0.02,0.05,0.78}QBM.pins={}for l=1,N do
+local R=D:CreateTexture(nil,"BACKGROUND",nil,-1)m.SetSolid(R,{0.031,0.039,0.055,1});ap(R,D)QBM.fallbackMapTex=R
+QBM.fallbackLabels={a.MakeLabel(d,"|cff5c6b80Kalimdor|r",u,8,-6),a.MakeLabel(d,"|cff5c6b80Eastern Kingdoms|r",u,362,-6),}local _={0.02,0.02,0.05,0.78}QBM.pins={}for l=1,N do
 local a=s("Button",nil,d)a:SetSize(24,24);a:RegisterForClicks("LeftButtonUp","RightButtonUp")local e=s("Frame",nil,a,F)ap(e,a);m.PaintBackdrop(e,ag,p.slateBorder,"pill")local c=e:CreateTexture(nil,"BACKGROUND",nil,-1)c:SetTexture("Interface\\Cooldown\\star4")if c.SetBlendMode then c:SetBlendMode("ADD")end
-if c.SetVertexColor then c:SetVertexColor(0.68,0.36,1.0,0.14)end
+if c.SetVertexColor then c:SetVertexColor(0.486,0.42,1.0,0.16)end
 c:SetSize(38,38);c:SetPoint(B,e,B,0,0)local h=e:CreateTexture(nil,"ARTWORK")h:SetTexture(m.ASSETS.logo64);h:SetSize(18,18);h:SetPoint(B,e,B,0,0)local i=a:CreateTexture(nil,"BACKGROUND",nil,-2)if m.SetSolid then m.SetSolid(i,_)end
 local f=s("Frame",nil,a,F)f:SetSize(38,14);f:SetPoint("TOP",a,"BOTTOM",0,-1)m.PaintBackdrop(f,T,p.voidPurpleLight,"pill")i:SetPoint(b,f,b,1,-1);i:SetPoint(A,f,A,1,-2)local j=f:CreateFontString(nil,"OVERLAY",v);j:SetPoint(B,0,0)local g=s("Frame",nil,a,F)g:SetSize(15,12);g:SetPoint(z,a,z,5,4)m.PaintBackdrop(g,ay,p.runeLavender,"pill")local k=g:CreateFontString(nil,"OVERLAY",v);k:SetPoint(B,0,0)a.ring,a.icon,a.glow,a.pbg,a.ptxt,a.bbg,a.btxt=e,h,c,f,j,g,k
 a._hoverGoal,a._hoverT,a._hoverBdHi=0,0,false
@@ -376,7 +376,7 @@ f.moreBtn=a.MakeBtn(f,"View all in List",232,18,ao,"subtle","View all in List","
 local o=a.MakeCard(G,464,27,0,-235,p.bannerBg,p.stoneBorder)o.line1=a.MakeClip(o,"Select a hub pin on the map",v,8,-2,nil,nil,-148)o.line2=a.MakeClip(o,"",u,8,-14,nil,nil,-148)o.drvBtn=a.MakeBtn(o,"Drivers",52,21,aO,"default","View Drivers","Open full driver list for this hub.")o.drvBtn:SetPoint(n,o,n,-90,0)o.actBtn=a.MakeBtn(o,"Select",80,21,an,"subtle","Book","Quick Ride or normal booking.")o.actBtn:SetPoint(n,o,n,-5,0)QBM.strip,QBM.canvas=o,d
 E()G:Hide();QBM.mapWrap=G
 local e=a.MakeCard(C,380,112,50,-184,p.obsidian,p.voidPurpleLight)m.ApplyPanelFrame(e,p.voidPurpleLight)if C.GetFrameLevel and e.SetFrameLevel then e:SetFrameLevel((L(C,"GetFrameLevel")or 1)+12)end
-e.title=a.MakeClip(e,"|cfff8fafcNo active summon locations yet|r","GameFontNormal",12,-10,nil,nil,-12)a.MakeClip(e,"|cff94a3b8Broadcast a ride request bounty to Warlocks on your network:|r",u,12,-28,nil,nil,-12)a.MakeLabel(e,"Dest:",v,12,-52)local w=a.MakeBox(e,186,22);w:SetPoint(b,e,b,50,-47);w:SetText("Orgrimmar");QBM.reqDestBox=w
+e.title=a.MakeClip(e,"|cffe8eef7No active summon locations yet|r","GameFontNormal",12,-10,nil,nil,-12)a.MakeClip(e,"|cff8294a9Broadcast a ride request bounty to Warlocks on your network:|r",u,12,-28,nil,nil,-12)a.MakeLabel(e,"Dest:",v,12,-52)local w=a.MakeBox(e,186,22);w:SetPoint(b,e,b,50,-47);w:SetText("Orgrimmar");QBM.reqDestBox=w
 a.MakeLabel(e,"Price:",v,246,-52)local x=a.MakeBox(e,80,22);x:SetPoint(b,e,b,288,-47);x:SetText("1g");QBM.reqPriceBox=x
 local function V()local b=OS.Sanitize(w:GetText(),40);if b==""then b="Orgrimmar"end
 local a=OS.ParseMoney(OS.Sanitize(x:GetText(),24));if a<=0 then a=10000 end
@@ -468,10 +468,10 @@ if a._lastBg~=h or a._lastBd~=i then a._lastBg,a._lastBd=h,i;l.PaintBackdrop(a,h
 if a._lastLoc~=b or a._lastCombat~=A then
 a.loc,a._lastLoc,a._lastCombat=b,b,A
 if a._lastDot~=e then a._lastDot=e;l.SetSolid(a.dot,e)end
-d(a.nameTxt,"|cfff8fafc"..H(b.name,22).."|r")d(a.availTxt,aK(b))d(a.priceTxt,j..m(b.displayPrice,w(b)).."|r")aj(a.actBtn,b,A,l)end
+d(a.nameTxt,"|cffe8eef7"..H(b.name,22).."|r")d(a.availTxt,aK(b))d(a.priceTxt,j..m(b.displayPrice,w(b)).."|r")aj(a.actBtn,b,A,l)end
 c(a,true)else a.loc,a._lastLoc=nil,nil;c(a,false)end
 end
-local h,b=#e-(f+J),V()local i=a and""or(h>0 and("+"..h.." more (scroll wheel)")or(b and("|cffc084fc"..G(b).."|r")or(n.totalLocations.." active locations · "..n.qrLocations.." Quick Ride")))d(QBM.footerTxt,i)elseif i=="qb_map"then
+local h,b=#e-(f+J),V()local i=a and""or(h>0 and("+"..h.." more (scroll wheel)")or(b and("|cff7c6bff"..G(b).."|r")or(n.totalLocations.." active locations · "..n.qrLocations.." Quick Ride")))d(QBM.footerTxt,i)elseif i=="qb_map"then
 c(s,false);c(QBM.mapWrap,true)if not QBM.officialMapLoaded and not QBM.officialMapAttempted then QBM.officialMapAttempted=true;QBM.LoadOfficialMap()end
 E()if#e==0 then ak(v)else c(QBM.reqCard,false)end
 local x,C=QBM.panX or 0,QBM.panY or 0
@@ -520,14 +520,14 @@ c(QBM.unmappedBtn,p>0)end
 local a=QBM.clusterPop
 if a and QBM.clusterPopOpen and n and#n.locations>1 then
 local i,s=#n.locations,o(K,#n.locations)local t=i>K
-d(a.title,"|cffffd100Pick a destination ("..i..")|r")for f=1,K do
+d(a.title,"|cfff5c86bPick a destination ("..i..")|r")for f=1,K do
 local b,e=a.rows[f],n.locations[f]if e then
 local a,j=Y(e)local f=(e.key==u)local g=f and q.cardSelected or q.cardBg
 local h=(f or e.qrAvailable)and a or q.stoneBorder
 if b._lastBg~=g or b._lastBd~=h then b._lastBg,b._lastBd=g,h;l.PaintBackdrop(b,g,h)end
 if b._lastDot~=a then b._lastDot=a;l.SetSolid(b.dot,a)end
 b.loc=e
-d(b.nameTxt,(f and"|cffffd100"or"|cfff8fafc")..e.name.."|r")local i=(e.qrAvailable and"QR "or"")..m(e.displayPrice,w(e))d(b.priceTxt,j..i.."|r")c(b,true)else b.loc=nil;c(b,false)end
+d(b.nameTxt,(f and"|cfff5c86b"or"|cffe8eef7")..e.name.."|r")local i=(e.qrAvailable and"QR "or"")..m(e.displayPrice,w(e))d(b.priceTxt,j..i.."|r")c(b,true)else b.loc=nil;c(b,false)end
 end
 if t then
 d(a.moreBtn.text,"+"..(i-K).." more in List")a.moreBtn:ClearAllPoints();a.moreBtn:SetPoint(b,a,b,8,-26-s*25)c(a.moreBtn,true)else c(a.moreBtn,false)end
@@ -540,8 +540,8 @@ c(a,true)else
 QBM.CloseClusterPicker()end
 local i=QBM.strip
 if f then
-d(i.line1,f.name.." · "..m(f.displayPrice,w(f)))d(i.line2,f.qrAvailable and("|cfffbbf24Quick Ride · "..f.qrCount.." open|r")or("|cff38bdf8"..(f.canBookNormal and"Normal list"or"Unavailable for instant book").."|r"))else
-local a=V()d(i.line1,#e>0 and"Click a hub pin to select"or"No active locations yet")d(i.line2,a and("|cffc084fc"..G(a).."|r")or(#e>0 and""or"Use Request a Ride above"))end
+d(i.line1,f.name.." · "..m(f.displayPrice,w(f)))d(i.line2,f.qrAvailable and("|cfff5c86bQuick Ride · "..f.qrCount.." open|r")or("|cff38bdf8"..(f.canBookNormal and"Normal list"or"Unavailable for instant book").."|r"))else
+local a=V()d(i.line1,#e>0 and"Click a hub pin to select"or"No active locations yet")d(i.line2,a and("|cff7c6bff"..G(a).."|r")or(#e>0 and""or"Use Request a Ride above"))end
 i.drvBtn.loc=f
 if f then aj(i.actBtn,f,A,l);c(i.drvBtn,true)else i.actBtn.loc=nil;ab(i.actBtn,"Select pin","subtle",false,l);c(i.drvBtn,false)end
 end
