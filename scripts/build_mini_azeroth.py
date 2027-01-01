@@ -154,32 +154,32 @@ def fill_poly(buf, poly, color):
 def encode_tga_rle24_top_left(buf):
     # TGA 18-byte header: idLen=0, colorMap=0, dataType=10 (RLE RGB), w, h, bpp=24, desc=0x20 (top-left)
     header = struct.pack("<BBBHHBHHHHBB", 0, 0, 10, 0, 0, 0, 0, 0, W, H, 24, 0x20)
-    bgr = [(c[2], c[1], c[0]) for c in buf]
     out = bytearray()
-    total = W * H
-    i = 0
-    while i < total:
-        # Check run length (max 128)
-        run_col = bgr[i]
-        run_len = 1
-        while i + run_len < total and run_len < 128 and bgr[i + run_len] == run_col:
-            run_len += 1
-        if run_len >= 2:
-            out.append(0x80 | (run_len - 1))
-            out.extend(run_col)
-            i += run_len
-        else:
-            raw_start = i
-            raw_len = 1
-            while i + raw_len < total and raw_len < 128:
-                # Stop raw packet if next 2+ pixels match
-                if i + raw_len + 1 < total and bgr[i + raw_len] == bgr[i + raw_len + 1]:
-                    break
-                raw_len += 1
-            out.append(raw_len - 1)
-            for j in range(raw_start, raw_start + raw_len):
-                out.extend(bgr[j])
-            i += raw_len
+    for y in range(H):
+        row = [(buf[y * W + x][2], buf[y * W + x][1], buf[y * W + x][0]) for x in range(W)]
+        i = 0
+        while i < W:
+            # Check run length (max 128, never crosses a scanline)
+            run_col = row[i]
+            run_len = 1
+            while i + run_len < W and run_len < 128 and row[i + run_len] == run_col:
+                run_len += 1
+            if run_len >= 2:
+                out.append(0x80 | (run_len - 1))
+                out.extend(run_col)
+                i += run_len
+            else:
+                raw_start = i
+                raw_len = 1
+                while i + raw_len < W and raw_len < 128:
+                    # Stop raw packet if next 2+ pixels match
+                    if i + raw_len + 1 < W and row[i + raw_len] == row[i + raw_len + 1]:
+                        break
+                    raw_len += 1
+                out.append(raw_len - 1)
+                for j in range(raw_start, raw_start + raw_len):
+                    out.extend(row[j])
+                i += raw_len
     return header + bytes(out)
 
 

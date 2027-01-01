@@ -85,7 +85,8 @@ local function SL(t,m)
  if not t or not t.SetTextureSliceMargins then return false end
  local ok=pc(t.SetTextureSliceMargins,t,m,m,m,m)
  if not ok then return false end
- if t.SetTextureSliceMode and Enum and Enum.UITextureSliceMode then pc(t.SetTextureSliceMode,t,Enum.UITextureSliceMode.Stretch) end
+ local e=Enum and Enum.UITextureSliceMode
+if t.SetTextureSliceMode and e then pc(t.SetTextureSliceMode,t,e.Stretched or e.Stretch or 0) end
  return true
 end
 local function SliceTex(f)
@@ -93,11 +94,12 @@ local function SliceTex(f)
  if f._osSlice~=nil then return f._osSlice or nil end
  local t=NT(f,"BACKGROUND",-8)
  if not t or not t.SetTextureSliceMargins then
-  f._osSlice=false
-  return nil
- end
- f._osSlice=t
- return t
+f._osSlice=false
+return nil
+end
+Fill(t,f,0,0,0,0)
+f._osSlice=t
+return t
 end
 local function SetSlice(f,tex,margin,color,alpha)
  local t=SliceTex(f)
@@ -153,11 +155,11 @@ function U.PaintBackdrop(f,bg,border,kind)
  local tex,m=kind=="panel"and TEX.card or(kind=="pill"and TEX.pillSoft or(kind=="scroll"and TEX.cardSoft or TEX.cardSoft)),(kind=="pill"and 20 or(kind=="scroll"and 8 or 14))
  if SliceTex(f) then
   local t=SetSlice(f,tex,m)
-  -- keep the requested colors as a subtle tint so state changes stay visible
-  if t and bg and t.SetVertexColor then
-   local r,g,b=bg[1]or 1,bg[2]or 1,bg[3]or 1
-   local mx=ma(r,ma(g,b))
-   if mx>0 then local k=mi(1.35,0.55+0.45/mx) t:SetVertexColor(r*k,g*k,b*k) end
+  if t and t.SetVertexColor then
+   local v=1
+   if bg then local mx=ma(bg[1]or 0,ma(bg[2]or 0,bg[3]or 0)) v=ma(0.78,mi(1,mx*1.1+0.72)) end
+   local al=bg and(bg[4]or 1)or 1
+   t:SetVertexColor(v,v,v,al)
   end
   return
  end

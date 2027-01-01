@@ -7,7 +7,8 @@ local r,ah="SummonersUnion","summonersunion"
 local a1={WRONG_PASSWORD=600,CHANNEL_PASSWORD_REQUEST=600,CHANNEL_FULL=600,BANNED=600,THROTTLED=30,NOT_ALLOWED_IN_CHANNEL=600,MUTED=300,NO_CHAT_PERMISSION=300,INVALID_NAME=600}
 local i,aD,m,G,A,av,aE,aw,ai=nil,"",false,nil,-30,-10,nil,-999,0
 local p,d,c,h,s,g={},{},nil,false,nil,nil
-local aj,ak,w,B,N,O,P=0,0,false,false,false,nil,nil
+local aj,ak,w,B,N,O,P,loginT=0,0,false,false,false,nil,nil,nil
+local GR=a.IsLoginGraceActive
 local C,D,V,x,t=nil,0,false,false,false
 local al,aF,W,X,Y,aR,aS,ax,am,E={},{},{},{},{},{},{},{},{},{}
 local function H(a)return M(a)=="function"end
@@ -97,9 +98,14 @@ return 0,"login_deferred"
 end
 local i,e=a.PlayerInInstance()
 if z()or(i and(e=="pvp"or e=="arena"))then w=true;return 0,"restricted"end
-local b,k=a.JoinChan(r)
-if b and b>0 then J()R()N=true;ay()return b end
-if k=="channel_cap"then aK(false)return 0,"channel_cap"end
+local b,je=a.JoinChan(r)
+if b and b>0 then J()R()N=true;loginT=k(loginT);ay()return b end
+if je=="channel_cap"then aK(false)return 0,"channel_cap"end
+if je=="login_deferred"or je=="channel_pending"then
+w=true
+if not loginT then loginT=au(4,function()loginT=nil;if not f()and j()and not z()then K()end end)end
+return 0,je
+end
 w=true;return 0
 end
 local function aL(c,d,g,e)
@@ -280,7 +286,7 @@ function b:Stats()return{rx=l.rx,tx=l.tx,dropped=l.dropped,seen=i and i.GetSight
 function b.ReachFacts()
 local a,b,d=j(),aV()
 local c=a and u()>0
-return{enabled=a,channel=r,joined=c,needsManualJoin=a and x and not c,refusedReason=(a and b)and d or nil,refusedUntil=(a and b)and D or 0,channelCapHit=a and V,loginDeferred=a and B,loginSettled=N,tsuLoaded=ad(),tsuConflict=a and t,lastOwnEchoAt=aj,lastOtherHeardAt=ak}
+return{enabled=a,channel=r,joined=c,needsManualJoin=a and x and not c,refusedReason=(a and b)and d or nil,refusedUntil=(a and b)and D or 0,channelCapHit=a and V,loginDeferred=a and(B or(GR and GR())),loginSettled=N and not(GR and GR()),tsuLoaded=ad(),tsuConflict=a and t,lastOwnEchoAt=aj,lastOtherHeardAt=ak}
 end
 local function aM(b,a)
 local c=b and aj or ak

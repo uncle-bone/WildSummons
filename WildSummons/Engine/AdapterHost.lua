@@ -532,6 +532,8 @@ OS.Print("Chat channel slots are full. Leave an unused channel (/leave <name>) f
 end
 q()
 local g,t=OS.JoinChan(b)
+if t=="login_deferred"then OS.Print("Waiting for the 30s login delay before joining "..b..".");OS.Emit("NETWORKS_CHANGED");return false,"login_deferred"end
+if t=="channel_pending"then OS.Print("Joining "..b.." in a high open channel slot...");OS.Emit("NETWORKS_CHANGED");return false,"joining"end
 if t=="channel_cap"then OS.Print("Chat channel slots are full. Leave an unused channel (/leave <name>) first.");OS.Emit("NETWORKS_CHANGED");return false,"channel_cap"end
 if t=="restricted"then OS.Print("Cannot join channel while restricted. Type /join "..b.." later.");OS.Emit("NETWORKS_CHANGED");return false,"restricted"end
 if c:sub(1,10)=="opensummon"and f and a(f.ResetWalk)and(g and g>0 or c==(OS.PlayerFaction()=="A"and"opensummona"or"opensummonh"))then e(f.ResetWalk,false)end

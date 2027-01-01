@@ -21,6 +21,7 @@ MAX_MEDIA_BYTES = 1600 * 1024
 EXPECTED_MEDIA = (
     "logo64.tga",
     "pin_drop.tga",
+    "mini_azeroth.tga",
 )
 
 BANNED_NAMES = (

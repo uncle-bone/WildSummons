@@ -8,8 +8,8 @@ WildSummons lets riders and warlock drivers see, compare, and coordinate summons
 
 ## Download & Install
 
-- **Build:** v0.4.7
-- **GitHub download:** [WildSummons-0.4.7.zip](https://github.com/uncle-bone/WildSummons/releases/download/v0.4.7/WildSummons-0.4.7.zip)
+- **Build:** v0.4.8
+- **GitHub download:** [WildSummons-0.4.8.zip](https://github.com/uncle-bone/WildSummons/releases/download/v0.4.8/WildSummons-0.4.8.zip)
 - **Latest release:** https://github.com/uncle-bone/WildSummons/releases/latest
 - **Local folder (install):** `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\WildSummons` (default WoW path; use `<WoW>\_forever_\Interface\AddOns\WildSummons` for a custom install)
 - **Local folder (this repo):** `WildSummons/`
@@ -32,6 +32,9 @@ Extract the ZIP so the folder is `Interface\AddOns\WildSummons\WildSummons.toc`,
 - Channel safety (v0.4.6): 1.x clients default to the 10-channel limit (modern clients 20), pending join requests count against the cap for 4s, channel-limit message detection is wider, and Wuber scans stop when the cap is reached.
 - Channel cap fix (v0.4.7): a pending join reservation no longer reports a real cap hit, so adapters cannot shrink `OS.channelCap` below the client's real channel limit; `JoinChan` now returns `channel_pending` while reservations fill the cap, and tests cover 1.x 10-channel detection, reservation expiry, and cap messages.
 - Button polish (v0.4.7): Summon/CTA buttons keep their two-line label positions on hover and press; dead theme code was removed.
+- Login and channel safety (v0.4.8): network joins to global channels wait 30 seconds after `PLAYER_LOGIN`. Joins never replace an in-use channel such as `/1` General; WildSummons uses placeholders to skip open gaps and adds the new channel above the highest in-use channel (for example `/9` after `/1`-`/8`). Network adapters and the `Fix` button wait while the login delay is active.
+- UI and map fix (v0.4.8): 9-slice textures now fill their buttons and cards, so panels are no longer transparent or offset, with a corrected backdrop tint. The Ride tab `Map` view uses the bundled `Media/mini_azeroth.tga` map when the client map API is missing.
+- Auto-install (v0.4.8): every build is copied into the local WoW folder `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\WildSummons`. Run `/reload` in game after a new build is installed.
 - Performance (v0.4.6): World Map Pins refresh every 1s (was 0.5s) and connection diagnostics refresh every 10s (was 5s); timers, caches, and tickers were audited.
 - Upstream sync (v0.4.6): includes all upstream OpenSummons v0.4.5 changes (latest upstream release).
 - The `OPENSUM` v1 wire protocol is unchanged (prefix `OPENSUM`, channels `OpenSummonA` / `OpenSummonH`), so WildSummons shares the native network with OpenSummons users. Do not run OpenSummons and WildSummons at the same time: both listen on the same addon prefix and channels.
@@ -66,7 +69,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\deploy.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\deploy.ps1 -TargetDir "<WoW>\_forever_\Interface\AddOns\WildSummons"
 ```
 
-Run `/reload` in-game after deploying.
+Run `/reload` in-game after deploying, because the game keeps the old build loaded until the UI reloads.
 
 ## Verify Locally
 
@@ -86,6 +89,7 @@ node tests\run_lua_tests.mjs     # Fengari Lua 5.1 unit & multi-client integrati
 2. Update the **Build** version, **GitHub download** link, and **local folder** lines in the top [Download & Install](#download--install) section of this README.
 3. Commit, tag `v<version>` on `main`, and push the tag. The `Release` workflow runs the checks, verifies the tag against the TOC version, builds `WildSummons-<version>.zip`, and publishes the GitHub release with the download link and local folder in its notes.
 4. The `Release` workflow updates the GitHub repository description (About) with the new build version, download link, and local folder when the `REPO_ADMIN_TOKEN` secret is set. That secret must be a personal access token with Administration write access. Without the secret, update the GitHub description manually.
+5. Run `scripts/deploy.ps1` to copy the new build into `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\WildSummons`, then tell the user to run `/reload` in game.
 
 ## License
 
