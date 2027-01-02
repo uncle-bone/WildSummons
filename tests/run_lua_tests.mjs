@@ -3930,7 +3930,7 @@ const suites = [
         OS.MainWindow.Create()
 
         -- 1. Version bump & default ruleset == ""
-        assert(OS.VERSION == "0.5.0", "v0.5.0 OS.VERSION must be 0.5.0, got " .. tostring(OS.VERSION))
+        assert(OS.VERSION == "0.6.0", "v0.6.0 OS.VERSION must be 0.6.0, got " .. tostring(OS.VERSION))
         assert(OS.DEFAULTS.driver.ruleset == "", "OS.DEFAULTS.driver.ruleset must default to empty string, got " .. tostring(OS.DEFAULTS.driver.ruleset))
 
         -- 2. ERR_DECLINE_GROUP_S sends N~declined and removes queue entry
@@ -8258,7 +8258,7 @@ const suites = [
           OS.MainWindow.Create()
           OS.MainWindow.frame:Hide()
 
-          -- B:Ping() sends f[7]="2.6.5" + 4-char f[8]; D f[11] & R f[6] stay OS.VERSION ("0.5.0")
+          -- B:Ping() sends f[7]="2.6.5" + 4-char f[8]; D f[11] & R f[6] stay OS.VERSION ("0.6.0")
           OS.ChannelOutbox.Reset(); MockState.sentAddon = {}
           wb:Ping()
           local qn, qm = CntSent("WUBER", "CHANNEL", "WuberRideH", "Q~1~")
@@ -8270,15 +8270,15 @@ const suites = [
           MockState.sentAddon = {}
           OS.Driver.Open("Orgrimmar", 25000, 3, "VerCheck")
           local dn, dm = CntSent("WUBER", "CHANNEL", "WuberRideH", "D~1~")
-          assert(dn >= 1 and OS.Split(dm.msg, "~")[13] == "0.5.0" and OS.Split(dm.msg, "~")[13] == OS.VERSION,
-            "Outbound D f[11] must stay OS.VERSION ('0.5.0'), got " .. tostring(dm and OS.Split(dm.msg, "~")[13]))
+          assert(dn >= 1 and OS.Split(dm.msg, "~")[13] == "0.6.0" and OS.Split(dm.msg, "~")[13] == OS.VERSION,
+            "Outbound D f[11] must stay OS.VERSION ('0.6.0'), got " .. tostring(dm and OS.Split(dm.msg, "~")[13]))
           OS.Driver.Close()
 
           MockState.sentAddon = {}
           wb:SendRequest("SomeReqDrv", { id = "AbCdEf", dest = "Orgrimmar", price = 25000 })
           local rn, rm = CntSent("WUBER", "WHISPER", "SomeReqDrv", "R~1~")
-          assert(rn == 1 and OS.Split(rm.msg, "~")[8] == "0.5.0" and OS.Split(rm.msg, "~")[8] == OS.VERSION,
-            "Outbound R f[6] must stay OS.VERSION ('0.5.0')")
+          assert(rn == 1 and OS.Split(rm.msg, "~")[8] == "0.6.0" and OS.Split(rm.msg, "~")[8] == OS.VERSION,
+            "Outbound R f[6] must stay OS.VERSION ('0.6.0')")
 
           MockState.sentAddon = {}
           OS.FireWowEvent("CHAT_MSG_ADDON", "WUBER", "K~1~PlainWhisTarget", "WHISPER", "KPeer")
@@ -10964,7 +10964,7 @@ const suites = [
             local n, last = 0, nil
             for i = 1, #MockState.prints do
               local s = MockState.prints[i]
-              if s:find("CurseForge", 1, true) then n = n + 1; last = s end
+              if s:find("github.com/uncle-bone/WildSummons/releases/latest", 1, true) then n = n + 1; last = s end
             end
             return n, last
           end
@@ -10976,18 +10976,18 @@ const suites = [
           MockState.prints = {}
           OS.Block.Add("BlkVerDrv", "driver")
           OS.Block.Add("BlkVerRdr", "rider")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.5.0"), "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.5.0", "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~SlfReq~Orgrimmar~25000~~0.5.0", "WHISPER", "Test Warlock")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.5.1"), "CHANNEL", "BlkVerDrv", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.5.1", "CHANNEL", "BlkVerRdr", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~BlkReq~Orgrimmar~25000~~0.5.1", "WHISPER", "BlkVerRdr")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.6.0"), "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.6.0", "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~SlfReq~Orgrimmar~25000~~0.6.0", "WHISPER", "Test Warlock")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.6.1"), "CHANNEL", "BlkVerDrv", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.6.1", "CHANNEL", "BlkVerRdr", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~BlkReq~Orgrimmar~25000~~0.6.1", "WHISPER", "BlkVerRdr")
           local secV, secK = "SEC_VER_099", "SEC_KEY_099"
           MockState.secretSet[secV] = true; MockState.secretSet[secK] = true
           local err0 = #__OS_TEST_ERRORS
-          assert(OS.NotePeerVersion(secV, "secpeer1") == false and OS.NotePeerVersion(secV, "secpeer2") == false and OS.NotePeerVersion("0.5.1", secK) == false)
+          assert(OS.NotePeerVersion(secV, "secpeer1") == false and OS.NotePeerVersion(secV, "secpeer2") == false and OS.NotePeerVersion("0.6.1", secK) == false)
           assert(#__OS_TEST_ERRORS == err0, "17u-19 secret NotePeerVersion args must not error")
-          for _, badV in ipairs({ "9.9.9|H", "999.0.0", "100.0.0", "0.100.0", "0.4.1000", "0.4.5", "0.4.4", "0.4.3", "v0.5.0", "" }) do
+          for _, badV in ipairs({ "9.9.9|H", "999.0.0", "100.0.0", "0.100.0", "0.4.1000", "0.4.5", "0.4.4", "0.4.3", "v0.6.0", "" }) do
             OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD(badV), "CHANNEL", "BadPeerA", "", "", 7, "7. OpenSummonH")
             OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~" .. badV, "CHANNEL", "BadPeerB", "", "", 7, "7. OpenSummonH")
           end
@@ -10997,25 +10997,25 @@ const suites = [
           OS.FireWowEvent("CHAT_MSG_ADDON", "WUBER", "Q~1~1~~~~~~2.9.31", "CHANNEL", "WubVer3", "", "", 8, "8. WuberRideH")
           assert(CntVerPrints() == 0, "17u-19(d) self/blocked/secret/malformed/WUBER 2.9.31 must print 0 notices, got " .. CntVerPrints())
 
-          -- (a) 1 non-self peer sending 0.5.1 across D, Q, and R still prints 0 notices
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.5.1"), "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.5.1", "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~OneReq~Orgrimmar~25000~~0.5.1", "WHISPER", "VerPeerOne")
-          assert(CntVerPrints() == 0, "17u-19(a) 1 peer on 0.5.1 across D/Q/R must print 0 notices, got " .. CntVerPrints())
+          -- (a) 1 non-self peer sending 0.6.1 across D, Q, and R still prints 0 notices
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.6.1"), "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.6.1", "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~OneReq~Orgrimmar~25000~~0.6.1", "WHISPER", "VerPeerOne")
+          assert(CntVerPrints() == 0, "17u-19(a) 1 peer on 0.6.1 across D/Q/R must print 0 notices, got " .. CntVerPrints())
 
-          -- (b) 2nd distinct peer on 0.5.1 (via Q) prints CurseForge update notice exactly once
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.5.1", "CHANNEL", "VerPeerTwo", "", "", 7, "7. OpenSummonH")
+          -- (b) 2nd distinct peer on 0.6.1 (via Q) prints CurseForge update notice exactly once
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.6.1", "CHANNEL", "VerPeerTwo", "", "", 7, "7. OpenSummonH")
           local n1, msg1 = CntVerPrints()
-          assert(n1 == 1 and msg1:find("v0.5.1", 1, true) and msg1:find("v" .. OS.VERSION, 1, true),
-            "17u-19(b) 2nd distinct peer on 0.5.1 must print CurseForge notice once, got n=" .. n1 .. " msg=" .. tostring(msg1))
+          assert(n1 == 1 and msg1:find("v0.6.1", 1, true) and msg1:find("v" .. OS.VERSION, 1, true) and not msg1:find("CurseForge", 1, true),
+            "17u-19(b) 2nd distinct peer on 0.6.1 must print GitHub notice once (not CurseForge), got n=" .. n1 .. " msg=" .. tostring(msg1))
 
-          -- (c) 3rd peer on 0.5.2 AND 2 distinct peers on 0.5.2 in the same session print 0 extra notices
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.5.1"), "CHANNEL", "VerPeerThree", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.5.2"), "CHANNEL", "VerPeer47A", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~Req47B~Orgrimmar~25000~~0.5.2", "WHISPER", "VerPeer47B")
-          assert(CntVerPrints() == 1, "17u-19(c) 3rd peer on 0.5.2 & 2 peers on 0.5.2 must print 0 extra notices, got " .. CntVerPrints())
+          -- (c) 3rd peer on 0.6.2 AND 2 distinct peers on 0.6.2 in the same session print 0 extra notices
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.6.1"), "CHANNEL", "VerPeerThree", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.6.2"), "CHANNEL", "VerPeer47A", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~Req47B~Orgrimmar~25000~~0.6.2", "WHISPER", "VerPeer47B")
+          assert(CntVerPrints() == 1, "17u-19(c) 3rd peer on 0.6.2 & 2 peers on 0.6.2 must print 0 extra notices, got " .. CntVerPrints())
           OS.Driver.Close()
-        `, "17u-19 #1363 peer version 2-peer quorum, one-shot CurseForge notice & spoof/WUBER rejection");
+        `, "17u-19 #1363 peer version 2-peer quorum, one-shot GitHub notice & spoof/WUBER rejection");
 
         // Also verify OPENSUM R contributes as 2nd distinct peer in an independent state
         const L19r = makeForeverState();
@@ -11026,11 +11026,11 @@ const suites = [
           OS.db.driver.autoInvite = false
           OS.Driver.Open("Orgrimmar", 25000, 3, "VerNoticeR")
           MockState.prints = {}
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "D~1~Orgrimmar~1454~452~638~20000~open~3~0~H~0.5.1~~~EU-PvE~~WL:60~A6939~1", "CHANNEL", "PeerD1", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~VerReq~Orgrimmar~25000~~0.5.1", "WHISPER", "PeerR2")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "D~1~Orgrimmar~1454~452~638~20000~open~3~0~H~0.6.1~~~EU-PvE~~WL:60~A6939~1", "CHANNEL", "PeerD1", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~VerReq~Orgrimmar~25000~~0.6.1", "WHISPER", "PeerR2")
           local n = 0
-          for i = 1, #MockState.prints do if MockState.prints[i]:find("CurseForge", 1, true) then n = n + 1 end end
-          assert(n == 1, "OPENSUM R as 2nd distinct peer on 0.5.1 must trigger CurseForge notice once, got " .. n)
+          for i = 1, #MockState.prints do if MockState.prints[i]:find("github.com/uncle-bone/WildSummons/releases/latest", 1, true) then n = n + 1 end end
+          assert(n == 1, "OPENSUM R as 2nd distinct peer on 0.6.1 must trigger CurseForge notice once, got " .. n)
           OS.Driver.Close()
         `, "OPENSUM R 2nd-peer quorum check");
       });
@@ -12386,6 +12386,67 @@ const suites = [
           "Help must name /wsum, got " .. tostring(MockState.prints[1]))
         assert(not MockState.prints[1]:find("Commands: /ws ", 1, true), "Help must not name /ws")
       `, "21 /wsum & single channel cleanup");
+    },
+  },
+
+  {
+    name: "22. v0.6.0 Mage Services, ESC Close & GitHub Update Notice",
+    run() {
+      const L = createLuaState();
+      runLua(L, `
+        local OS = WildSummons
+        UISpecialFrames = {}
+        OS.FireWowEvent("ADDON_LOADED", "WildSummons")
+        OS.FireWowEvent("PLAYER_LOGIN")
+        local UI = OS.MainWindow
+        assert(#UISpecialFrames == 1 and UISpecialFrames[1] == "WildSummonsMainFrame", "ESC must close WildSummonsMainFrame via UISpecialFrames")
+        assert(UI.tabs.mage ~= nil and UI.panels.mage ~= nil, "Mage tab and panel must exist")
+        local chat = OS.AdapterHost.Get("chat")
+        chat.HandleChatEvent("CHAT_MSG_CHANNEL", "WTS portal to Ironforge 50s", "MageIron", "", "4. Trade", "", "", "", "", "Trade")
+        chat.HandleChatEvent("CHAT_MSG_CHANNEL", "WTB portal to Stormwind 1g", "BuyerPort", "", "4. Trade", "", "", "", "", "Trade")
+        chat.HandleChatEvent("CHAT_MSG_CHANNEL", "[Wuber Eats] Conjured food & water, up to 6 stacks for 50s. I come to you. Whisper me.", "MageEats", "", "4. Services", "", "", "", "", "Services")
+        chat.HandleChatEvent("CHAT_MSG_CHANNEL", "WTS mage food 25s", "Test Warlock", "", "4. Trade", "", "", "", "", "Trade")
+        local plist, flist = OS.MageList("portal"), OS.MageList("food")
+        assert(#plist == 1 and plist[1].name == "MageIron" and plist[1].detail == "Ironforge" and plist[1].price == 5000,
+          "WTS portal ad must list MageIron to Ironforge for 50s")
+        assert(#flist == 1 and flist[1].name == "MageEats" and flist[1].kind == "both" and flist[1].price == 5000,
+          "Wuber Eats chat ad must list food & water for 50s, got " .. tostring(#flist))
+        assert(chat.ParseLine("[Wuber Eats] Conjured food & water, up to 6 stacks for 50s. I come to you. Whisper me.", "MageEats") == nil,
+          "Mage ads must stay excluded from summon PublicChat listings")
+        for i = 1, #MockState.joinedAttempts do
+          local nm = tostring(MockState.joinedAttempts[i]):lower()
+          assert(not nm:find("mage", 1, true) and not nm:find("wild", 1, true), "Mage services must not join a new channel: " .. nm)
+        end
+        SlashCmdList["WILDSUMMONS"]("mage")
+        local p = UI.panels.mage
+        assert(UI.activeTab == "mage" and p:IsShown(), "/wsum mage must open the Mage tab")
+        p.b2:GetScript("OnClick")(p.b2)
+        assert(p.rows[1].orderBtn.offer and p.rows[1].orderBtn.offer.name == "MageIron", "Portal mode must show MageIron")
+        MockState.sentChat = {}
+        p.rows[1].orderBtn:GetScript("OnClick")(p.rows[1].orderBtn)
+        assert(#MockState.sentChat == 1 and MockState.sentChat[1].chatType == "WHISPER" and MockState.sentChat[1].chanId == "MageIron",
+          "Order must whisper the portal mage")
+        local pm = MockState.sentChat[1].msg
+        assert(pm:find("portal to Ironforge", 1, true) and pm:find("50", 1, true), "Portal whisper must name city and price, got " .. tostring(pm))
+        local od = OS.db.mageOrder
+        assert(od and od.target == "MageIron" and od.detail == "Ironforge" and od.stage == "sent", "Active portal order must be tracked")
+        chat.HandleChatEvent("CHAT_MSG_WHISPER", "on my way", "MageIron")
+        assert(OS.db.mageOrder.stage == "replied", "Whisper reply from mage must update order stage")
+        p.ok:GetScript("OnClick")(p.ok)
+        assert(OS.db.mageOrder == nil, "Clear must remove tracked order")
+        p.b1:GetScript("OnClick")(p.b1)
+        p.kb:GetScript("OnClick")(p.kb)
+        p.kb:GetScript("OnClick")(p.kb)
+        p.sb:GetScript("OnClick")(p.sb)
+        assert(UI.mk == "both" and UI.ms == 2, "Food order options must cycle and clamp")
+        MockState.sentChat = {}
+        p.rows[1].orderBtn:GetScript("OnClick")(p.rows[1].orderBtn)
+        assert(#MockState.sentChat == 1 and MockState.sentChat[1].chanId == "MageEats", "Food order must whisper MageEats")
+        local fm = MockState.sentChat[1].msg
+        assert(fm:find("2 stacks of food and water", 1, true), "Food whisper must include stacks and both types, got " .. tostring(fm))
+        MockState.time = MockState.time + 601
+        assert(#OS.MageList("food") == 0 and #OS.MageList("portal") == 0, "Chat offers must expire after 10 minutes")
+      `, "22 Mage services, ESC close & notice");
     },
   },
 

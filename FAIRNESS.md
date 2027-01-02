@@ -52,7 +52,13 @@ When WildSummons listens on **The Summoners Union** (`SUMUNION`, MIT License, Co
 - **Explicitly ignores** all `SUMUNION` player/guild flag, report, batch, and query packets (`F`, `R`, `X`, `Y`, `B`, `Q`), maintaining **no auto-blocklist** or remote blocklist.
 - **Never reads `_G.SummonersUnionDB`** (reads only client-local `WildSummonsDB` and Blizzard `CHAT_MSG_ADDON` events).
 
-Navigation uses 5 top-level tabs (`Ride` | `Drive` | `Networks` | `Blocklist (N)` | `Settings`). Live ignored-VIP counts can be printed anytime via `/wsum fairness`.
+Navigation uses 6 top-level tabs (`Ride` | `Drive` | `Mage` | `Networks` | `Blocklist (N)` | `Settings`). Live ignored-VIP counts can be printed anytime via `/wsum fairness`.
+
+## Mage Services (`WildSummons/Adapters/PublicChat.lua`, `WildSummons/UI/MainWindow.lua`)
+
+- The Mage tab reads existing Public Chat messages (`Trade`, `Services`, `Say`, `Yell`) only. It never joins or creates a new chat channel.
+- Offers are limited to WTS-style mage food, water, and portal ads. WTB and demand ads, self ads, and blocked players are ignored. Offers expire after 10 minutes.
+- Offers sort by available price (ascending), then newest first. Orders use a player-clicked whisper; the addon never sends a mage order without a click.
 
 ## Automated Enforcement
 
