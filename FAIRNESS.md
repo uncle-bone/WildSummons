@@ -52,7 +52,7 @@ When WildSummons listens on **The Summoners Union** (`SUMUNION`, MIT License, Co
 - **Explicitly ignores** all `SUMUNION` player/guild flag, report, batch, and query packets (`F`, `R`, `X`, `Y`, `B`, `Q`), maintaining **no auto-blocklist** or remote blocklist.
 - **Never reads `_G.SummonersUnionDB`** (reads only client-local `WildSummonsDB` and Blizzard `CHAT_MSG_ADDON` events).
 
-Navigation uses 5 top-level tabs (`Ride` | `Drive` | `Networks` | `Blocklist (N)` | `Settings`). Live ignored-VIP counts can be printed anytime via `/ws fairness`.
+Navigation uses 5 top-level tabs (`Ride` | `Drive` | `Networks` | `Blocklist (N)` | `Settings`). Live ignored-VIP counts can be printed anytime via `/wsum fairness`.
 
 ## Automated Enforcement
 

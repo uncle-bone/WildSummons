@@ -8,8 +8,8 @@ WildSummons lets riders and warlock drivers see, compare, and coordinate summons
 
 ## Download & Install
 
-- **Build:** v0.4.9
-- **GitHub download:** [WildSummons-0.4.9.zip](https://github.com/uncle-bone/WildSummons/releases/download/v0.4.9/WildSummons-0.4.9.zip)
+- **Build:** v0.5.0
+- **GitHub download:** [WildSummons-0.5.0.zip](https://github.com/uncle-bone/WildSummons/releases/download/v0.5.0/WildSummons-0.5.0.zip)
 - **Latest release:** https://github.com/uncle-bone/WildSummons/releases/latest
 - **Local folder (install):** `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\WildSummons` (default WoW path; use `<WoW>\_forever_\Interface\AddOns\WildSummons` for a custom install)
 - **Local folder (this repo):** `WildSummons/`
@@ -25,7 +25,7 @@ Extract the ZIP so the folder is `Interface\AddOns\WildSummons\WildSummons.toc`,
 - Addon folder and TOC: `WildSummons/` and `WildSummons.toc` (was `OpenSummon/` and `OpenSummon.toc`).
 - Saved variables: `WildSummonsDB` (was `OpenSummonDB`).
 - Global table, frame names, and keybinds use the `WildSummons` prefix (for example `WildSummonsCastButton` and `WILDSUMMONS_TOGGLE`).
-- Slash commands: `/ws`, `/wildsummon`, `/wildsummons` (was `/os`, `/opensummon`, `/opensummons`).
+- Slash commands: `/wsum`, `/wildsummon`, `/wildsummons` (was `/os`, `/opensummon`, `/opensummons`). `/ws` belongs to WildSpark, so WildSummons does not register it.
 - UI text, packaging metadata, docs, and tests use the WildSummons name.
 - Releases: the `Release` workflow builds `WildSummons-<version>.zip` from `v*` tags and publishes it on GitHub Releases.
 - UI reskin (v0.4.6): WildAuras-style theme — deep navy panels, cyan/violet/gold accents, Barlow + Rajdhani fonts, 9-slice buttons/cards, and fresh `logo64.tga` / `pin_drop.tga` artwork; falls back to solid backdrops when slice margins are unavailable.
@@ -36,6 +36,8 @@ Extract the ZIP so the folder is `Interface\AddOns\WildSummons\WildSummons.toc`,
 - UI and map fix (v0.4.8): 9-slice textures now fill their buttons and cards, so panels are no longer transparent or offset, with a corrected backdrop tint. The Ride tab `Map` view uses the bundled `Media/mini_azeroth.tga` map when the client map API is missing.
 - Auto-install (v0.4.8): every build is copied into the local WoW folder `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\WildSummons`. Run `/reload` in game after a new build is installed.
 - Channel cap fix (v0.4.9): WoW Forever 1.60.1 allows 20 chat channels. WildSummons now reads the client limit (`Constants.ChatFrameConstants.MaxChatChannels`, 20 on 1.60.1) instead of assuming the old 1.x limit of 10, so it no longer reports full channel slots at 10/10 while the client still has free slots. Old 1.12 clients keep the 10-channel limit.
+- Slash command fix (v0.5.0): the main command is now `/wsum` because `/ws` is used by WildSpark. `/wildsummon` and `/wildsummons` still work.
+- Single-channel cleanup (v0.5.0): WildSummons now leaves extra network channels. OPENSUM keeps one channel. Wuber and Wyft keep the live channel and at most one fallback (next) channel. Old leftover network channels are removed on login. Disable networks you do not use in the Networks tab to join fewer channels.
 - Performance (v0.4.6): World Map Pins refresh every 1s (was 0.5s) and connection diagnostics refresh every 10s (was 5s); timers, caches, and tickers were audited.
 - Upstream sync (v0.4.6): includes all upstream OpenSummons v0.4.5 changes (latest upstream release).
 - The `OPENSUM` v1 wire protocol is unchanged (prefix `OPENSUM`, channels `OpenSummonA` / `OpenSummonH`), so WildSummons shares the native network with OpenSummons users. Do not run OpenSummons and WildSummons at the same time: both listen on the same addon prefix and channels.
@@ -52,9 +54,9 @@ Extract the ZIP so the folder is `Interface\AddOns\WildSummons\WildSummons.toc`,
 - **Drive tab:** Shift Setup (`Destination`, `Current Location`, `Price`, `Note`, `Quick Rides` opt-in, `Whisper back` opt-in), 3-slot Clicker Crew with Friends/Guild pre-invite status + `Invite Crew`, and `Start Summon Service` / `Return to Mini HUD`.
 - **Driver Mini HUD & Queue Drawer:** Shift controls (`Pause`/`Resume`, `Stop Service`, `Post Ad` with `Wait MM:SS` cooldown, `Whisper: ON/OFF`, `QR: ON/OFF`, `Reachability` badge), 5-step `StepBar`, and 3-row scrollable `WildSummonsQueueDrawer` (`Accept`/`Decline`/`Block`, `Invite`/`Whisper`/`Decline`, `Paid`/`Trade`/`Kick`, `Done`/`Whisper`/`Kick`).
 - **Combat-safe Summon Button & Keybinds (`Bindings.xml`):** `WildSummonsCastButton` (`UIParent` `SecureActionButtonTemplate`) stays shown while driving or paused (deferred to `PLAYER_REGEN_ENABLED` if toggled in combat), handling `invite` (including 5s Quick Ride accept), `summon` (with `/p` or `/ra` callout trimmed to `<= 255` bytes), `thanks` (`/w` + `/uninvite` when `autoKickAfterThanks` is ON), `wait`, and `idle`. Bindable under *ESC -> Key Bindings -> AddOns -> WildSummons*.
-- **Networks tab:** 8 adapter rows (`OPENSUM` native `[OS]`, `WUBER` bridge `[W]` with live channel status, `Wyft Bridge (WYFT)` `[Y]` with live channel status, `Summoners Union` clean-room `SUMUNION` bridge `[U]` with `SummonersUnion` channel status, `PublicChat` with `Ads` / `/Services` counts, plus disabled-by-default stubs for Demon Dash, Odd Jobs, and MUBER Forever) and per-row one-click `Fix` buttons. Header status button opens `WildSummonsReachModal` diagnostics. Use `/ws fairness` for ignored-VIP counts.
+- **Networks tab:** 8 adapter rows (`OPENSUM` native `[OS]`, `WUBER` bridge `[W]` with live channel status, `Wyft Bridge (WYFT)` `[Y]` with live channel status, `Summoners Union` clean-room `SUMUNION` bridge `[U]` with `SummonersUnion` channel status, `PublicChat` with `Ads` / `/Services` counts, plus disabled-by-default stubs for Demon Dash, Odd Jobs, and MUBER Forever) and per-row one-click `Fix` buttons. Header status button opens `WildSummonsReachModal` diagnostics. Use `/wsum fairness` for ignored-VIP counts.
 - **Blocklist & Settings tabs:** 5 top-level tabs (`Ride`, `Drive`, `Networks`, `Blocklist (N)`, `Settings`). Blocklist manages local silent-drop rider/driver blocks and `Clear Let-Downs`. Settings includes `Auto-Invite Riders`, `Whisper-Back /Services`, `Auto-Thank Driver (Rider)`, `Alert Sounds & Flash`, `Auto-Pause Driver Shift`, `Auto-Leave Party on Cancel`, `Party Callout in Macro`, `Show Minimap Button`, `Show World Map Pins`, `Realm Ruleset` (`Auto` / `EU-PvE..US-HC`), `Seats Mode` (`Auto`/`Raid`/`Manual` + count), `Min Shards`, `CD(s)` (`300..1800s`), `Whisper word`, ad/party templates, local ride/summon history (saved in `WildSummonsDB`), `Save Settings`, and `Test Mode (UI Sandbox)`.
-- **Minimap Button & Slash Commands:** Live numeric badge (queue count when driving, else open drivers), border pulse on driver queue or rider `pendingInviteFrom`/`pendingSummon`, right-click for `Settings`, and `/ws` / `/wildsummon` / `/wildsummons`: `show`, `toggle`, `ride`, `qb`, `locations`, `map`, `drive`, `mini`, `reach`, `resize`, `testmode`, `mappins`, `networks`, `blocklist`, `block`, `settings`, `config`, `minimap`, `fairness`, `open`, `available`, `pause`, `resume`, `close`, `unavailable`, `status`.
+- **Minimap Button & Slash Commands:** Live numeric badge (queue count when driving, else open drivers), border pulse on driver queue or rider `pendingInviteFrom`/`pendingSummon`, right-click for `Settings`, and `/wsum` / `/wildsummon` / `/wildsummons`: `show`, `toggle`, `ride`, `qb`, `locations`, `map`, `drive`, `mini`, `reach`, `resize`, `testmode`, `mappins`, `networks`, `blocklist`, `block`, `settings`, `config`, `minimap`, `fairness`, `open`, `available`, `pause`, `resume`, `close`, `unavailable`, `status`.
 
 ## Safety Note on Other Addons
 
