@@ -1604,14 +1604,14 @@ const suites = [
         OS.FireWowEvent("PLAYER_REGEN_ENABLED")
         assert(not castBtn:IsShown(), "Must hide CastButton after PLAYER_REGEN_ENABLED")
 
-        -- /ws fairness prints equality claim + FAIRNESS.md; /ws minimap toggles persisted flag
+        -- /wsum fairness prints equality claim + FAIRNESS.md; /wsum minimap toggles persisted flag
         MockState.prints = {}
         SlashCmdList["WILDSUMMONS"]("fairness")
-        assert(MockState.prints[#MockState.prints]:find("FAIRNESS.md", 1, true), "/ws fairness must mention FAIRNESS.md")
+        assert(MockState.prints[#MockState.prints]:find("FAIRNESS.md", 1, true), "/wsum fairness must mention FAIRNESS.md")
         SlashCmdList["WILDSUMMONS"]("minimap")
-        assert(OS.db.ui.showMinimap == false, "/ws minimap must persist false")
+        assert(OS.db.ui.showMinimap == false, "/wsum minimap must persist false")
         SlashCmdList["WILDSUMMONS"]("minimap")
-        assert(OS.db.ui.showMinimap == true, "/ws minimap must toggle back true")
+        assert(OS.db.ui.showMinimap == true, "/wsum minimap must toggle back true")
       `,
         "UI, Theme & CastButton"
       );
@@ -3930,7 +3930,7 @@ const suites = [
         OS.MainWindow.Create()
 
         -- 1. Version bump & default ruleset == ""
-        assert(OS.VERSION == "0.4.9", "v0.4.9 OS.VERSION must be 0.4.9, got " .. tostring(OS.VERSION))
+        assert(OS.VERSION == "0.5.0", "v0.5.0 OS.VERSION must be 0.5.0, got " .. tostring(OS.VERSION))
         assert(OS.DEFAULTS.driver.ruleset == "", "OS.DEFAULTS.driver.ruleset must default to empty string, got " .. tostring(OS.DEFAULTS.driver.ruleset))
 
         -- 2. ERR_DECLINE_GROUP_S sends N~declined and removes queue entry
@@ -6434,7 +6434,7 @@ const suites = [
         );
       });
 
-      // 17n. v0.4.3: Option A WildSummons* 12-word rotation, voice jump, Networks short codes, WildSummons plural, [WY] & /ws scanwuber 60s scanner
+      // 17n. v0.4.3: Option A WildSummons* 12-word rotation, voice jump, Networks short codes, WildSummons plural, [WY] & /wsum scanwuber 60s scanner
       runSub("17n", () => {
         const L14 = createLuaState(`
           MockState.realm = ""
@@ -6530,7 +6530,7 @@ const suites = [
           OS.RunTickers()
           assert(na.ActiveChannelName() == "OpenSummonJadeH", "10s silence walk must advance slot 5 -> slot 6 (OpenSummonJadeH), got " .. tostring(na.ActiveChannelName()))
 
-          -- 5) /ws scanwuber guards, simultaneous join, ruleset filter, 60s report & safe cleanup preserving locked WuberLaneH
+          -- 5) /wsum scanwuber guards, simultaneous join, ruleset filter, 60s report & safe cleanup preserving locked WuberLaneH
           local wb = Host.Get("wuber")
           OS.db.ui.testMode = true
           local okT, errT = OS.StartWuberScan()
@@ -6586,7 +6586,7 @@ const suites = [
           OS.StopWuberScan("stopped early")
           assert(OS._wuberScan.a == false and HasPrint("stopped early") and MockState.channels["WuberLaneH"] ~= nil)
         `,
-          "17n v0.4.3 Option A rotation, [WY], Networks codes, WildSummons brand & /ws scanwuber 60s scanner"
+          "17n v0.4.3 Option A rotation, [WY], Networks codes, WildSummons brand & /wsum scanwuber 60s scanner"
         );
         // Permanent WoW Lua 5.1 compiler limit gate: MAXUPVALUES=60, MAXVARS=200 across all TOC .lua files
         const Lchk = lauxlib.luaL_newstate();
@@ -7913,6 +7913,8 @@ const suites = [
 
         // 5) Wuber Ch / Wyft Ch cross-check (OS.ReadExternalAddonChannel): mocked ChannelStatus + string speaking, WuberHelperData hint, secrets & 1-line OS.Print
         const L5 = makeState(`
+          MockState.channels["WuberRideH"] = nil; MockState.channelById[8] = nil
+          MockState.channels["WyftRideH"] = nil; MockState.channelById[9] = nil
           MockState.channels["WuberRouteH"] = 11
           MockState.channelById[11] = "WuberRouteH"
           MockState.channels["WyftLiftH"] = 12
@@ -8256,7 +8258,7 @@ const suites = [
           OS.MainWindow.Create()
           OS.MainWindow.frame:Hide()
 
-          -- B:Ping() sends f[7]="2.6.5" + 4-char f[8]; D f[11] & R f[6] stay OS.VERSION ("0.4.9")
+          -- B:Ping() sends f[7]="2.6.5" + 4-char f[8]; D f[11] & R f[6] stay OS.VERSION ("0.5.0")
           OS.ChannelOutbox.Reset(); MockState.sentAddon = {}
           wb:Ping()
           local qn, qm = CntSent("WUBER", "CHANNEL", "WuberRideH", "Q~1~")
@@ -8268,15 +8270,15 @@ const suites = [
           MockState.sentAddon = {}
           OS.Driver.Open("Orgrimmar", 25000, 3, "VerCheck")
           local dn, dm = CntSent("WUBER", "CHANNEL", "WuberRideH", "D~1~")
-          assert(dn >= 1 and OS.Split(dm.msg, "~")[13] == "0.4.9" and OS.Split(dm.msg, "~")[13] == OS.VERSION,
-            "Outbound D f[11] must stay OS.VERSION ('0.4.9'), got " .. tostring(dm and OS.Split(dm.msg, "~")[13]))
+          assert(dn >= 1 and OS.Split(dm.msg, "~")[13] == "0.5.0" and OS.Split(dm.msg, "~")[13] == OS.VERSION,
+            "Outbound D f[11] must stay OS.VERSION ('0.5.0'), got " .. tostring(dm and OS.Split(dm.msg, "~")[13]))
           OS.Driver.Close()
 
           MockState.sentAddon = {}
           wb:SendRequest("SomeReqDrv", { id = "AbCdEf", dest = "Orgrimmar", price = 25000 })
           local rn, rm = CntSent("WUBER", "WHISPER", "SomeReqDrv", "R~1~")
-          assert(rn == 1 and OS.Split(rm.msg, "~")[8] == "0.4.9" and OS.Split(rm.msg, "~")[8] == OS.VERSION,
-            "Outbound R f[6] must stay OS.VERSION ('0.4.9')")
+          assert(rn == 1 and OS.Split(rm.msg, "~")[8] == "0.5.0" and OS.Split(rm.msg, "~")[8] == OS.VERSION,
+            "Outbound R f[6] must stay OS.VERSION ('0.5.0')")
 
           MockState.sentAddon = {}
           OS.FireWowEvent("CHAT_MSG_ADDON", "WUBER", "K~1~PlainWhisTarget", "WHISPER", "KPeer")
@@ -9506,7 +9508,7 @@ const suites = [
           b._scripts["OnEnter"](b)
           assert(b.hl:IsShown() and GameTooltip:IsShown() and GameTooltip:IsOwned(b) and GameTooltip._anchor == "ANCHOR_LEFT",
             "OnEnter must show highlight and ANCHOR_LEFT GameTooltip")
-          assert(GameTooltip._lines[1] == "WildSummons Map Pins: ON" and GameTooltip._lines[2]:find("/ws mappins", 1, true),
+          assert(GameTooltip._lines[1] == "WildSummons Map Pins: ON" and GameTooltip._lines[2]:find("/wsum mappins", 1, true),
             "ON tooltip lines mismatch: " .. tostring(GameTooltip._lines[1]))
 
           -- Click toggle button while hovered -> OFF: hides pins, keeps button visible, desaturates & dims, updates tooltip live, syncs Settings
@@ -9537,13 +9539,13 @@ const suites = [
           assert(WMP.pins[1]:IsShown() and b._on == true and b.icon:IsDesaturated() == false,
             "Settings mapPinsBtn toggle must show pins and sync toggle button back to ON")
 
-          -- Bidirectional sync: /ws mappins -> OFF -> ON
+          -- Bidirectional sync: /wsum mappins -> OFF -> ON
           OS.MainWindow.HandleSlash("mappins")
           assert(OS.db.ui.showMapPins == false and not WMP.pins[1]:IsShown() and b._on == false and b.icon:IsDesaturated() == true and sp.mapPinsBtn.text:GetText() == "OFF",
-            "/ws mappins OFF must hide pins, dim toggle button & sync Settings")
+            "/wsum mappins OFF must hide pins, dim toggle button & sync Settings")
           OS.MainWindow.HandleSlash("mappins")
           assert(OS.db.ui.showMapPins == true and WMP.pins[1]:IsShown() and b._on == true and b.icon:IsDesaturated() == false and sp.mapPinsBtn.text:GetText() == "ON",
-            "/ws mappins ON must show pins, restore toggle button & sync Settings")
+            "/wsum mappins ON must show pins, restore toggle button & sync Settings")
 
           -- Clicking toggle button while MainWindow is hidden works cleanly without opening MainWindow
           OS.MainWindow.frame:Hide()
@@ -10974,18 +10976,18 @@ const suites = [
           MockState.prints = {}
           OS.Block.Add("BlkVerDrv", "driver")
           OS.Block.Add("BlkVerRdr", "rider")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.9"), "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.9", "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~SlfReq~Orgrimmar~25000~~0.4.9", "WHISPER", "Test Warlock")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.10"), "CHANNEL", "BlkVerDrv", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.10", "CHANNEL", "BlkVerRdr", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~BlkReq~Orgrimmar~25000~~0.4.10", "WHISPER", "BlkVerRdr")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.5.0"), "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.5.0", "CHANNEL", "Test Warlock", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~SlfReq~Orgrimmar~25000~~0.5.0", "WHISPER", "Test Warlock")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.5.1"), "CHANNEL", "BlkVerDrv", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.5.1", "CHANNEL", "BlkVerRdr", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~BlkReq~Orgrimmar~25000~~0.5.1", "WHISPER", "BlkVerRdr")
           local secV, secK = "SEC_VER_099", "SEC_KEY_099"
           MockState.secretSet[secV] = true; MockState.secretSet[secK] = true
           local err0 = #__OS_TEST_ERRORS
-          assert(OS.NotePeerVersion(secV, "secpeer1") == false and OS.NotePeerVersion(secV, "secpeer2") == false and OS.NotePeerVersion("0.4.10", secK) == false)
+          assert(OS.NotePeerVersion(secV, "secpeer1") == false and OS.NotePeerVersion(secV, "secpeer2") == false and OS.NotePeerVersion("0.5.1", secK) == false)
           assert(#__OS_TEST_ERRORS == err0, "17u-19 secret NotePeerVersion args must not error")
-          for _, badV in ipairs({ "9.9.9|H", "999.0.0", "100.0.0", "0.100.0", "0.4.1000", "0.4.5", "0.4.4", "0.4.3", "v0.4.9", "" }) do
+          for _, badV in ipairs({ "9.9.9|H", "999.0.0", "100.0.0", "0.100.0", "0.4.1000", "0.4.5", "0.4.4", "0.4.3", "v0.5.0", "" }) do
             OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD(badV), "CHANNEL", "BadPeerA", "", "", 7, "7. OpenSummonH")
             OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~" .. badV, "CHANNEL", "BadPeerB", "", "", 7, "7. OpenSummonH")
           end
@@ -10995,23 +10997,23 @@ const suites = [
           OS.FireWowEvent("CHAT_MSG_ADDON", "WUBER", "Q~1~1~~~~~~2.9.31", "CHANNEL", "WubVer3", "", "", 8, "8. WuberRideH")
           assert(CntVerPrints() == 0, "17u-19(d) self/blocked/secret/malformed/WUBER 2.9.31 must print 0 notices, got " .. CntVerPrints())
 
-          -- (a) 1 non-self peer sending 0.4.10 across D, Q, and R still prints 0 notices
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.10"), "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.10", "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~OneReq~Orgrimmar~25000~~0.4.10", "WHISPER", "VerPeerOne")
-          assert(CntVerPrints() == 0, "17u-19(a) 1 peer on 0.4.10 across D/Q/R must print 0 notices, got " .. CntVerPrints())
+          -- (a) 1 non-self peer sending 0.5.1 across D, Q, and R still prints 0 notices
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.5.1"), "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.5.1", "CHANNEL", "VerPeerOne", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~OneReq~Orgrimmar~25000~~0.5.1", "WHISPER", "VerPeerOne")
+          assert(CntVerPrints() == 0, "17u-19(a) 1 peer on 0.5.1 across D/Q/R must print 0 notices, got " .. CntVerPrints())
 
-          -- (b) 2nd distinct peer on 0.4.10 (via Q) prints CurseForge update notice exactly once
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.4.10", "CHANNEL", "VerPeerTwo", "", "", 7, "7. OpenSummonH")
+          -- (b) 2nd distinct peer on 0.5.1 (via Q) prints CurseForge update notice exactly once
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "Q~1~H~0.5.1", "CHANNEL", "VerPeerTwo", "", "", 7, "7. OpenSummonH")
           local n1, msg1 = CntVerPrints()
-          assert(n1 == 1 and msg1:find("v0.4.10", 1, true) and msg1:find("v" .. OS.VERSION, 1, true),
-            "17u-19(b) 2nd distinct peer on 0.4.10 must print CurseForge notice once, got n=" .. n1 .. " msg=" .. tostring(msg1))
+          assert(n1 == 1 and msg1:find("v0.5.1", 1, true) and msg1:find("v" .. OS.VERSION, 1, true),
+            "17u-19(b) 2nd distinct peer on 0.5.1 must print CurseForge notice once, got n=" .. n1 .. " msg=" .. tostring(msg1))
 
-          -- (c) 3rd peer on 0.4.11 AND 2 distinct peers on 0.4.11 in the same session print 0 extra notices
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.10"), "CHANNEL", "VerPeerThree", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.4.11"), "CHANNEL", "VerPeer47A", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~Req47B~Orgrimmar~25000~~0.4.11", "WHISPER", "VerPeer47B")
-          assert(CntVerPrints() == 1, "17u-19(c) 3rd peer on 0.4.11 & 2 peers on 0.4.11 must print 0 extra notices, got " .. CntVerPrints())
+          -- (c) 3rd peer on 0.5.2 AND 2 distinct peers on 0.5.2 in the same session print 0 extra notices
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.5.1"), "CHANNEL", "VerPeerThree", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", NatD("0.5.2"), "CHANNEL", "VerPeer47A", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~Req47B~Orgrimmar~25000~~0.5.2", "WHISPER", "VerPeer47B")
+          assert(CntVerPrints() == 1, "17u-19(c) 3rd peer on 0.5.2 & 2 peers on 0.5.2 must print 0 extra notices, got " .. CntVerPrints())
           OS.Driver.Close()
         `, "17u-19 #1363 peer version 2-peer quorum, one-shot CurseForge notice & spoof/WUBER rejection");
 
@@ -11024,11 +11026,11 @@ const suites = [
           OS.db.driver.autoInvite = false
           OS.Driver.Open("Orgrimmar", 25000, 3, "VerNoticeR")
           MockState.prints = {}
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "D~1~Orgrimmar~1454~452~638~20000~open~3~0~H~0.4.10~~~EU-PvE~~WL:60~A6939~1", "CHANNEL", "PeerD1", "", "", 7, "7. OpenSummonH")
-          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~VerReq~Orgrimmar~25000~~0.4.10", "WHISPER", "PeerR2")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "D~1~Orgrimmar~1454~452~638~20000~open~3~0~H~0.5.1~~~EU-PvE~~WL:60~A6939~1", "CHANNEL", "PeerD1", "", "", 7, "7. OpenSummonH")
+          OS.FireWowEvent("CHAT_MSG_ADDON", "OPENSUM", "R~1~VerReq~Orgrimmar~25000~~0.5.1", "WHISPER", "PeerR2")
           local n = 0
           for i = 1, #MockState.prints do if MockState.prints[i]:find("CurseForge", 1, true) then n = n + 1 end end
-          assert(n == 1, "OPENSUM R as 2nd distinct peer on 0.4.10 must trigger CurseForge notice once, got " .. n)
+          assert(n == 1, "OPENSUM R as 2nd distinct peer on 0.5.1 must trigger CurseForge notice once, got " .. n)
           OS.Driver.Close()
         `, "OPENSUM R 2nd-peer quorum check");
       });
@@ -11484,7 +11486,7 @@ const suites = [
             "17w-1 direct EnsureDB() must clamp corrupt schemaVersion=2 values to 1")
         `, "17w-1 EnsureDB clamps corrupt schemaVersion=2 scales");
 
-        // 17w-2: p.resizeHudsBtn & /ws resize open Main overlay + WildSummonsResizeDriver + WildSummonsResizeRider + unscaled WildSummonsResizeBar (0 post-build :SetBackdrop(, Settings card 0 overlaps)
+        // 17w-2: p.resizeHudsBtn & /wsum resize open Main overlay + WildSummonsResizeDriver + WildSummonsResizeRider + unscaled WildSummonsResizeBar (0 post-build :SetBackdrop(, Settings card 0 overlaps)
         const L2 = createLuaState();
         runLua(L2, `
           local OS = WildSummons
@@ -11548,18 +11550,18 @@ const suites = [
           assert(bar.mainBtn.text:GetText() == "Main 50%" and bar.driverBtn.text:GetText() == "Driver 150%" and bar.riderBtn.text:GetText() == "Rider 75%",
             "17w-2 unscaled resizeBar buttons must match initial scales")
 
-          -- Record SetBackdrop count after lazy build, then toggle off/on via /ws resize -> 0 post-build SetBackdrop calls
+          -- Record SetBackdrop count after lazy build, then toggle off/on via /wsum resize -> 0 post-build SetBackdrop calls
           local bdAfterBuild = MockState.setBackdropCalls
           SlashCmdList.WILDSUMMONS("resize")
           assert(UI.resizeMode == false and not ov:IsShown() and not rd:IsShown() and not rr:IsShown() and not bar:IsShown(),
-            "17w-2 /ws resize while active must close resize mode & hide all 4 resize frames")
+            "17w-2 /wsum resize while active must close resize mode & hide all 4 resize frames")
           SlashCmdList.WILDSUMMONS("resize")
           assert(UI.resizeMode == true and ov:IsShown() and rd:IsShown() and rr:IsShown() and bar:IsShown() and bar:GetScale() == 1,
-            "17w-2 /ws resize must reopen all 4 resize frames with unscaled bar")
+            "17w-2 /wsum resize must reopen all 4 resize frames with unscaled bar")
           bar.cancelBtn._scripts["OnClick"](bar.cancelBtn)
           assert(UI.resizeMode == false and MockState.setBackdropCalls == bdAfterBuild,
             "17w-2 post-build resize open/close must make 0 SetBackdrop calls, delta=" .. tostring(MockState.setBackdropCalls - bdAfterBuild))
-        `, "17w-2 p.resizeHudsBtn & /ws resize open all 4 resize frames (0 post-build SetBackdrop, 0 Settings overlaps)");
+        `, "17w-2 p.resizeHudsBtn & /wsum resize open all 4 resize frames (0 post-build SetBackdrop, 0 Settings overlaps)");
 
         // 17w-3: % pill click & unscaled bar step buttons cycling 50->75->100->125->150->50% (incl. 20%->50% escape hatch) with invariant center; corner drag 20%-200% locked aspect ratio, zero initial jump, and 12000 coordinate clamp in a3/bk
         const L3 = createLuaState();
@@ -11872,7 +11874,7 @@ const suites = [
           UI.ToggleResizeMode()
           assert(UI.resizeMode == false and UI.resizeBar == nil, "17w-5 ToggleResizeMode in combat must be refused")
           SlashCmdList.WILDSUMMONS("resize")
-          assert(UI.resizeMode == false and UI.resizeBar == nil, "17w-5 /ws resize in combat must be refused")
+          assert(UI.resizeMode == false and UI.resizeBar == nil, "17w-5 /wsum resize in combat must be refused")
           local foundRefuse = false
           for i = 1, #MockState.prints do
             if MockState.prints[i]:lower():find("combat", 1, true) then foundRefuse = true end
@@ -11936,7 +11938,7 @@ const suites = [
             "17w-5 castBtn:SetScale must run after combat while queueDrawer stays scale=1")
         `, "17w-5 combat safety: refuse in combat, mid-drag abort without touching castBtn & castScaleDirty lockstep flush");
 
-        // 17w-6: Issue #5 per-target addon-whisper CHAT_MSG_SYSTEM suppression (Core/Init.lua) + dual ChatFrameUtil filter registration + Stage 3 & /ws help regressions
+        // 17w-6: Issue #5 per-target addon-whisper CHAT_MSG_SYSTEM suppression (Core/Init.lua) + dual ChatFrameUtil filter registration + Stage 3 & /wsum help regressions
         const L7 = createLuaState(`
           MockState.utilChatFilters = {}
           ChatFrameUtil = {
@@ -12030,24 +12032,24 @@ const suites = [
           assert(OS.IsSuppressedNotFound("CapPeer150") == true, "17w-7 recent entry CapPeer150 must remain suppressed")
           assert(OS.IsSuppressedNotFound("CapPeer1") == false, "17w-7 oldest entry CapPeer1 must be evicted past 128 cap")
 
-          -- (7) Stage 3 regressions: /ws resize from closed state shows active tab panel & hides active real WildSummonsRiderHud; /ws log unknown prints log usage (not generic /ws help)
-          assert(UI.frame ~= nil and not UI.frame:IsShown(), "17w-7 Main frame must start closed before /ws resize")
+          -- (7) Stage 3 regressions: /wsum resize from closed state shows active tab panel & hides active real WildSummonsRiderHud; /wsum log unknown prints log usage (not generic /wsum help)
+          assert(UI.frame ~= nil and not UI.frame:IsShown(), "17w-7 Main frame must start closed before /wsum resize")
           for k, pnl in pairs(UI.panels) do
-            assert(not pnl:IsShown(), "17w-7 panel " .. k .. " must start hidden before /ws resize")
+            assert(not pnl:IsShown(), "17w-7 panel " .. k .. " must start hidden before /wsum resize")
           end
           OS.Rider.active = {
             id = "St3Rid1", driver = "DemoLock", rawDriver = "DemoLock",
             dest = "Orgrimmar", price = 20000, stage = "portal", status = "accepted",
           }
           UI.SyncRiderHud()
-          assert(UI.riderHud ~= nil and UI.riderHud:IsShown(), "17w-7 real WildSummonsRiderHud must be shown before /ws resize")
+          assert(UI.riderHud ~= nil and UI.riderHud:IsShown(), "17w-7 real WildSummonsRiderHud must be shown before /wsum resize")
 
           SlashCmdList.WILDSUMMONS("resize")
-          assert(UI.resizeMode == true and UI.frame:IsShown(), "17w-7 /ws resize from closed state must show Main frame")
+          assert(UI.resizeMode == true and UI.frame:IsShown(), "17w-7 /wsum resize from closed state must show Main frame")
           assert(UI.panels[UI.activeTab] ~= nil and UI.panels[UI.activeTab]:IsShown(),
-            "17w-7 /ws resize from closed state must show active tab panel (not blank)")
+            "17w-7 /wsum resize from closed state must show active tab panel (not blank)")
           assert(not UI.riderHud:IsShown(),
-            "17w-7 /ws resize must hide active real WildSummonsRiderHud so it does not collide with WildSummonsResizeRider")
+            "17w-7 /wsum resize must hide active real WildSummonsRiderHud so it does not collide with WildSummonsResizeRider")
           assert(UI.resizeRider and UI.resizeRider:IsShown() and UI.resizeRider.pill:GetPoint(1) == "TOPRIGHT",
             "17w-7 WildSummonsResizeRider pill must anchor TOPRIGHT clear of StepBar Done label")
           UI.resizeBar.mainBtn._scripts["OnClick"](UI.resizeBar.mainBtn)
@@ -12060,14 +12062,14 @@ const suites = [
 
           MockState.prints = {}
           SlashCmdList.WILDSUMMONS("unknowncmd")
-          assert(#MockState.prints == 1 and MockState.prints[1]:find("Commands: /ws [toggle, ride, ", 1, true) and
-            not MockState.prints[1]:find("Commands: /ws [^%]]*|", 1, false),
-            "17w-6 /ws unknowncmd help string must use commas with 0 raw '|' escapes, got: " .. tostring(MockState.prints[1]))
+          assert(#MockState.prints == 1 and MockState.prints[1]:find("Commands: /wsum [toggle, ride, ", 1, true) and
+            not MockState.prints[1]:find("Commands: /wsum [^%]]*|", 1, false),
+            "17w-6 /wsum unknowncmd help string must use commas with 0 raw '|' escapes, got: " .. tostring(MockState.prints[1]))
           -- Also verify zero '|' inside the help brackets
           local innerHelp = MockState.prints[1]:match("%[(.-)%]")
           assert(innerHelp and not innerHelp:find("|", 1, true),
-            "17w-6 /ws help list must contain 0 '|' chars, got: " .. tostring(innerHelp))
-        `, "17w-6 Issue #5 per-target addon-whisper suppression, dual ChatFrameUtil filters & /ws help regression");
+            "17w-6 /wsum help list must contain 0 '|' chars, got: " .. tostring(innerHelp))
+        `, "17w-6 Issue #5 per-target addon-whisper suppression, dual ChatFrameUtil filters & /wsum help regression");
       });
 
       if (subErrs.length > 0) {
@@ -12346,6 +12348,44 @@ const suites = [
         OS.FireWowEvent("ADDON_LOADED", "WildSummons")
         assert(OS.channelCap == 10, "old 1.12 client must keep cap 10, got " .. tostring(OS.channelCap))
       `, "20-3 old 1.12 client cap");
+    },
+  },
+
+  {
+    name: "21. v0.5.0 /wsum Command & Single-Channel Cleanup",
+    run() {
+      const L = createLuaState(`
+        MockState.channels["WuberLiftH"] = 18; MockState.channelById[18] = "WuberLiftH"
+        MockState.channels["WuberRoadH"] = 19; MockState.channelById[19] = "WuberRoadH"
+        MockState.channels["WuberHopH"] = 20; MockState.channelById[20] = "WuberHopH"
+        MockState.channels["WyftRideH"] = 21; MockState.channelById[21] = "WyftRideH"
+        MockState.channels["WyftLiftH"] = 22; MockState.channelById[22] = "WyftLiftH"
+        MockState.channels["OpenSummonAmberH"] = 23; MockState.channelById[23] = "OpenSummonAmberH"
+        MockState.channels["OpenSummonAzureH"] = 24; MockState.channelById[24] = "OpenSummonAzureH"
+      `);
+      runLua(L, `
+        local OS = WildSummons
+        assert(_G.SLASH_WILDSUMMONS1 == "/wsum" and _G.SLASH_WILDSUMMONS2 == "/wildsummon" and _G.SLASH_WILDSUMMONS3 == "/wildsummons",
+          "Slash aliases must be /wsum, /wildsummon, /wildsummons")
+        OS.FireWowEvent("ADDON_LOADED", "WildSummons")
+        OS.FireWowEvent("PLAYER_LOGIN")
+        local function CountPrefix(prefix)
+          local n = 0
+          for nm in pairs(MockState.channels) do
+            if nm:lower():sub(1, #prefix) == prefix then n = n + 1 end
+          end
+          return n
+        end
+        assert(CountPrefix("wuber") == 1, "Wuber must keep exactly 1 channel, got " .. CountPrefix("wuber"))
+        assert(CountPrefix("wyft") == 1, "Wyft must keep exactly 1 channel, got " .. CountPrefix("wyft"))
+        assert(CountPrefix("opensummon") == 1, "Native must keep exactly 1 channel, got " .. CountPrefix("opensummon"))
+        assert(MockState.channels["SummonersUnion"] ~= nil, "SummonersUnion must stay joined")
+        MockState.prints = {}
+        SlashCmdList["WILDSUMMONS"]("unknowncmd")
+        assert(#MockState.prints == 1 and MockState.prints[1]:find("Commands: /wsum [", 1, true),
+          "Help must name /wsum, got " .. tostring(MockState.prints[1]))
+        assert(not MockState.prints[1]:find("Commands: /ws ", 1, true), "Help must not name /ws")
+      `, "21 /wsum & single channel cleanup");
     },
   },
 

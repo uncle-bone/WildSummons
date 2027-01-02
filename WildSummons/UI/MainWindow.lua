@@ -599,8 +599,8 @@ p.soundsBtn=b(1,-41,"Alert Sounds & Flash","Sound & flash on request, invite, su
 p.autoPauseBtn=b(0,-60,"Auto-Pause Driver Shift","Auto-pause on combat, death, shards, AFK, taxi, instance.",function()return L().autoPause and true or false end,function(v)L().autoPause=v;g.EvaluateAutoPause()end)
 p.autoLeaveBtn=b(1,-60,"Auto-Leave Party on Cancel","Leave group automatically when clicking Cancel.",function()return OS.db.rider.autoLeaveOnCancel and true or false end,function(v)OS.db.rider.autoLeaveOnCancel=v end)
 p.partyCalloutBtn=b(0,-79,"Party Callout in Macro","Append /p callout trimmed first to <=255B.",function()return L().partyCallout and true or false end,function(v)L().partyCallout=v;UI.SyncCastButton()end)
-p.minimapBtn=b(1,-79,"Show Minimap Button","Show/hide minimap icon (/ws minimap).",function()return OS.db.ui.showMinimap~=false end,function(v)if OS.MinimapButton then OS.MinimapButton.SetShown(v)else OS.db.ui.showMinimap=v end end)
-p.mapPinsBtn=b(0,-98,"Show World Map Pins","Show WildSummons logo pins on World Map (/ws mappins).",function()return OS.db.ui.showMapPins~=false end,function(v)OS.db.ui.showMapPins=v;if OS.WorldMapPins and OS.WorldMapPins.Refresh then OS.WorldMapPins.Refresh()end end)
+p.minimapBtn=b(1,-79,"Show Minimap Button","Show/hide minimap icon (/wsum minimap).",function()return OS.db.ui.showMinimap~=false end,function(v)if OS.MinimapButton then OS.MinimapButton.SetShown(v)else OS.db.ui.showMinimap=v end end)
+p.mapPinsBtn=b(0,-98,"Show World Map Pins","Show WildSummons logo pins on World Map (/wsum mappins).",function()return OS.db.ui.showMapPins~=false end,function(v)OS.db.ui.showMapPins=v;if OS.WorldMapPins and OS.WorldMapPins.Refresh then OS.WorldMapPins.Refresh()end end)
 H(a,"Map icon size",T,237,-101,nil,nil,-112)
 p.mapIconSizeBtn=J(I(a,"Large Pin",94,17,function()
 z();local s=O(OS.db.ui.mapIconSize,"large"):lower()
@@ -634,11 +634,11 @@ ah(a,"Whisper word:",T,232,-172);p.kwBox=J(m(a,134,20,function()f();UI.RefreshSe
 H(a,"Custom Messages",T,12,-198,nil,nil,-154)
 p.customMsgsBtn=J(I(a,"Custom Messages",134,22,function()UI.ToggleMessagesModal()end,"default","Custom Messages","Edit ad, whisper-back, invite, party & thank-you messages."),TR,a,-12,-194)
 H(a,"Resize HUDs",T,12,-226,nil,nil,-154)
-p.resizeHudsBtn=J(I(a,"Resize HUDs",134,22,function()UI.ToggleResizeMode()end,"default","Resize HUDs","Resize Main Panel, Driver HUD, and Rider HUD with live previews (/ws resize)."),TR,a,-12,-222)
+p.resizeHudsBtn=J(I(a,"Resize HUDs",134,22,function()UI.ToggleResizeMode()end,"default","Resize HUDs","Resize Main Panel, Driver HUD, and Rider HUD with live previews (/wsum resize)."),TR,a,-12,-222)
 p.saveBtn=J(I(a,"Save Settings",112,24,function()bU(q);c();e();f();B("Settings saved.");UI.RefreshAll()end,"primary","Save Settings","Apply numeric and keyword settings."),TL,a,12,-252)
 p.historyLabel=H(a,"",bZ,136,-258,nil,nil,-12)
 H(a,"Test Mode (UI Sandbox)",T,12,-292,nil,nil,-108)
-p.testModeBtn=J(I(a,"OFF",78,20,function()OS.TestMode.SetEnabled(not aY())end,"subtle","Test Mode (UI Sandbox)","Seed local synthetic drivers to test UI without sending network traffic (/ws testmode)."),TR,a,-12,-288)
+p.testModeBtn=J(I(a,"OFF",78,20,function()OS.TestMode.SetEnabled(not aY())end,"subtle","Test Mode (UI Sandbox)","Seed local synthetic drivers to test UI without sending network traffic (/wsum testmode)."),TR,a,-12,-288)
 H(a,"Keybindings: ESC -> Key Bindings -> AddOns -> WildSummons",aH,12,-320,nil,nil,-12)
 end
 local function a7()
@@ -1324,13 +1324,13 @@ elseif Y=="blocklist"or Y=="block"then UI.ShowTab("blocklist")
 elseif Y=="settings"or Y=="config"then UI.ShowTab("settings")
 elseif Y=="minimap"then if OS.MinimapButton and OS.MinimapButton.Toggle then B("Minimap button "..(OS.MinimapButton.Toggle()and"shown."or"hidden."));if ad()then UI.RefreshSettings()end end
 elseif Y=="status"then z();local b,c=g.GetShift(),G.GetDrivers("");B("Shift="..g.state.." Dest="..b.dest.." Shards="..OS.ShardCount().." Drivers="..#c.." IgnoredProofs="..(OS.db.stats.ignoredVigProofs or 0))
-else B("Commands: /ws [toggle, ride, qb, map, drive, mini, reach, resize, testmode, mappins, networks, blocklist, settings, minimap, fairness, available, pause, resume, unavailable, status]")end
+else B("Commands: /wsum [toggle, ride, qb, map, drive, mini, reach, resize, testmode, mappins, networks, blocklist, settings, minimap, fairness, available, pause, resume, unavailable, status]")end
 end
 UI.Helpers={MakeLabel=ah,MakeClip=H,MakeCard=aq,MakeBtn=I,MakeBox=ai,HasFocusSafe=aa,SetShown=Sh}
 _G.BINDING_HEADER_WILDSUMMONS="WildSummons"
 _G.BINDING_NAME_WILDSUMMONS_TOGGLE="Toggle WildSummons Window"
 rawset(_G,"BINDING_NAME_CLICK WildSummonsCastButton:LeftButton","Driver Summon / Next Action")
-_G.SLASH_WILDSUMMONS1,_G.SLASH_WILDSUMMONS2,_G.SLASH_WILDSUMMONS3="/ws","/wildsummon","/wildsummons"
+_G.SLASH_WILDSUMMONS1,_G.SLASH_WILDSUMMONS2,_G.SLASH_WILDSUMMONS3="/wsum","/wildsummon","/wildsummons"
 if not ag(_G.SlashCmdList)then _G.SlashCmdList={}end
 _G.SlashCmdList["WILDSUMMONS"]=UI.HandleSlash
 aU("PLAYER_LOGIN",function()UI.Create()end)

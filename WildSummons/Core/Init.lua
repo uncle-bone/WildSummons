@@ -10,7 +10,7 @@ local function H(v)return T(v)=="string"end
 local function I(v)return T(v)=="number"end
 local function G(s)return s:match("^%s*(.-)%s*$")or""end
 OS.NAME,OS.DISPLAY_NAME,OS.PROTO,OS.SOUL_SHARD_ID=Bh or"WildSummons","WildSummons",1,6265
-OS.VERSION="0.4.9"
+OS.VERSION="0.5.0"
 local function M(v)
 if v==nil then return false end
 local a=issecretvalue

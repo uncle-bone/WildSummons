@@ -533,7 +533,7 @@ local function _tg(f)
 local gt,on=_G.GameTooltip,_on();if not gt then return end
 gt:SetOwner(f,"ANCHOR_LEFT")
 gt:AddLine("WildSummons Map Pins: "..(on and"ON"or"OFF"),1,0.82,0)
-gt:AddLine("Click to toggle world map summon pins (/ws mappins).",0.85,0.85,0.9);gt:Show()
+gt:AddLine("Click to toggle world map summon pins (/wsum mappins).",0.85,0.85,0.9);gt:Show()
 end
 local function _th(s)s.hl:Hide();local gt=_to(s);if gt and gt.Hide then gt:Hide()end end
 function WMP.SyncToggleBtn()

@@ -62,7 +62,7 @@ jobs:
             echo '- **Local folder (install):** `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\WildSummons` (default WoW path; use `<WoW>\_forever_\Interface\AddOns\WildSummons` for a custom install)'
             echo '- **Local folder (repo):** `WildSummons/`'
             echo
-            echo 'Extract the zip so the folder is `Interface\AddOns\WildSummons\WildSummons.toc`, then run `/reload` in game. Use `/ws` (or `/wildsummon` / `/wildsummons`) for commands.'
+            echo 'Extract the zip so the folder is `Interface\AddOns\WildSummons\WildSummons.toc`, then run `/reload` in game. Use `/wsum` (or `/wildsummon` / `/wildsummons`) for commands.'
             echo
             echo "See [README.md](https://github.com/${GITHUB_REPOSITORY}#readme) for features, setup, and the fairness guarantees."
           } > "${NOTES_FILE}"

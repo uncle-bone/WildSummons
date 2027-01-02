@@ -157,6 +157,14 @@ local idx=(r-1)*12+wi
 return(idx>=1 and idx<=400)and idx or nil
 end
 local function EL(s)if type(s)=="number"and s>S.wL and s<=400 then S.wL=min(400,ceil(s/12)*12)end end
+local function PruneX()
+if TM()or WL()or(B.id=="wuber"and WSCAN.a)then return end
+if not S.ch or Ci(S.ch)<=0 then return end
+local k={}
+local function add(n)if IS(n)and n~=""then k[n:lower()]=true end end
+add(S.ch);add(S.lC);add(S.pJn);add(S.nP);add(S.nx)
+ScCL(function(cid,nm,dis)if type(cid)=="number"and cid>0 and not dis and IS(nm)and FS(nm)then local l=nm:lower();if not k[l]then OS.LeaveChan(nm)end end end)
+end
 local function FJ(cS)
 local bI,bN=nil,nil
 ScCL(function(cid,nm,dis)
@@ -480,7 +488,7 @@ if not chg then return end
 if S.nx and S.nx:lower()==nm:lower()then CN()end
 S.ch,S.slot,S.lock,S.mn,S.vSlot,S.rS,S.rX,S.si,S.aC,S.pJn,S.pL,S.silR,S.qR=nm,ix,true,false,nil,false,false,false,nil,nil,nil,0,{}
 if ix then S.wI=ix end
-S.skip[nm:lower()],S.hSkip[nm:lower()],S.sN[nm:lower()]=nil,nil,nil;M.cl(nm:lower());M.cp()
+S.skip[nm:lower()],S.hSkip[nm:lower()],S.sN[nm:lower()]=nil,nil,nil;M.cl(nm:lower());M.cp();PruneX()
 S.tK,S.tA,S.tPJ,S.tF,S.tP=CT(S.tK),CT(S.tA),CT(S.tPJ),CT(S.tF),CT(S.tP)
 if not S.nx then M.qN()end
 EM()
@@ -518,7 +526,7 @@ local wSl=S.slot
 if S.slot~=sIx then S.sJ=Now();if not fr and not S.slot then S.rX=true end end
 S.ch,S.slot,S.mn=nm,sIx,false;if isV then S.vSlot,S.rS,S.rX=nil,false,false end
 if sIx==1 and S.l1==0 then S.l1=Now()elseif sIx>1 then S.l1=0;if BC()and(wSl==1 or S.lU<=0)then S.lU=M.dl(S.lN);M.sl()end end
-HC(nm);LO(oldC,nm:lower());ArmE(nm,sIx)
+HC(nm);LO(oldC,nm:lower());PruneX();ArmE(nm,sIx)
 S.aC,S.tF=fr and nm or nil,CT(S.tF)
 if fr then
 S.tF=After(3,function()
@@ -905,7 +913,7 @@ if li==1 then S.l1=nw else S.l1=0 end
 S.skip[lw],S.hSkip[lw],S.sN[lw],S.qR[lw]=nil,nil,nil,nil;M.cl(lw);M.cp()
 S.ch,S.slot,S.lock,S.mn,S.wI,S.oE,S.eM,S.rU,S.silR=lc,li,true,false,li,nw,0,0,0
 PL(lc,li)
-if lf and lf:lower()~=lw then M.lc(lf)end
+if lf and lf:lower()~=lw then M.lc(lf)end;PruneX()
 if BC()then local sh=M.sh();if sh then local f=M.bf(sh);f[27]=tostring(li);M.so(lc,"D",f)end end
 S.tNx=CT(S.tNx);S.tNx=After(JG,function()S.tNx=nil;M.sn()end)
 if li>1 then M.sl()end
@@ -1674,7 +1682,7 @@ local pvC,wSl,kS=S.pL or S.ch,S.slot,(S.rS and S.pJn and S.pJn:lower()==lw and S
 S.pJn,S.pL,S.aC,S.tPJ,S.tF=nil,nil,nil,CT(S.tPJ),CT(S.tF)
 if S.slot~=ix then S.sJ,S.rS,S.rX=Now(),kS and true or false,false end
 S.ch,S.slot,S.wI,S.wInit,S.mn,S.wC,S.skip[lw],S.hSkip[lw],S.tK=nm,ix,ix,true,false,false,nil,nil,CT(S.tK)
-M.cl(lw)
+M.cl(lw);PruneX()
 if S.vSlot==ix then S.vSlot=nil end
 if ix==1 and S.l1==0 then S.l1=Now()elseif ix>1 then S.l1=0;if BC()and(wSl==1 or(S.lU or 0)<=0)then S.lU=M.dl(S.lN);M.sl()end end
 if nt=="YOU_JOINED"then HC(nm);LO(pvC,lw)end
@@ -1762,6 +1770,7 @@ if LgRd()then StLg()
 else S.lD,S.lT,S.lO,S.tG=true,false,false,CT(S.tG);S.tG=After(8,StLg)end
 end)
 OS.Every(15,function()
+if not TM()and not WL()and not IsCB()and not S.inLoad and not S.lD then PruneX()end
 M.pn()
 if M.no()or not M.uo()or IsCB()or S.inLoad or S.lD then return end
 M.tq()

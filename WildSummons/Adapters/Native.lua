@@ -19,6 +19,11 @@ local function Drp()st.dropped=st.dropped+1 end
 local function SN(x,f)f=f or Fa();if tp(x)~="number"or x<1 or x>400 or x~=fl(x)or(f~="A"and f~="H")then return nil end;local r=fl((x-1)/12)+1;return r<=34 and("OpenSummon"..CW[((x-1)%12)+1]..f..(r==1 and""or ts(r)))or nil end
 local function FS(n,f)f=f or Fa();if f~="A"and f~="H"then return nil end;local w,fc,sf=CC(n):match("^opensummon([a-z]*)([ha])(%d*)$");local wi=w and fc==f:lower()and CI[w];local r=wi and(sf==""and 1 or(sf:sub(1,1)~="0"and tn(sf)));return(r and r>=1 and r<=34 and(sf==""or r>=2)and(r-1)*12+wi<=400)and(r-1)*12+wi or nil end
 N.SlotName,N.FindSlot=SN,FS
+local function Px()
+if Tm()or not On()then return end
+local k=W.ch and W.ch:lower()or""
+Sc(function(cid,nm,d)if tp(cid)=="number"and cid>0 and not d and nm then local l=CC(nm);if l~=k and(FS(nm,"A")or FS(nm,"H"))then OS.LeaveChan(nm)end end end)
+end
 local function CN()return(W.ch and W.ch~="")and W.ch or(SN(1)or"")end
 local function Skp(lw)local e=W.sk[lw];if e and Nw()<=e then return true end;W.sk[lw]=nil;return false end
 local function FJ(cs)local bi,bn;Sc(function(c,nm,d)if not d and tp(c)=="number"and c>0 then local x=FS(nm);if x and(not cs or not Skp(nm:lower()))and(not bi or x>bi)then bi,bn=x,SN(x)end end end);return bi,bn end
@@ -48,7 +53,7 @@ local nm=x and SN(x)or(W.ch and Ci(W.ch)>0 and W.ch)
 if not nm then x,nm=FJ(false)end;if not nm or Ci(nm)<=0 or(W.lk and W.ch and W.ch:lower()~=nm:lower())then return end
 x=x or FS(nm);local chg=not W.lk or not W.ch or W.ch:lower()~=nm:lower()or W.sl~=x or W.mn;if not chg and e>=W.lw and e-W.lw<60 then return end
 OS.EnsureDB();local sd=OS.db.stats;sd.nativeLiveChannel=tp(sd.nativeLiveChannel)=="table"and sd.nativeLiveChannel or{};sd.nativeLiveChannel[WK()],W.lw={name=nm,slot=x or 1,ts=e},e;if not chg then return end
-W.ch,W.sl,W.lk,W.mn,W.rs,W.rx,W.qp,W.i,W.sk[nm:lower()]=nm,x,true,false,false,false,{},x or W.i,nil;SW();CR();OS.Emit("NETWORKS_CHANGED")
+W.ch,W.sl,W.lk,W.mn,W.rs,W.rx,W.qp,W.i,W.sk[nm:lower()]=nm,x,true,false,false,false,{},x or W.i,nil;Px();SW();CR();OS.Emit("NETWORKS_CHANGED")
 end
 JS=function(x)
 if lDf or Fa()==""then return 0,"login_deferred"end;local nm,oc=SN(x),W.ch;if not nm then return 0,"no_faction"end
@@ -64,7 +69,7 @@ W.tw,W.nj,fr=CT(W.tw),nw+4,true;cid,je=OS.JoinChan(nm);if je=="channel_cap"then 
 end
 if cid>0 then
 CL();CR();lSt=true;W.tp,W.wi=CT(W.tp),true;if W.sl~=x then W.ja=Nw();if not fr and not W.sl then W.rx=true end end
-W.ch,W.sl,W.i,W.mn,W.sk[nm:lower()]=nm,x,x,false,nil;HC(nm);if oc and oc:lower()~=nm:lower()and Ci(oc)>0 then OS.LeaveChan(oc)end
+W.ch,W.sl,W.i,W.mn,W.sk[nm:lower()]=nm,x,x,false,nil;HC(nm);if oc and oc:lower()~=nm:lower()and Ci(oc)>0 then OS.LeaveChan(oc)end;Px()
 AE(nm,x);if fr and W.ps~=x then W.ps=x;N:Ping()end;OS.Emit("NETWORKS_CHANGED");return cid
 end
 W.mn,W.tp=false,CT(W.tp);W.tp=Af(4,function()W.tp=nil;if not Tm()and not W.lk and On()and not OS.IsChanBlocked()and Ci(nm)<=0 then if cp then W.mn=W.ch==nil;OS.Emit("NETWORKS_CHANGED")elseif W.ch==nil then Adv(nm,x,false,false)end end end);pJ=true;return 0
@@ -90,7 +95,7 @@ end
 if NX()then return JS(W.i)end;return 0,rR or"refused"
 end
 local function Enc(k,f)local p={k,ts(OS.PROTO)};for i=1,#f do p[i+2]=Sn(f[i],64)end;local m=table.concat(p,"~");if#m>250 and k=="D"and p[13]and p[13]~=""then local ex,nl=#m-250,#p[13];p[13]=ex>=nl and""or OS.TruncUtf8(p[13],nl-ex);m=table.concat(p,"~")end;return#m>250 and OS.TruncUtf8(m,250)or m end
-local function SCh(k,f)if not On()then return false end;if Tm()then return true,"test_mode"end;CF(true);local c,nm=W.ch and not Skp(W.ch:lower())and Ci(W.ch)or 0,W.ch;if c<=0 then local x,j=FJ(true);if x and j and Ci(j)>0 then W.ch,W.sl,W.i,W.mn,W.ja,W.rs,W.rx=j,x,x,false,Nw(),false,true;AE(j,x);c,nm=Ci(j),j else c,nm=TJ();nm=c>0 and CN()or nm end end;if c<=0 then return false,nm end;local ok,e=OS.ChannelOutbox.Enqueue(N.prefix,k,Enc(k,f),"CHANNEL",c,nm or CN(),{adapterId=N.id,onInvalidChan=function(cn)if not Tm()and On()and W.ch and not(W.lk and Ci(W.ch)>0)and(tp(cn)~="string"or cn==""or CC(cn)==W.ch:lower())then W.lk=false;Adv(W.ch,W.sl,false,false)end end});if ok then st.tx=st.tx+1 end;return ok,e end
+local function SCh(k,f)if not On()then return false end;if Tm()then return true,"test_mode"end;CF(true);local c,nm=W.ch and not Skp(W.ch:lower())and Ci(W.ch)or 0,W.ch;if c<=0 then local x,j=FJ(true);if x and j and Ci(j)>0 then W.ch,W.sl,W.i,W.mn,W.ja,W.rs,W.rx=j,x,x,false,Nw(),false,true;Px();AE(j,x);c,nm=Ci(j),j else c,nm=TJ();nm=c>0 and CN()or nm end end;if c<=0 then return false,nm end;local ok,e=OS.ChannelOutbox.Enqueue(N.prefix,k,Enc(k,f),"CHANNEL",c,nm or CN(),{adapterId=N.id,onInvalidChan=function(cn)if not Tm()and On()and W.ch and not(W.lk and Ci(W.ch)>0)and(tp(cn)~="string"or cn==""or CC(cn)==W.ch:lower())then W.lk=false;Adv(W.ch,W.sl,false,false)end end});if ok then st.tx=st.tx+1 end;return ok,e end
 local function SWh(t,k,f)
 if not On()then return false,"disabled"end;if Tm()then return true,"test_mode"end
 local c=Cl(t);if c==""then return false,"target"end;if c:find("-",1,true)then local ct=OS.CompactTarget(c);if ct~=""then c=ct end end
@@ -193,7 +198,7 @@ end
 if nt=="YOU_JOINED"or nt=="YOU_CHANGED"then
 CL();CR();lSt=true;if W.lk and W.ch and W.sl~=x then return end;local pv=W.ch;W.tp,W.tw=CT(W.tp),CT(W.tw)
 if W.sl~=x then W.ja,W.rx=Nw(),false end;W.ch,W.sl,W.i,W.wi,W.mn,W.sk[lw]=nm,x,x,true,false,nil
-if nt=="YOU_JOINED"then HC(nm);if pv and pv:lower()~=lw and Ci(pv)>0 then OS.LeaveChan(pv)end end
+if nt=="YOU_JOINED"then HC(nm);if pv and pv:lower()~=lw and Ci(pv)>0 then OS.LeaveChan(pv)end end;Px()
 if not W.lk then AE(nm,x);if W.ps~=x then W.ps=x;N:Ping()end end;if nt=="YOU_JOINED"and Bc()then N:BroadcastShift(OS.Driver.GetShift())end
 elseif nt=="YOU_LEFT"then
 if(W.sl~=nil and x~=W.sl)or(W.sl==nil and Skp(lw))then return end
@@ -209,7 +214,8 @@ end)
 for _,ev in ipairs({"PLAYER_REGEN_ENABLED","ZONE_CHANGED_NEW_AREA","PLAYER_ENTERING_WORLD","ADDON_RESTRICTION_STATE_CHANGED"})do RE(ev,RJ)end
 RE("PLAYER_LOGIN",function()
 if Tm()or not On()then return end;CF(true);if Fa()~="A"and Fa()~="H"then pJ=true;return end
-local jx,jn=FJ(true);if jx and jn and Ci(jn)>0 then lSt=true;W.ch,W.sl,W.i,W.wi,W.ja,W.rx=jn,jx,jx,true,Nw(),true;HC(jn);if not OS.IsChanBlocked()then AE(jn,jx);N:Ping()end
+local jx,jn=FJ(true);if jx and jn and Ci(jn)>0 then lSt=true;W.ch,W.sl,W.i,W.wi,W.ja,W.rx=jn,jx,jx,true,Nw(),true;HC(jn);Px();if not OS.IsChanBlocked()then AE(jn,jx);N:Ping()end
 elseif LR()then lSt=true;TJ()else pJ=true;lDf=true;tLJ=tLJ or Af(8,function()tLJ=nil;FL()end)end
+Px()
 end)
 OS.AdapterHost.Register(N)
