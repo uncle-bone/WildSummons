@@ -78,7 +78,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          DESC="WildSummons v${VERSION} - zero-VIP universal summoning addon for WoW: Forever (OPENSUM, Wuber, Wyft, Summoners Union, Public Chat). Download: https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${ZIP} | Local folder: WildSummons/ (install to _forever_/Interface/AddOns/WildSummons). MIT, renamed from OpenSummons."
+          DESC="WildSummons v${VERSION} - zero-VIP universal summoning addon for WoW: Forever (OPENSUM, Wuber, Wyft, Summoners Union, Public Chat, Mage services). Download: https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${ZIP} | Local folder: WildSummons/ (install to _forever_/Interface/AddOns/WildSummons). MIT, renamed from OpenSummons."
           if gh repo edit "${GITHUB_REPOSITORY}" --description "${DESC}" --homepage "https://github.com/${GITHUB_REPOSITORY}/releases/latest"; then
             echo "Updated GitHub repository description."
           else
